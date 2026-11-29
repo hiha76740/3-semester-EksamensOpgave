@@ -1,16 +1,22 @@
 namespace VidensVejen.ContractsLib.Responses.GameService.Sessions;
 
 /// <summary>
-/// 
+/// Returns the guest's score for a quiz session.
 /// </summary>
-/// <param name="CorrectCount"></param>
-/// <param name="TotalCount"></param>
-/// <param name="Percentage"></param>
+/// <param name="CorrectCount">
+/// The number of correctly answered questions.
+/// </param>
+/// <param name="TotalCount">
+/// The number of questions in the quiz.
+/// </param>
+/// <param name="Percentage">
+/// The session score as a whole percentage from 0 to 100.
+/// </param>
 /// <example>
 /// {
-///     "correctCount": 5,
-///     "totalCount": 8,
-///     "percentage": 63
+///     "correctCount": 1,
+///     "totalCount": 1,
+///     "percentage": 100
 /// }
 /// </example>
 public record SessionScoreResponse(
@@ -20,7 +26,7 @@ public record SessionScoreResponse(
     )
 {
     /// <summary>
-    /// The number of questions the guest answered correctly.
+    /// The number of correctly answered questions.
     /// </summary>
     public int CorrectCount { get; init; } = CorrectCount;
 
@@ -30,7 +36,7 @@ public record SessionScoreResponse(
     public int TotalCount { get; init; } = TotalCount;
 
     /// <summary>
-    /// The share of correct answers in percent, rounded to a whole number.
+    /// The session score as a whole percentage from 0 to 100.
     /// </summary>
     public int Percentage { get; init; } = Percentage;
 }

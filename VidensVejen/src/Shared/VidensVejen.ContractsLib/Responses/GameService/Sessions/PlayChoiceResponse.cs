@@ -1,11 +1,24 @@
 namespace VidensVejen.ContractsLib.Responses.GameService.Sessions;
 
 /// <summary>
-/// 
+/// Returns the choice text and selection index used during play.
 /// </summary>
-/// <param name="Index"></param>
-/// <param name="Text"></param>
-/// <param name="TextEn"></param>
+/// <param name="Index">
+/// The zero-based index to submit when selecting this choice.
+/// </param>
+/// <param name="Text">
+/// The answer choice text in Danish.
+/// </param>
+/// <param name="TextEn">
+/// The answer choice text in English. This can be null.
+/// </param>
+/// <example>
+/// {
+///     "index": 0,
+///     "text": "Pap",
+///     "textEn": "Cardboard"
+/// }
+/// </example>
 public record PlayChoiceResponse(
     int Index,
     string Text,
@@ -13,17 +26,17 @@ public record PlayChoiceResponse(
     )
 {
     /// <summary>
-    /// The position of the choice in the question. Sent back when the guest answers.
+    /// The zero-based index to submit when selecting this choice.
     /// </summary>
     public int Index { get; init; } = Index;
 
     /// <summary>
-    /// The text of the choice in Danish.
+    /// The answer choice text in Danish.
     /// </summary>
     public string Text { get; init; } = Text;
 
     /// <summary>
-    /// The text of the choice in English.
+    /// The answer choice text in English. This can be null.
     /// </summary>
     public string? TextEn { get; init; } = TextEn;
 }

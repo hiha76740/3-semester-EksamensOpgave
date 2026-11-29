@@ -1,11 +1,17 @@
 namespace VidensVejen.ContractsLib.Requests.UserService;
 
 /// <summary>
-/// 
+/// Supplies the updated profile name and expected profile version.
 /// </summary>
-/// <param name="Firstname"></param>
-/// <param name="Surname"></param>
-/// <param name="RowVersion"></param>
+/// <param name="Firstname">
+/// The user's first name.
+/// </param>
+/// <param name="Surname">
+/// The user's surname.
+/// </param>
+/// <param name="RowVersion">
+/// The version of the user profile returned by the API, used for optimistic concurrency. JSON uses Base64.
+/// </param>
 /// <example>
 /// {
 ///     "firstname": "Sue",
@@ -20,17 +26,17 @@ public record UpdateUserRequest(
     )
 {
     /// <summary>
-    /// The firstname of the user.
+    /// The user's first name.
     /// </summary>
     public string Firstname { get; init; } = Firstname;
 
     /// <summary>
-    /// The surname of the user.
+    /// The user's surname.
     /// </summary>
     public string Surname { get; init; } = Surname;
 
     /// <summary>
-    /// The row version returned when the user was last retrieved.
+    /// The version of the user profile returned by the API, used for optimistic concurrency. JSON uses Base64.
     /// </summary>
     public byte[] RowVersion { get; init; } = RowVersion;
 }

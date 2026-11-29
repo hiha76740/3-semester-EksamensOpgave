@@ -1,45 +1,59 @@
 namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
 
 /// <summary>
-/// 
+/// Supplies the exhibition content and draft version for publication.
 /// </summary>
-/// <param name="Id"></param>
-/// <param name="ExhibitionName"></param>
-/// <param name="ExhibitionNameEn"></param>
-/// <param name="ThemeImageId"></param>
-/// <param name="Subjects"></param>
-/// <param name="RowVersion"></param>
+/// <param name="Id">
+/// The identifier assigned to a newly published exhibition. For a revision, the route identifies the draft and the existing exhibition keeps its identifier.
+/// </param>
+/// <param name="ExhibitionName">
+/// The exhibition name in Danish.
+/// </param>
+/// <param name="ExhibitionNameEn">
+/// The exhibition name in English.
+/// </param>
+/// <param name="ThemeImageId">
+/// The ImageService identifier of the exhibition theme image.
+/// </param>
+/// <param name="Subjects">
+/// The subjects in display order.
+/// </param>
+/// <param name="RowVersion">
+/// The version of the exhibition draft used when publishing a revision. JSON uses Base64.
+/// </param>
 /// <example>
 /// {
-///     "id": "123e4567-e89b-12d3-a456-426614174000",
-///     "exhibitionName": "Vand og hav",
-///     "exhibitionNameEn": "Water and sea"
-///     "themeImageId": "123e4567-e89b-12d3-a456-426614174000",
+///     "id": "123e4567-e89b-42d3-a456-426614174007",
+///     "exhibitionName": "Affald og genbrug",
+///     "exhibitionNameEn": "Waste and recycling",
+///     "themeImageId": "123e4567-e89b-42d3-a456-426614174004",
 ///     "subjects": [
 ///         {
-///             "title": "Affaldshierakiet",
-///             "titleEn": "The Waste Hierarchy",
-///             "slug": "affaldshierakiet",
-///             "description": "Tryk på ét trin. De bedste løsniger er øverst",
-///             "descriptionEn": "Click on a step. The best solutions are at the top.",
+///             "title": "Affaldshierarkiet",
+///             "titleEn": "The waste hierarchy",
+///             "slug": "affaldshierarkiet",
+///             "description": "Lær, hvordan vi kan reducere affald.",
+///             "descriptionEn": "Learn how we can reduce waste.",
+///             "quizId": null,
 ///             "topics": [
 ///                 {
 ///                     "title": "Forebyggelse",
-///                     "titleEn": "Prevention",  
-///                     "description": "Undgå at skabe affald i første omgang",
-///                     "descriptionEn": "Avoid creating waste in the first place",
-///                     "body": "Eksempel: Tag en drikkedunk med i stedet for at købe en ny flaske",
-///                     "bodyEn": "Example: Bring a reusable water bottle instead of buying a new bottle.",
-///                     "calloutLabel": "Otto siger:",
-///                     "calloutLabelEn": "Otto says:",
-///                     "calloutText": "Det bedste affald er det, vi slet ikke skaber",
-///                     "calloutTextEn": "The best waste is the waste we don't create at all.",
-///                     "qoute": "Otto anbefaler: måske kan en andens gamle ting blive din nye favorit"
-///                     "qouteEn": "Otto recommends: perhaps someone else’s old things can become your new favorite"
+///                     "titleEn": "Prevention",
+///                     "description": "Lær, hvordan vi kan reducere affald.",
+///                     "descriptionEn": "Learn how we can reduce waste.",
+///                     "body": "Brug en drikkedunk, som du kan fylde igen.",
+///                     "bodyEn": "Use a water bottle you can refill.",
+///                     "calloutLabel": "Prøv selv",
+///                     "calloutLabelEn": "Try it yourself",
+///                     "calloutText": "Tag en drikkedunk med på tur.",
+///                     "calloutTextEn": "Bring a reusable water bottle on your trip.",
+///                     "qoute": "Det bedste affald er det, vi aldrig skaber.",
+///                     "qouteEn": "The best waste is the waste we never create."
 ///                 }
 ///             ]
 ///         }
-///     ]
+///     ],
+///     "rowVersion": "AAAAAAAAB9E="
 /// }
 /// </example>
 public record PublishExhibitionRequest(
@@ -52,32 +66,32 @@ public record PublishExhibitionRequest(
     )
 {
     /// <summary>
-    /// Gets the identifier reserved for the exhibition by its draft.
+    /// The identifier assigned to a newly published exhibition. For a revision, the route identifies the draft and the existing exhibition keeps its identifier.
     /// </summary>
     public Guid Id { get; init; } = Id;
 
     /// <summary>
-    /// The name of the exhibition.
+    /// The exhibition name in Danish.
     /// </summary>
     public string ExhibitionName { get; init; } = ExhibitionName;
 
     /// <summary>
-    /// The english name of the exhibition.
+    /// The exhibition name in English.
     /// </summary>
     public string ExhibitionNameEn { get; init; } = ExhibitionNameEn;
 
     /// <summary>
-    /// The unique identifier for the theme image.
+    /// The ImageService identifier of the exhibition theme image.
     /// </summary>
     public Guid ThemeImageId { get; init; } = ThemeImageId;
 
     /// <summary>
-    /// List of the subjects objects you want exhibition to have
+    /// The subjects in display order.
     /// </summary>
     public List<PublishSubjectRequest> Subjects { get; init; } = Subjects;
 
     /// <summary>
-    /// The row version returned when the user was last retrieved.
+    /// The version of the exhibition draft used when publishing a revision. JSON uses Base64.
     /// </summary>
     public byte[] RowVersion { get; init; } = RowVersion;
 }

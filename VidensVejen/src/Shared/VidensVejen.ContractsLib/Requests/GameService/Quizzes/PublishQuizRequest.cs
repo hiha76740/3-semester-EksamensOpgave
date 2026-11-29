@@ -1,45 +1,75 @@
 namespace VidensVejen.ContractsLib.Requests.GameService.Quizzes;
 
 /// <summary>
-/// 
+/// Supplies the quiz content and draft version for publication.
 /// </summary>
-/// <param name="DraftId"></param>
-/// <param name="Title"></param>
-/// <param name="TitleEn"></param>
-/// <param name="ExhibitionId"></param>
-/// <param name="QuizLayout"></param>
-/// <param name="Questions"></param>
-/// <param name="EndMessage"></param>
-/// <param name="EndMessageEn"></param>
-/// <param name="Instruction"></param>
-/// <param name="InstructionEn"></param>
-/// <param name="DraftRowVersion"></param>
+/// <param name="DraftId">
+/// The identifier of the quiz draft to publish.
+/// </param>
+/// <param name="Title">
+/// The title in Danish.
+/// </param>
+/// <param name="TitleEn">
+/// The title in English.
+/// </param>
+/// <param name="ExhibitionId">
+/// The identifier of the exhibition associated with the quiz.
+/// </param>
+/// <param name="QuizLayout">
+/// The layout used to present the answer choices.
+/// </param>
+/// <param name="Questions">
+/// The questions in play order.
+/// </param>
+/// <param name="EndMessage">
+/// The message shown after the quiz is finished in Danish. This can be null.
+/// </param>
+/// <param name="EndMessageEn">
+/// The message shown after the quiz is finished in English. This can be null.
+/// </param>
+/// <param name="Instruction">
+/// The instructions shown before playing the quiz in Danish.
+/// </param>
+/// <param name="InstructionEn">
+/// The instructions shown before playing the quiz in English.
+/// </param>
+/// <param name="DraftRowVersion">
+/// The version of the quiz draft returned by the API, used for optimistic concurrency. JSON uses Base64.
+/// </param>
 /// <example>
 /// {
-///     "draftId": "123e4567-e89b-12d3-a456-426614174000",
-///     "title": "Affaldshierakiet",
-///     "titleEn": "The waste hierarchy",
-///     "exhibitionId": "123e4567-e89b-12d3-a456-426614174000",
+///     "draftId": "123e4567-e89b-42d3-a456-426614174006",
+///     "title": "Affald og genbrug",
+///     "titleEn": "Waste and recycling",
+///     "exhibitionId": "123e4567-e89b-42d3-a456-426614174001",
 ///     "quizLayout": "Vertikalt",
 ///     "questions": [
 ///         {
-///             "text": "Hvad skal dette sorteres som?",
-///             "textEn": "How should this be sorted?",
+///             "text": "Hvad skal en tom papkasse sorteres som?",
+///             "textEn": "How should an empty cardboard box be sorted?",
 ///             "choices": [
 ///                 {
-///                     "text": "Plastik",
-///                     "textEn": "Plastic",
+///                     "text": "Pap",
+///                     "textEn": "Cardboard",
 ///                     "correctAnswer": true,
 ///                     "feedback": "Rigtigt!",
 ///                     "feedbackEn": "Correct!"
+///                 },
+///                 {
+///                     "text": "Plast",
+///                     "textEn": "Plastic",
+///                     "correctAnswer": false,
+///                     "feedback": "En papkasse skal sorteres som pap.",
+///                     "feedbackEn": "A cardboard box belongs with cardboard."
 ///                 }
 ///             ]
 ///         }
 ///     ],
 ///     "endMessage": "Godt klaret!",
-///     "endMessageEn": "Well done!"
-///     "instruction": "Tryk på den bedste løsning",
-///     "instructionEn": "Press on the best solution"
+///     "endMessageEn": "Well done!",
+///     "instruction": "Vælg det rigtige svar.",
+///     "instructionEn": "Choose the correct answer.",
+///     "draftRowVersion": "AAAAAAAAB9E="
 /// }
 /// </example>
 public record PublishQuizRequest(
@@ -57,57 +87,57 @@ public record PublishQuizRequest(
     )
 {
     /// <summary>
-    /// A unique identifier for a quiz draft.
+    /// The identifier of the quiz draft to publish.
     /// </summary>
     public Guid DraftId { get; init; } = DraftId;
 
     /// <summary>
-    /// The title of the quiz in Danish.
+    /// The title in Danish.
     /// </summary>
     public string Title { get; init; } = Title;
 
     /// <summary>
-    /// The title of the quiz in English.
+    /// The title in English.
     /// </summary>
     public string TitleEn { get; init; } = TitleEn;
 
     /// <summary>
-    /// A unique identifier for a exhibition the quiz associate to.
+    /// The identifier of the exhibition associated with the quiz.
     /// </summary>
     public Guid ExhibitionId { get; init; } = ExhibitionId;
 
     /// <summary>
-    /// The layout of the quiz.
+    /// The layout used to present the answer choices.
     /// </summary>
     public string QuizLayout { get; init; } = QuizLayout;
 
     /// <summary>
-    /// A list of the questions you want the quiz to have.
+    /// The questions in play order.
     /// </summary>
     public List<PublishQuestionRequest> Questions { get; init; } = Questions;
 
     /// <summary>
-    /// Message from Otto shown in Danish when the quiz is finished. Optional.
+    /// The message shown after the quiz is finished in Danish. This can be null.
     /// </summary>
     public string? EndMessage { get; init; } = EndMessage;
 
     /// <summary>
-    /// Message from Otto shown in English when the quiz is finished. Optional.
+    /// The message shown after the quiz is finished in English. This can be null.
     /// </summary>
     public string? EndMessageEn { get; init; } = EndMessageEn;
 
     /// <summary>
-    /// Instruction of the quiz shown in Danish
+    /// The instructions shown before playing the quiz in Danish.
     /// </summary>
     public string Instruction { get; init; } = Instruction;
 
     /// <summary>
-    /// Instruction of the quiz shown in English
+    /// The instructions shown before playing the quiz in English.
     /// </summary>
     public string InstructionEn { get; init; } = InstructionEn;
 
     /// <summary>
-    /// The RowVersion of the draft, when last recieved.
+    /// The version of the quiz draft returned by the API, used for optimistic concurrency. JSON uses Base64.
     /// </summary>
     public byte[] DraftRowVersion { get; init; } = DraftRowVersion;
 }

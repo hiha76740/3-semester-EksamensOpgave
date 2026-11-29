@@ -1,15 +1,55 @@
 namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
 
 /// <summary>
-/// 
+/// Describes a subject with topic content or a published quiz for exhibition publication.
 /// </summary>
-/// <param name="Title"></param>
-/// <param name="TitleEn"></param>
-/// <param name="Slug"></param>
-/// <param name="Description"></param>
-/// <param name="DescriptionEn"></param>
-/// <param name="QuizId"></param>
-/// <param name="Topics"></param>
+/// <param name="Title">
+/// The title in Danish.
+/// </param>
+/// <param name="TitleEn">
+/// The title in English.
+/// </param>
+/// <param name="Slug">
+/// The URL segment used to open the subject.
+/// </param>
+/// <param name="Description">
+/// The short description in Danish.
+/// </param>
+/// <param name="DescriptionEn">
+/// The short description in English.
+/// </param>
+/// <param name="QuizId">
+/// The identifier of the published quiz. This is null when the subject has no published quiz assigned.
+/// </param>
+/// <param name="Topics">
+/// The topics in display order.
+/// </param>
+/// <example>
+/// {
+///     "title": "Affaldshierarkiet",
+///     "titleEn": "The waste hierarchy",
+///     "slug": "affaldshierarkiet",
+///     "description": "Lær, hvordan vi kan reducere affald.",
+///     "descriptionEn": "Learn how we can reduce waste.",
+///     "quizId": null,
+///     "topics": [
+///         {
+///             "title": "Forebyggelse",
+///             "titleEn": "Prevention",
+///             "description": "Lær, hvordan vi kan reducere affald.",
+///             "descriptionEn": "Learn how we can reduce waste.",
+///             "body": "Brug en drikkedunk, som du kan fylde igen.",
+///             "bodyEn": "Use a water bottle you can refill.",
+///             "calloutLabel": "Prøv selv",
+///             "calloutLabelEn": "Try it yourself",
+///             "calloutText": "Tag en drikkedunk med på tur.",
+///             "calloutTextEn": "Bring a reusable water bottle on your trip.",
+///             "qoute": "Det bedste affald er det, vi aldrig skaber.",
+///             "qouteEn": "The best waste is the waste we never create."
+///         }
+///     ]
+/// }
+/// </example>
 public record PublishSubjectRequest(
     string Title,
     string TitleEn,
@@ -21,37 +61,37 @@ public record PublishSubjectRequest(
     )
 {
     /// <summary>
-    /// The title of the subject.
+    /// The title in Danish.
     /// </summary>
     public string Title { get; init; } = Title;
 
     /// <summary>
-    /// The english title of the subject.
+    /// The title in English.
     /// </summary>
     public string TitleEn { get; init; } = TitleEn;
 
     /// <summary>
-    /// The slug of the subject.
+    /// The URL segment used to open the subject.
     /// </summary>
     public string Slug { get; init; } = Slug;
 
     /// <summary>
-    /// The description of the subject.
+    /// The short description in Danish.
     /// </summary>
     public string Description { get; init; } = Description;
 
     /// <summary>
-    /// The description of the subject.
+    /// The short description in English.
     /// </summary>
     public string DescriptionEn { get; init; } = DescriptionEn;
 
     /// <summary>
-    /// Gets the identifier of the published quiz.
+    /// The identifier of the published quiz. This is null when the subject has no published quiz assigned.
     /// </summary>
     public Guid? QuizId { get; init; } = QuizId;
 
     /// <summary>
-    /// The list of topics you want under the subject.
+    /// The topics in display order.
     /// </summary>
     public List<PublishTopicRequest> Topics { get; init; } = Topics;
 }

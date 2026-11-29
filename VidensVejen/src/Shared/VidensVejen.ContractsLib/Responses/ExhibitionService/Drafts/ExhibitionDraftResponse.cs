@@ -1,47 +1,66 @@
 namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
 
 /// <summary>
-/// 
+/// Returns an exhibition draft with its theme image, subject drafts and version.
 /// </summary>
-/// <param name="Id"></param>
-/// <param name="Name"></param>
-/// <param name="NameEn"></param>
-/// <param name="ThemeImageId"></param>
-/// <param name="SubjectDrafts"></param>
-/// <param name="SourceExhibitionId"></param>
-/// <param name="RowVersion"></param>
-///  <example>
+/// <param name="Id">
+/// The identifier of the exhibition draft.
+/// </param>
+/// <param name="Name">
+/// The name of the exhibition draft in Danish. This can be null.
+/// </param>
+/// <param name="NameEn">
+/// The name of the exhibition draft in English. This can be null.
+/// </param>
+/// <param name="ThemeImageId">
+/// The ImageService identifier of the exhibition theme image. This can be null.
+/// </param>
+/// <param name="SubjectDrafts">
+/// The subject drafts in display order.
+/// </param>
+/// <param name="SourceExhibitionId">
+/// The identifier of the published exhibition being revised. This is null for a new exhibition draft.
+/// </param>
+/// <param name="RowVersion">
+/// The current version of the exhibition draft, returned as Base64 in JSON for subsequent operations that check concurrency.
+/// </param>
+/// <example>
 /// {
-///     "id": "123e4567-e89b-12d3-a456-426614174000",
-///     "name": "Vand og hav",
-///     "nameEn": "Water and sea"
-///     "themeImageId": "123e4567-e89b-12d3-a456-426614174000",
-///     "subjects": [
+///     "id": "123e4567-e89b-42d3-a456-426614174007",
+///     "name": "Affald og genbrug",
+///     "nameEn": "Waste and recycling",
+///     "themeImageId": "123e4567-e89b-42d3-a456-426614174004",
+///     "subjectDrafts": [
 ///         {
-///             "id": "123e4567-e89b-12d3-a456-426614174000",
-///             "title": "Affaldshierakiet",
-///             "titleEn": "The Waste Hierarchy",
-///             "slug": "affaldshierakiet",
-///             "description": "Tryk på ét trin. De bedste løsniger er øverst",
-///             "descriptionEn": "Click on a step. The best solutions are at the top.",
-///             "topics": [
+///             "id": "123e4567-e89b-42d3-a456-426614174008",
+///             "title": "Affaldshierarkiet",
+///             "titleEn": "The waste hierarchy",
+///             "slug": "affaldshierarkiet",
+///             "description": "Lær, hvordan vi kan reducere affald.",
+///             "descriptionEn": "Learn how we can reduce waste.",
+///             "quizId": null,
+///             "quizDraftId": null,
+///             "isQuiz": false,
+///             "topicDrafts": [
 ///                 {
 ///                     "title": "Forebyggelse",
-///                     "titleEn": "Prevention",  
-///                     "description": "Undgå at skabe affald i første omgang",
-///                     "descriptionEn": "Avoid creating waste in the first place",
-///                     "body": "Eksempel: Tag en drikkedunk med i stedet for at købe en ny flaske",
-///                     "bodyEn": "Example: Bring a reusable water bottle instead of buying a new bottle.",
-///                     "calloutLabel": "Otto siger:",
-///                     "calloutLabelEn": "Otto says:",
-///                     "calloutText": "Det bedste affald er det, vi slet ikke skaber",
-///                     "calloutTextEn": "The best waste is the waste we don't create at all.",
-///                     "quote": "Otto anbefaler: måske kan en andens gamle ting blive din nye favorit"
-///                     "quoteEn": "Otto recommends: perhaps someone else’s old things can become your new favorite"
+///                     "titleEn": "Prevention",
+///                     "description": "Lær, hvordan vi kan reducere affald.",
+///                     "descriptionEn": "Learn how we can reduce waste.",
+///                     "body": "Brug en drikkedunk, som du kan fylde igen.",
+///                     "bodyEn": "Use a water bottle you can refill.",
+///                     "calloutLabel": "Prøv selv",
+///                     "calloutLabelEn": "Try it yourself",
+///                     "calloutText": "Tag en drikkedunk med på tur.",
+///                     "calloutTextEn": "Bring a reusable water bottle on your trip.",
+///                     "quote": "Det bedste affald er det, vi aldrig skaber.",
+///                     "quoteEn": "The best waste is the waste we never create."
 ///                 }
 ///             ]
 ///         }
-///     ]
+///     ],
+///     "sourceExhibitionId": "123e4567-e89b-42d3-a456-426614174001",
+///     "rowVersion": "AAAAAAAAB9E="
 /// }
 /// </example>
 public record ExhibitionDraftResponse(
@@ -55,37 +74,37 @@ public record ExhibitionDraftResponse(
     )
 {
     /// <summary>
-    /// A unique identifier for the exhibition draft.
+    /// The identifier of the exhibition draft.
     /// </summary>
     public Guid Id { get; init; } = Id;
 
     /// <summary>
-    /// The name of the exhibition.
+    /// The name of the exhibition draft in Danish. This can be null.
     /// </summary>
     public string? Name { get; init; } = Name;
 
     /// <summary>
-    /// The english name of the exhibition.
+    /// The name of the exhibition draft in English. This can be null.
     /// </summary>
     public string? NameEn { get; init; } = NameEn;
 
     /// <summary>
-    /// The url of the theme.
+    /// The ImageService identifier of the exhibition theme image. This can be null.
     /// </summary>
     public Guid? ThemeImageId { get; init; } = ThemeImageId;
 
     /// <summary>
-    /// A list of subject drafts the exhibition has associated.
+    /// The subject drafts in display order.
     /// </summary>
     public IReadOnlyList<SubjectDraftResponse> SubjectDrafts { get; init; } = SubjectDrafts;
 
     /// <summary>
-    /// A unique identifier for the source exhibition.
+    /// The identifier of the published exhibition being revised. This is null for a new exhibition draft.
     /// </summary>
     public Guid? SourceExhibitionId { get; init; } = SourceExhibitionId;
 
     /// <summary>
-    /// The row version returned when the user was last retrieved.
+    /// The current version of the exhibition draft, returned as Base64 in JSON for subsequent operations that check concurrency.
     /// </summary>
     public byte[] RowVersion { get; init; } = RowVersion;
 }

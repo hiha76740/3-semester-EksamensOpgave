@@ -1,25 +1,40 @@
 namespace VidensVejen.ContractsLib.Responses.GameService.Sessions;
 
 /// <summary>
-/// 
+/// Returns the new session identifier and the playable quiz.
 /// </summary>
-/// <param name="SessionId"></param>
-/// <param name="Quiz"></param>
+/// <param name="SessionId">
+/// The identifier of the newly created quiz session.
+/// </param>
+/// <param name="Quiz">
+/// The playable quiz content for this session.
+/// </param>
 /// <example>
 /// {
-///     "sessionId": "123e4567-e89b-12d3-a456-426614174000",
+///     "sessionId": "123e4567-e89b-42d3-a456-426614174005",
 ///     "quiz": {
-///         "id": "123e4567-e89b-12d3-a456-426614174000",
-///         "title": "Affaldshierakiet",
+///         "id": "123e4567-e89b-42d3-a456-426614174002",
+///         "title": "Affald og genbrug",
+///         "titleEn": "Waste and recycling",
 ///         "quizLayout": "Vertikalt",
 ///         "endMessage": "Godt klaret!",
+///         "endMessageEn": "Well done!",
 ///         "questions": [
 ///             {
-///                 "id": "123e4567-e89b-12d3-a456-426614174000",
-///                 "text": "Hvad skal dette sorteres som?",
+///                 "id": "123e4567-e89b-42d3-a456-426614174003",
+///                 "text": "Hvad skal en tom papkasse sorteres som?",
+///                 "textEn": "How should an empty cardboard box be sorted?",
 ///                 "choices": [
-///                     { "index": 0, "text": "Plastik" },
-///                     { "index": 1, "text": "Metal" }
+///                     {
+///                         "index": 0,
+///                         "text": "Pap",
+///                         "textEn": "Cardboard"
+///                     },
+///                     {
+///                         "index": 1,
+///                         "text": "Plast",
+///                         "textEn": "Plastic"
+///                     }
 ///                 ]
 ///             }
 ///         ]
@@ -32,12 +47,12 @@ public record StartSessionResponse(
     )
 {
     /// <summary>
-    /// A unique identifier for the game session. Used when the guest answers and finishes.
+    /// The identifier of the newly created quiz session.
     /// </summary>
     public Guid SessionId { get; init; } = SessionId;
 
     /// <summary>
-    /// The quiz to play, without the correct answers.
+    /// The playable quiz content for this session.
     /// </summary>
     public PlayQuizResponse Quiz { get; init; } = Quiz;
 }

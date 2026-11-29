@@ -1,12 +1,14 @@
 namespace VidensVejen.ContractsLib.Responses.GameService.Drafts;
 
 /// <summary>
-/// 
+/// Identifies a quiz draft.
 /// </summary>
-/// <param name="QuizDraftId"></param>
+/// <param name="QuizDraftId">
+/// The identifier of the quiz draft.
+/// </param>
 /// <example>
 /// {
-///     "quizDraftId": "123e4567-e89b-12d3-a456-426614174000"
+///     "quizDraftId": "123e4567-e89b-42d3-a456-426614174006"
 /// }
 /// </example>
 public record QuizDraftIdResponse(
@@ -14,7 +16,7 @@ public record QuizDraftIdResponse(
     )
 {
     /// <summary>
-    /// The id of the quiz draft.
+    /// The identifier of the quiz draft.
     /// </summary>
     public Guid QuizDraftId { get; init; } = QuizDraftId;
 }
