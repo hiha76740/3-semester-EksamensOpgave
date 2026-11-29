@@ -1,6 +1,5 @@
 
 using ExhibitionService.DomainLib.ValueObjects;
-using ExhibitionService.FacadeLib.Queries.DTOs;
 using ExhibitionService.FacadeLib.Queries.DTOs.Drafts;
 using ExhibitionService.FacadeLib.Queries.Interfaces;
 using ExhibitionService.InfrastructureLib.Persistence;

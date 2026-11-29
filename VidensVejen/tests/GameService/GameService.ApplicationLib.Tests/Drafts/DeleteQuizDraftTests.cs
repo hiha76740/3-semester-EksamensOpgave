@@ -1,7 +1,7 @@
 using GameService.ApplicationLib.Handlers;
 using GameService.ApplicationLib.Repositories;
 using GameService.DomainLib.Entities.Drafts;
-using GameService.FacadeLib.Commands.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Drafts;
 using GameService.FacadeLib.Commands.Interfaces;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;

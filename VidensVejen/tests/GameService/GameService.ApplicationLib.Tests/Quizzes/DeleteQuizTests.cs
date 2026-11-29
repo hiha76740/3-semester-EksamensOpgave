@@ -3,11 +3,11 @@ using GameService.ApplicationLib.Handlers;
 using GameService.ApplicationLib.Repositories;
 using GameService.DomainLib.Entities.Quizzes;
 using GameService.DomainLib.ValueObjects.Quizzes;
-using GameService.FacadeLib.Commands.DTOs;
 using GameService.FacadeLib.Commands.Interfaces;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using VidensVejen.SharedKernelLib.Exceptions;
+using GameService.FacadeLib.Commands.DTOs.Quizzes;
 
 namespace GameService.ApplicationLib.Tests.Quizzes;
 

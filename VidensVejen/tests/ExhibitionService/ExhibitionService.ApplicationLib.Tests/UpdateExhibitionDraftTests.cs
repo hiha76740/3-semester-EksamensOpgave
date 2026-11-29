@@ -2,7 +2,7 @@ using ExhibitionService.ApplicationLib.Handlers;
 using ExhibitionService.ApplicationLib.Repositories;
 using ExhibitionService.DomainLib.Entities;
 using ExhibitionService.DomainLib.ValueObjects;
-using ExhibitionService.FacadeLib.Commands.DTOs;
+using ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
 using ExhibitionService.FacadeLib.Commands.Interfaces;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;

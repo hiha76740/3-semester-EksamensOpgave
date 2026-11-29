@@ -1,4 +1,3 @@
-using ExhibitionService.FacadeLib.Commands.DTOs;
 using System.Data;
 using System.Text.Json;
 using VidensVejen.BuildingBlocksLib.UnitOfWork;
@@ -11,6 +10,7 @@ using ExhibitionService.FacadeLib.Commands.Interfaces;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using VidensVejen.SharedKernelLib.Exceptions;
+using ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
 
 namespace ExhibitionService.ApplicationLib.Tests;
 
