@@ -34,7 +34,7 @@ public sealed class ExhibitionInputModel
         [new(), new(), new(), new()];
 
     /// <summary>
-    /// 
+    /// Gets or sets the optimistic concurrency value used to detect concurrent modifications.
     /// </summary>
     public byte[] RowVersion { get; set; } = [];
 }
