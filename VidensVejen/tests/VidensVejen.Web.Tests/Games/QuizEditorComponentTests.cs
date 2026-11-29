@@ -10,7 +10,6 @@ public class QuizEditorComponentTests : BunitContext
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
         Services.AddRadzenComponents();
-        // Replace bUnit's placeholders with the application's real authorization services.
         Services.RemoveAll<IAuthorizationService>();
         Services.RemoveAll<IAuthorizationPolicyProvider>();
         Services.AddBlazorAuthenticationDI();
@@ -131,5 +130,49 @@ public class QuizEditorComponentTests : BunitContext
         // Assert
         Assert.Contains("mindst ét spørgsmål", cut.Markup);
         _quizzes.Verify(s => s.PublishAsync(It.IsAny<Guid>(), It.IsAny<PublishQuizRequest>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Publish_GivenValidQuiz_SendsChoicesFeedbackAndDraftVersion()
+    {
+        // Arrange
+        _currentUser = new ClaimsPrincipal(new ClaimsIdentity(
+            [new Claim(CustomClaimTypes.Permission, "Game.Edit"), new Claim(CustomClaimTypes.Permission, "Game.Publish")], "Test"));
+        var id = Guid.NewGuid();
+        _quizzes.Setup(s => s.GetDraftAsync(id)).ReturnsAsync(Draft(id, 7));
+        PublishQuizRequest? request = null;
+        _quizzes.Setup(s => s.PublishAsync(id, It.IsAny<PublishQuizRequest>()))
+            .Callback<Guid, PublishQuizRequest>((_, value) => request = value)
+            .ReturnsAsync(new QuizIdResponse(Guid.NewGuid()));
+        var cut = Render<CascadingAuthenticationState>(parameter => parameter.AddChildContent<QuizEditorComponent>(c => c.Add(x => x.ExistingDraftId, id)));
+        var form = cut.FindComponent<QuizFormComponent>().Instance;
+        var question = new QuizQuestionInputModel { Text = "Spørgsmål", TextEn = "Question" };
+        question.Answers.Clear();
+        question.Answers.Add(new QuizAnswerInputModel { Text = "Ja", TextEn = "Yes", IsCorrect = true, Feedback = "Korrekt", FeedbackEn = "Correct" });
+        question.Answers.Add(new QuizAnswerInputModel { Text = "Nej", TextEn = "No", IsCorrect = false, Feedback = "Forkert", FeedbackEn = "Incorrect" });
+        form.Model.Questions.Clear();
+        form.Model.Questions.Add(question);
+
+        // Act
+        await cut.InvokeAsync(() => form.SubmitCallback.InvokeAsync(form.Model));
+
+        // Assert
+        Assert.NotNull(request);
+        Assert.Equal(id, request.DraftId);
+        Assert.Equal(new byte[] { 7 }, request.DraftRowVersion);
+        Assert.Equal(form.Model.Title, request.Title);
+        Assert.Equal(form.Model.InstructionEn, request.InstructionEn);
+        var savedQuestion = Assert.Single(request.Questions);
+        Assert.Equal("Spørgsmål", savedQuestion.Text);
+        Assert.Equal("Question", savedQuestion.TextEn);
+        Assert.Equal(2, savedQuestion.Choices.Count);
+        Assert.True(savedQuestion.Choices[0].CorrectAnswer);
+        Assert.Equal("Korrekt", savedQuestion.Choices[0].Feedback);
+        Assert.Equal("Correct", savedQuestion.Choices[0].FeedbackEn);
+        Assert.False(savedQuestion.Choices[1].CorrectAnswer);
+        Assert.Equal("Forkert", savedQuestion.Choices[1].Feedback);
+        Assert.Equal("Incorrect", savedQuestion.Choices[1].FeedbackEn);
+        _quizzes.Verify(s => s.PublishAsync(id, It.IsAny<PublishQuizRequest>()), Times.Once);
+        Assert.Contains("Quizzen er publiceret", cut.Markup);
     }
 }
