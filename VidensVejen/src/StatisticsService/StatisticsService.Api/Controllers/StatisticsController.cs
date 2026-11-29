@@ -16,7 +16,7 @@ public class StatisticsController(
     [HttpGet("quizzes/{quizId:guid}/average")]
     [EndpointSummary("Get today's average for a quiz")]
     [EndpointDescription("Gets the average share of correct answers in percent for all finished games of the quiz today")]
-    [ProducesResponseType<QuizAverageResponse>(StatusCodes.Status200OK, "Application/json", Description = "Returns the average percentage and the number of games today")]
+    [ProducesResponseType<QuizAverageResponse>(StatusCodes.Status200OK, "Application/json", Description = "Returns the average percentage and the number of games finished today")]
     [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to get the average")]
     public async Task<ActionResult<QuizAverageResponse>> GetTodayAverage(
         [Required][Description("A unique identifier for the quiz")] Guid quizId)
