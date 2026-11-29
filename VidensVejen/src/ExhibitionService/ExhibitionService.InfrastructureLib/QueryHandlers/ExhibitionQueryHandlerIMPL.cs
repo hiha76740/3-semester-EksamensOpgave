@@ -1,5 +1,6 @@
 using ExhibitionService.DomainLib.ValueObjects;
 using ExhibitionService.FacadeLib.Queries.DTOs;
+using ExhibitionService.FacadeLib.Queries.DTOs.Exhibitions;
 using ExhibitionService.FacadeLib.Queries.Interfaces;
 using ExhibitionService.InfrastructureLib.Persistence;
 using Microsoft.EntityFrameworkCore;

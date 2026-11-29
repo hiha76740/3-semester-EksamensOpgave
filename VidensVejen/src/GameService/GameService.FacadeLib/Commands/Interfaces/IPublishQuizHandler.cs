@@ -1,4 +1,4 @@
-using GameService.FacadeLib.Commands.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Quizzes;
 
 namespace GameService.FacadeLib.Commands.Interfaces;
 

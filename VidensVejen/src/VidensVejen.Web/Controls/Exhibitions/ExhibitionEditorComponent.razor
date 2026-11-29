@@ -383,7 +383,7 @@ else
         {
             await ExhibitionService.PublishRevisionAsync(id, request);
         }
-        else if (await ExhibitionService.CreateAsync(request) != HttpStatusCode.Created)
+        else if (await ExhibitionService.PublishAsync(request) != HttpStatusCode.Created)
         {
             _error = "Udstillingen kunne ikke publiceres.";
             return;
@@ -530,22 +530,22 @@ else
         );
     }
 
-    private CreateExhibitionRequest BuildPublicationRequest(
+    private PublishExhibitionRequest BuildPublicationRequest(
         Guid draftId, ExhibitionInputModel input, Guid imageId)
     {
-        return new CreateExhibitionRequest(
+        return new PublishExhibitionRequest(
             draftId,
             input.ExhibitionName,
             input.ExhibitionNameEn,
             imageId,
-            input.Subjects.Select(s => new CreateSubjectRequest(
+            input.Subjects.Select(s => new PublishSubjectRequest(
                 s.Title,
                 s.TitleEn,
                 GetSubjectSlug(s),
                 s.Description,
                 s.DescriptionEn,
                 s.IsQuiz ? s.QuizId : null,
-                s.IsQuiz ? [] : s.Topics.Select(t => new CreateTopicRequest(
+                s.IsQuiz ? [] : s.Topics.Select(t => new PublishTopicRequest(
                     t.Title,
                     t.TitleEn,
                     t.Description,

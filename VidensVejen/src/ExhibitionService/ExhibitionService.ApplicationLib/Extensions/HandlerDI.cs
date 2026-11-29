@@ -17,7 +17,7 @@ public static class HandlerDI
     public static IServiceCollection AddHandlerDI(this IServiceCollection services)
     {
         services.AddScoped<ICreateExhibitionDraftHandler, CreateExhibitionDraftHandler>();
-        services.AddScoped<ICreateExhibitionHandler, CreateExhibitionHandler>();
+        services.AddScoped<IPublishExhibitionHandler, PublishExhibitionHandler>();
         services.AddScoped<IUpdateExhibitionDraftHandler, UpdateExhibitionDraftHandler>();
         services.AddScoped<IDeleteExhibitionHandler, DeleteExhibitionHandler>();
         services.AddScoped<IDeleteExhibitionDraftHandler, DeleteExhibitionDraftHandler>();

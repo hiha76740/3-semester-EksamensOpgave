@@ -1,7 +1,7 @@
-using ExhibitionService.FacadeLib.Commands.DTOs;
-using ExhibitionService.FacadeLib.Queries.DTOs;
+using ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
+using ExhibitionService.FacadeLib.Queries.DTOs.Exhibitions;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
-using VidensVejen.ContractsLib.Responses.ExhibitionService;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 
 namespace ExhibitionService.Api.Mappers;
 
@@ -26,9 +26,9 @@ internal static class SubjectMapper
         return output;
     }
 
-    internal static CreateSubjectCommand AsCreateCommand(this CreateSubjectRequest request)
+    internal static PublishSubjectCommand AsPublishCommand(this PublishSubjectRequest request)
     {
-        var output = new CreateSubjectCommand(
+        var output = new PublishSubjectCommand(
             request.Title,
             request.TitleEn,
             request.Slug,
@@ -37,7 +37,7 @@ internal static class SubjectMapper
             request.QuizId,
             request.Topics
             .Select(
-                t => t.AsCreateCommand())
+                t => t.AsPublishCommand())
             .ToList()
             );
 

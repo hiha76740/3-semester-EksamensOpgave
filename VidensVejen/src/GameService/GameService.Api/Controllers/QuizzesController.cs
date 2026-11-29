@@ -5,7 +5,7 @@ using GameService.FacadeLib.Commands.Interfaces;
 using GameService.FacadeLib.Queries.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using VidensVejen.ContractsLib.Requests.GameService.Quizzes;
-using VidensVejen.ContractsLib.Responses.GameService;
+using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
 using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace GameService.Api.Controllers;
@@ -22,11 +22,11 @@ public class QuizzesController(
     [EndpointSummary("Publish a quiz.")]
     [EndpointDescription("Publish a quiz from the request and deletes the quiz draft in the same transaction.")]
     [ProducesResponseType(StatusCodes.Status200OK, Description = "Quiz published successfully.")]
-    [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "The quiz does not meet the rules for publishing.")]
+    [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to publish the quiz")]
     [ProducesResponseType(StatusCodes.Status404NotFound, Description = "Quiz draft was not found.")]
     public async Task<ActionResult> PublishQuiz(
         [Required][FromQuery][Description("A unique identifier for the quiz draft")] Guid quizDraftId,
-        [Required][Description("Object used to publish a quiz")] CreateQuizRequest request)
+        [Required][Description("Object used to publish a quiz")] PublishQuizRequest request)
     {
         try
         {

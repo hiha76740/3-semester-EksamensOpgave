@@ -1,7 +1,7 @@
-using ExhibitionService.FacadeLib.Commands.DTOs;
-using ExhibitionService.FacadeLib.Queries.DTOs;
+using ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
+using ExhibitionService.FacadeLib.Queries.DTOs.Exhibitions;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
-using VidensVejen.ContractsLib.Responses.ExhibitionService;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 
 namespace ExhibitionService.Api.Mappers;
 
@@ -24,16 +24,16 @@ internal static class ExhibitionMapper
         return output;
     }
 
-    internal static CreateExhibitionCommand AsCreateCommand(this CreateExhibitionRequest request)
+    internal static PublishExhibitionCommand AsPublishCommand(this PublishExhibitionRequest request)
     {
-        var output = new CreateExhibitionCommand(
+        var output = new PublishExhibitionCommand(
             request.Id,
             request.ExhibitionName,
             request.ExhibitionNameEn,
             request.ThemeImageId,
             request.Subjects
             .Select(
-                s => s.AsCreateCommand())
+                s => s.AsPublishCommand())
             .ToList(),
             request.RowVersion
             );

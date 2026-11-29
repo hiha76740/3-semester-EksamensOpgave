@@ -28,7 +28,7 @@ public class PublishExhibitionRevisionTests
         drafts.Setup(r => r.GetExhibitionDraftByIdAsync(draft.Id)).ReturnsAsync(draft);
         var images = new Mock<IImageService>();
         images.Setup(s => s.ExistsAsync(new ImageId(command.ThemeImageId))).ReturnsAsync(true);
-        ICreateExhibitionHandler handler = new CreateExhibitionHandler(exhibitions.Object, drafts.Object, images.Object, NullLogger<CreateExhibitionHandler>.Instance, unitOfWork.Object);
+        IPublishExhibitionHandler handler = new PublishExhibitionHandler(exhibitions.Object, drafts.Object, images.Object, NullLogger<PublishExhibitionHandler>.Instance, unitOfWork.Object);
         var originalId = original.Id;
 
         // Act
@@ -69,9 +69,9 @@ public class PublishExhibitionRevisionTests
         var drafts = new Mock<IExhibitionDraftRepository>();
         drafts.Setup(r => r.GetExhibitionDraftByIdAsync(draft.Id)).ReturnsAsync(draft);
         var unitOfWork = new Mock<IUnitOfWork>();
-        ICreateExhibitionHandler handler = new CreateExhibitionHandler(
+        IPublishExhibitionHandler handler = new PublishExhibitionHandler(
             exhibitions.Object, drafts.Object, Mock.Of<IImageService>(),
-            NullLogger<CreateExhibitionHandler>.Instance, unitOfWork.Object);
+            NullLogger<PublishExhibitionHandler>.Instance, unitOfWork.Object);
 
         // Act
         await Assert.ThrowsAsync<ConcurrencyConflictException>(() => handler.PublishRevisionAsync(draft.Id.Value, command));
@@ -88,7 +88,7 @@ public class PublishExhibitionRevisionTests
         // Arrange
         var exhibitions = new Mock<IExhibitionRepository>();
         var drafts = new Mock<IExhibitionDraftRepository>();
-        ICreateExhibitionHandler handler = new CreateExhibitionHandler(exhibitions.Object, drafts.Object, new Mock<IImageService>().Object, NullLogger<CreateExhibitionHandler>.Instance, Mock.Of<IUnitOfWork>());
+        IPublishExhibitionHandler handler = new PublishExhibitionHandler(exhibitions.Object, drafts.Object, new Mock<IImageService>().Object, NullLogger<PublishExhibitionHandler>.Instance, Mock.Of<IUnitOfWork>());
 
         // Act
         await Assert.ThrowsAsync<NotFoundException>(() => handler.PublishRevisionAsync(Guid.NewGuid(), ExhibitionTestData.Publication(Guid.NewGuid())));
@@ -106,7 +106,7 @@ public class PublishExhibitionRevisionTests
         var draft = ExhibitionDraft.Create();
         var drafts = new Mock<IExhibitionDraftRepository>();
         drafts.Setup(r => r.GetExhibitionDraftByIdAsync(draft.Id)).ReturnsAsync(draft);
-        ICreateExhibitionHandler handler = new CreateExhibitionHandler(exhibitions.Object, drafts.Object, new Mock<IImageService>().Object, NullLogger<CreateExhibitionHandler>.Instance, Mock.Of<IUnitOfWork>());
+        IPublishExhibitionHandler handler = new PublishExhibitionHandler(exhibitions.Object, drafts.Object, new Mock<IImageService>().Object, NullLogger<PublishExhibitionHandler>.Instance, Mock.Of<IUnitOfWork>());
 
         // Act
         await Assert.ThrowsAsync<DomainException>(() => handler.PublishRevisionAsync(draft.Id.Value, ExhibitionTestData.Publication(Guid.NewGuid())));
@@ -128,8 +128,8 @@ public class PublishExhibitionRevisionTests
         var drafts = new Mock<IExhibitionDraftRepository>();
         drafts.Setup(r => r.GetExhibitionDraftByIdAsync(draft.Id)).ReturnsAsync(draft);
         var work = new Mock<IUnitOfWork>();
-        ICreateExhibitionHandler handler = new CreateExhibitionHandler(
-            exhibitions.Object, drafts.Object, Mock.Of<IImageService>(), NullLogger<CreateExhibitionHandler>.Instance, work.Object);
+        IPublishExhibitionHandler handler = new PublishExhibitionHandler(
+            exhibitions.Object, drafts.Object, Mock.Of<IImageService>(), NullLogger<PublishExhibitionHandler>.Instance, work.Object);
 
         // Act
         await Assert.ThrowsAsync<ConcurrencyConflictException>(() => handler.PublishRevisionAsync(draft.Id.Value, command));

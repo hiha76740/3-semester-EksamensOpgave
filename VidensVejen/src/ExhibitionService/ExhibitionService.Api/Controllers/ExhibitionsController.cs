@@ -5,7 +5,7 @@ using ExhibitionService.FacadeLib.Commands.Interfaces;
 using ExhibitionService.FacadeLib.Queries.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
-using VidensVejen.ContractsLib.Responses.ExhibitionService;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace ExhibitionService.Api.Controllers;
@@ -13,7 +13,7 @@ namespace ExhibitionService.Api.Controllers;
 [Route("v1/exhibitions")]
 [ApiController]
 public class ExhibitionsController(
-    ICreateExhibitionHandler create,
+    IPublishExhibitionHandler publish,
     IDeleteExhibitionHandler delete,
     IExhibitionQueries queries
     ) : ControllerBase
@@ -67,18 +67,18 @@ public class ExhibitionsController(
     }
 
     [HttpPost]
-    [EndpointSummary("Create a exhibition")]
-    [EndpointDescription("Creates a new instance of exhibition")]
-    [ProducesResponseType(StatusCodes.Status201Created, Description = "Exhibition created successfully")]
-    [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to create exhibition")]
-    public async Task<ActionResult> CreateExhibition(
-         [Required][Description("Object used to create a exhibition")] CreateExhibitionRequest request)
+    [EndpointSummary("Publish a exhibition")]
+    [EndpointDescription("Publishes a instance of exhibition draft")]
+    [ProducesResponseType(StatusCodes.Status200OK, Description = "Exhibition published successfully")]
+    [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to publish exhibition")]
+    public async Task<ActionResult> PublishExhibition(
+         [Required][Description("Object used to publish a exhibition")] PublishExhibitionRequest request)
     {
         try
         {
-            await create.HandleAsync(request.AsCreateCommand());
+            await publish.HandleAsync(request.AsPublishCommand());
 
-            return Created();
+            return Ok();
         }
         catch (Exception ex)
         {
@@ -134,10 +134,10 @@ public class ExhibitionsController(
     }
 
     [HttpGet("quiz/inuse")]
-    [EndpointSummary("Check if image is in use")]
-    [EndpointDescription("Checks if the requested image is in use by any exhibition ")]
-    [ProducesResponseType<bool>(StatusCodes.Status200OK, "application/json", Description = "Returns true if image is in use")]
-    [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while checking requested image")]
+    [EndpointSummary("Check if quiz is in use")]
+    [EndpointDescription("Checks if the requested quiz is in use by any exhibition ")]
+    [ProducesResponseType<bool>(StatusCodes.Status200OK, "application/json", Description = "Returns true if quiz is in use")]
+    [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while checking requested quiz")]
     public async Task<ActionResult<bool>> CheckIfQuizInUse(
         [Required][Description("Unique identifier for a quiz")] Guid id)
     {

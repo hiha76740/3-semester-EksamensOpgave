@@ -1,6 +1,7 @@
-using VidensVejen.ContractsLib.Responses.GameService;
 using VidensVejen.ContractsLib.Requests.GameService.Drafts;
 using VidensVejen.ContractsLib.Requests.GameService.Quizzes;
+using VidensVejen.ContractsLib.Responses.GameService.Drafts;
+using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
 
 namespace VidensVejen.Web.ServicesInterfaces;
 
@@ -15,7 +16,7 @@ public interface IQuizService
     /// <param name="draftId">The draft to publish.</param>
     /// <param name="quiz"></param>
     /// <returns></returns>
-    Task<QuizIdResponse> PublishAsync(Guid draftId, CreateQuizRequest quiz);
+    Task<QuizIdResponse> PublishAsync(Guid draftId, PublishQuizRequest quiz);
 
     /// <summary>Creates an empty quiz draft and returns its identifier.</summary>
     Task<Guid> CreateDraftAsync();

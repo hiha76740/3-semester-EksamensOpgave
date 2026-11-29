@@ -5,9 +5,9 @@ using ExhibitionService.FacadeLib.Commands.Interfaces;
 using ExhibitionService.FacadeLib.Queries.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts;
-using VidensVejen.ContractsLib.Responses.ExhibitionService;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
 using VidensVejen.SharedKernelLib.Exceptions;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
 
 
 namespace ExhibitionService.Api.Controllers;
@@ -16,7 +16,7 @@ namespace ExhibitionService.Api.Controllers;
 [ApiController]
 public class ExhibitionDraftController(
     ICreateExhibitionDraftHandler create,
-    ICreateExhibitionHandler publish,
+    IPublishExhibitionHandler publish,
     IUpdateExhibitionDraftHandler update,
     IDeleteExhibitionDraftHandler delete,
     IExhibitionDraftQueries queries
@@ -116,11 +116,11 @@ public class ExhibitionDraftController(
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult> PublishRevision(
         [Required][Description("A unique identifier for an exhibition draft")] Guid id,
-        [Required][Description("Object used to publish a exhibition")] CreateExhibitionRequest request)
+        [Required][Description("Object used to publish a exhibition")] PublishExhibitionRequest request)
     {
         try
         {
-            await publish.PublishRevisionAsync(id, request.AsCreateCommand());
+            await publish.PublishRevisionAsync(id, request.AsPublishCommand());
             return NoContent();
         }
         catch (NotFoundException ex)

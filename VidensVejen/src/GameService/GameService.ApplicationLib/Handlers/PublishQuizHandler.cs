@@ -3,7 +3,7 @@ using GameService.ApplicationLib.Mappers;
 using GameService.ApplicationLib.Repositories;
 using GameService.DomainLib.Entities.Drafts;
 using GameService.DomainLib.Entities.Quizzes;
-using GameService.FacadeLib.Commands.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Quizzes;
 using GameService.FacadeLib.Commands.Interfaces;
 using Microsoft.Extensions.Logging;
 using VidensVejen.BuildingBlocksLib.UnitOfWork;

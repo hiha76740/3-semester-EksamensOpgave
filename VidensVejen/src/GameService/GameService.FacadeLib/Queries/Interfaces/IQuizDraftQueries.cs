@@ -1,4 +1,4 @@
-using GameService.FacadeLib.Queries.DTOs;
+using GameService.FacadeLib.Queries.DTOs.Drafts;
 
 namespace GameService.FacadeLib.Queries.Interfaces;
 

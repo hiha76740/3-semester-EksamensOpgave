@@ -1,7 +1,7 @@
-using GameService.FacadeLib.Commands.DTOs;
-using GameService.FacadeLib.Queries.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Drafts;
+using GameService.FacadeLib.Queries.DTOs.Drafts;
 using VidensVejen.ContractsLib.Requests.GameService.Drafts;
-using VidensVejen.ContractsLib.Responses.GameService;
+using VidensVejen.ContractsLib.Responses.GameService.Drafts;
 
 namespace GameService.Api.Mappers.Quizzes;
 
@@ -29,9 +29,9 @@ internal static class QuizDraftMapper
         return output;
     }
 
-    internal static DraftQuestionResponse AsResponse(this DraftQuestionDto dto)
+    internal static QuestionDraftResponse AsResponse(this QuestionDraftDto dto)
     {
-        var output = new DraftQuestionResponse(
+        var output = new QuestionDraftResponse(
             dto.Id,
             dto.Text,
             dto.TextEn,

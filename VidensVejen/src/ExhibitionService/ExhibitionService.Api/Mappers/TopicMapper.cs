@@ -1,7 +1,7 @@
-using ExhibitionService.FacadeLib.Commands.DTOs;
-using ExhibitionService.FacadeLib.Queries.DTOs;
+using ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
+using ExhibitionService.FacadeLib.Queries.DTOs.Exhibitions;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
-using VidensVejen.ContractsLib.Responses.ExhibitionService;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 
 namespace ExhibitionService.Api.Mappers;
 
@@ -27,9 +27,9 @@ internal static class TopicMapper
         return output;
     }
 
-    internal static CreateTopicCommand AsCreateCommand(this CreateTopicRequest request)
+    internal static PublishTopicCommand AsPublishCommand(this PublishTopicRequest request)
     {
-        var output = new CreateTopicCommand(
+        var output = new PublishTopicCommand(
             request.Title,
             request.TitleEn,
             request.Description,

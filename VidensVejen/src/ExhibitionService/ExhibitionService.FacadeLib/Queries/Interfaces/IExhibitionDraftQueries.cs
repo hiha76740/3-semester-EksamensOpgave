@@ -1,4 +1,4 @@
-using ExhibitionService.FacadeLib.Queries.DTOs;
+using ExhibitionService.FacadeLib.Queries.DTOs.Drafts;
 
 namespace ExhibitionService.FacadeLib.Queries.Interfaces;
 

@@ -1,7 +1,7 @@
 using GameService.ApplicationLib.Repositories;
 using GameService.ApplicationLib.Services;
 using GameService.DomainLib.Entities.Quizzes;
-using GameService.FacadeLib.Commands.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Quizzes;
 using GameService.FacadeLib.Commands.Interfaces;
 using Microsoft.Extensions.Logging;
 using VidensVejen.SharedKernelLib.Exceptions;

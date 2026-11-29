@@ -1,10 +1,10 @@
 using ExhibitionService.ApplicationLib.Repositories;
 using ExhibitionService.DomainLib.Entities;
-using ExhibitionService.FacadeLib.Commands.DTOs;
 using ExhibitionService.FacadeLib.Commands.Interfaces;
 using ExhibitionService.DomainLib.ValueObjects;
 using VidensVejen.SharedKernelLib.Exceptions;
 using ExhibitionService.ApplicationLib.Helpers;
+using ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
 
 namespace ExhibitionService.ApplicationLib.Handlers;
 

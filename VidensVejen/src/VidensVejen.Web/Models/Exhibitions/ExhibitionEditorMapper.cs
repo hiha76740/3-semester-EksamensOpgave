@@ -41,22 +41,22 @@ internal static class ExhibitionEditorMapper
         );
     }
 
-    internal static CreateExhibitionRequest BuildPublicationRequest(
+    internal static PublishExhibitionRequest BuildPublicationRequest(
         Guid draftId, ExhibitionInputModel input, Guid imageId, bool preserveSlug)
     {
-        return new CreateExhibitionRequest(
+        return new PublishExhibitionRequest(
             draftId,
             input.ExhibitionName,
             input.ExhibitionNameEn,
             imageId,
-            input.Subjects.Select(s => new CreateSubjectRequest(
+            input.Subjects.Select(s => new PublishSubjectRequest(
                 s.Title,
                 s.TitleEn,
                 GetSubjectSlug(s, preserveSlug),
                 s.Description,
                 s.DescriptionEn,
                 s.IsQuiz ? s.QuizId : null,
-                s.IsQuiz ? [] : s.Topics.Select(t => new CreateTopicRequest(
+                s.IsQuiz ? [] : s.Topics.Select(t => new PublishTopicRequest(
                     t.Title,
                     t.TitleEn,
                     t.Description,

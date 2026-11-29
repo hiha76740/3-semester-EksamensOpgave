@@ -1,4 +1,4 @@
-using GameService.FacadeLib.Commands.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Drafts;
 
 namespace GameService.FacadeLib.Commands.Interfaces;
 

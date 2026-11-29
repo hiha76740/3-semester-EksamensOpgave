@@ -1,5 +1,5 @@
 using GameService.DomainLib.Entities.Drafts;
-using GameService.FacadeLib.Queries.DTOs;
+using GameService.FacadeLib.Queries.DTOs.Drafts;
 using GameService.FacadeLib.Queries.Interfaces;
 using GameService.InfrastructureLib.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -28,7 +28,7 @@ public class QuizDraftQueryHandlerIMPL(GameDbContext db) : IQuizDraftQueries
                 d.EndMessage,
                 d.EndMessageEn,
                 d.Questions
-                    .Select(q => new DraftQuestionDto(
+                    .Select(q => new QuestionDraftDto(
                         q.Id.Value,
                         q.Text,
                         q.TextEn,
@@ -62,7 +62,7 @@ public class QuizDraftQueryHandlerIMPL(GameDbContext db) : IQuizDraftQueries
                 d.EndMessage,
                 d.EndMessageEn,
                 d.Questions
-                    .Select(q => new DraftQuestionDto(
+                    .Select(q => new QuestionDraftDto(
                         q.Id.Value,
                         q.Text,
                         q.TextEn,

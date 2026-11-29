@@ -1,6 +1,6 @@
 using GameService.DomainLib.Entities.Quizzes;
 using GameService.DomainLib.ValueObjects;
-using GameService.FacadeLib.Queries.DTOs;
+using GameService.FacadeLib.Queries.DTOs.Quizzes;
 using GameService.FacadeLib.Queries.Interfaces;
 using GameService.InfrastructureLib.Persistence;
 using Microsoft.EntityFrameworkCore;

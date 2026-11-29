@@ -1,6 +1,6 @@
 using ExhibitionService.DomainLib.Entities;
 using ExhibitionService.DomainLib.ValueObjects;
-using ExhibitionService.FacadeLib.Commands.DTOs;
+using ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
 
 namespace ExhibitionService.ApplicationLib.Helpers;
 

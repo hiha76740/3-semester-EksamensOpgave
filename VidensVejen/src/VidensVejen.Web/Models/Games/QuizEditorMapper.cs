@@ -1,6 +1,7 @@
 using VidensVejen.ContractsLib.Requests.GameService.Drafts;
 using VidensVejen.ContractsLib.Requests.GameService.Quizzes;
-using VidensVejen.ContractsLib.Responses.GameService;
+using VidensVejen.ContractsLib.Responses.GameService.Drafts;
+using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
 
 namespace VidensVejen.Web.Models.Games;
 
@@ -69,12 +70,12 @@ internal static class QuizEditorMapper
         };
     }
 
-    internal static CreateQuizRequest BuildRequest(Guid draftId, QuizInputModel input)
+    internal static PublishQuizRequest BuildRequest(Guid draftId, QuizInputModel input)
     {
         return new(draftId, input.Title, input.TitleEn, input.ExhibitionId.GetValueOrDefault(), input.QuizLayout,
-            input.Questions.Select(question => new CreateQuestionRequest(
+            input.Questions.Select(question => new PublishQuestionRequest(
                 question.Text, question.TextEn,
-                question.Answers.Select(answer => new CreateChoiceRequest(
+                question.Answers.Select(answer => new PublishChoiceRequest(
                     answer.Text, answer.TextEn, answer.IsCorrect,
                     answer.Feedback, answer.FeedbackEn)).ToList())).ToList(),
             input.EndMessage, input.EndMessageEn, input.Instruction, input.InstructionEn, input.RowVersion);

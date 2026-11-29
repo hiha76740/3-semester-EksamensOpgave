@@ -1,11 +1,11 @@
 using GameService.DomainLib.ValueObjects.Quizzes;
-using GameService.FacadeLib.Commands.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Quizzes;
 
 namespace GameService.ApplicationLib.Mappers;
 
 internal static class QuestionMapper
 {
-    internal static List<NewQuestion> AsNewQuestions(this List<CreateQuestionCommand> commands)
+    internal static List<NewQuestion> AsNewQuestions(this List<PublishQuestionCommand> commands)
     {
         var questions = new List<NewQuestion>();
 

@@ -1,7 +1,7 @@
-using ExhibitionService.FacadeLib.Commands.DTOs;
-using ExhibitionService.FacadeLib.Queries.DTOs;
+using ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
+using ExhibitionService.FacadeLib.Queries.DTOs.Drafts;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts;
-using VidensVejen.ContractsLib.Responses.ExhibitionService;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
 
 namespace ExhibitionService.Api.Mappers;
 

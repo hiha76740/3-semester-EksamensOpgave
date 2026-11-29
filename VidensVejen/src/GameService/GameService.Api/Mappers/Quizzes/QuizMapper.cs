@@ -1,13 +1,13 @@
-using GameService.FacadeLib.Commands.DTOs;
-using GameService.FacadeLib.Queries.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Quizzes;
+using GameService.FacadeLib.Queries.DTOs.Quizzes;
 using VidensVejen.ContractsLib.Requests.GameService.Quizzes;
-using VidensVejen.ContractsLib.Responses.GameService;
+using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
 
 namespace GameService.Api.Mappers.Quizzes;
 
 internal static class QuizMapper
 {
-    internal static PublishQuizCommand AsPublishCommand(this CreateQuizRequest request, Guid draftId)
+    internal static PublishQuizCommand AsPublishCommand(this PublishQuizRequest request, Guid draftId)
     {
         var output = new PublishQuizCommand(
             draftId,

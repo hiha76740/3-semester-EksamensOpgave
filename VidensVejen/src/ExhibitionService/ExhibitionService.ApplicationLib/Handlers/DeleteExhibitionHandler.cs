@@ -2,7 +2,7 @@ using System.Data;
 using System.Text.Json;
 using ExhibitionService.ApplicationLib.Repositories;
 using ExhibitionService.DomainLib.ValueObjects;
-using ExhibitionService.FacadeLib.Commands.DTOs;
+using ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
 using ExhibitionService.FacadeLib.Commands.Interfaces;
 using Microsoft.Extensions.Logging;
 using VidensVejen.BuildingBlocksLib.Messaging.Outbox;

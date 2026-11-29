@@ -5,7 +5,7 @@ using GameService.FacadeLib.Commands.Interfaces;
 using GameService.FacadeLib.Queries.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using VidensVejen.ContractsLib.Requests.GameService.Drafts;
-using VidensVejen.ContractsLib.Responses.GameService;
+using VidensVejen.ContractsLib.Responses.GameService.Drafts;
 using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace GameService.Api.Controllers;

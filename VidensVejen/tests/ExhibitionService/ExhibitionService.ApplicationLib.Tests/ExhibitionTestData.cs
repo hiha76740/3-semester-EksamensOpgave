@@ -1,6 +1,8 @@
 using ExhibitionService.DomainLib.Entities;
 using ExhibitionService.DomainLib.ValueObjects;
 using ExhibitionService.FacadeLib.Commands.DTOs;
+using ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
+using ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
 
 namespace ExhibitionService.ApplicationLib.Tests;
 
@@ -12,10 +14,10 @@ internal static class ExhibitionTestData
             [new NewSubject("Quiz", "Quiz EN", "quiz", "Description", "Description EN", Guid.NewGuid(), [])]);
     }
 
-    internal static CreateExhibitionCommand Publication(Guid id)
+    internal static PublishExhibitionCommand Publication(Guid id)
     {
-        return new CreateExhibitionCommand(id, "New", "New EN", Guid.NewGuid(),
-            [new CreateSubjectCommand("Quiz", "Quiz EN", "quiz", "Description", "Description EN", Guid.NewGuid(), [])], []);
+        return new PublishExhibitionCommand(id, "New", "New EN", Guid.NewGuid(),
+            [new PublishSubjectCommand("Quiz", "Quiz EN", "quiz", "Description", "Description EN", Guid.NewGuid(), [])], []);
     }
 
     internal static UpdateExhibitionDraftCommand DraftContent(Guid id)

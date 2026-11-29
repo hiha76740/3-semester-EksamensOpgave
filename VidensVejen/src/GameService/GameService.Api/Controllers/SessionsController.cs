@@ -4,7 +4,7 @@ using GameService.Api.Mappers.Sessions;
 using GameService.FacadeLib.Commands.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using VidensVejen.ContractsLib.Requests.GameService.Sessions;
-using VidensVejen.ContractsLib.Responses.GameService;
+using VidensVejen.ContractsLib.Responses.GameService.Sessions;
 using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace GameService.Api.Controllers;

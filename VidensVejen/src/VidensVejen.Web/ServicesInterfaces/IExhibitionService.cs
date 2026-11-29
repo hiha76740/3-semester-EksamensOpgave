@@ -1,7 +1,8 @@
 using System.Net;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
-using VidensVejen.ContractsLib.Responses.ExhibitionService;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 
 namespace VidensVejen.Web.ServicesInterfaces;
 
@@ -25,10 +26,10 @@ public interface IExhibitionService
     /// <summary>Deletes the specified published exhibition.</summary>
     Task DeletePublishedAsync(Guid exhibitionId, byte[] rowVersion);
 
-    /// <summary>Creates an exhibition with its theme image.</summary>
+    /// <summary>Publishes an exhibition with its theme image.</summary>
     /// <param name="exhibition">The exhibition and its content.</param>
     /// <returns>The status code returned by ExhibitionService.</returns>
-    Task<HttpStatusCode> CreateAsync(CreateExhibitionRequest exhibition);
+    Task<HttpStatusCode> PublishAsync(PublishExhibitionRequest exhibition);
 
     /// <summary>Creates an empty exhibition draft and returns its identifier.</summary>
     Task<Guid> CreateDraftAsync();
@@ -40,7 +41,7 @@ public interface IExhibitionService
     Task<CreatedExhibitionRevisionResponse> CreateRevisionDraftAsync(Guid exhibitionId, UpdateExhibitionDraftRequest draft);
 
     /// <summary>Publishes the edit draft over the original exhibition.</summary>
-    Task PublishRevisionAsync(Guid draftId, CreateExhibitionRequest exhibition);
+    Task PublishRevisionAsync(Guid draftId, PublishExhibitionRequest exhibition);
 
     /// <summary>Gets an existing exhibition draft.</summary>
     Task<ExhibitionDraftResponse> GetDraftAsync(Guid draftId);

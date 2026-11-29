@@ -4,7 +4,8 @@ using Microsoft.AspNetCore.Components.WebAssembly.Http;
 using VidensVejen.ContractsLib.Requests.GameService.Drafts;
 using VidensVejen.ContractsLib.Requests.GameService.Quizzes;
 using VidensVejen.Web.ServicesInterfaces;
-using VidensVejen.ContractsLib.Responses.GameService;
+using VidensVejen.ContractsLib.Responses.GameService.Drafts;
+using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
 
 namespace VidensVejen.Web.Services;
 
@@ -17,7 +18,7 @@ public class QuizService(HttpClient httpClient) : IQuizService
 
     private const string DraftUrl = "/quiz-drafts-api";
 
-    async Task<QuizIdResponse> IQuizService.PublishAsync(Guid draftId, CreateQuizRequest quiz)
+    async Task<QuizIdResponse> IQuizService.PublishAsync(Guid draftId, PublishQuizRequest quiz)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, $"{BaseUrl}?quizDraftId={draftId:D}")
         {

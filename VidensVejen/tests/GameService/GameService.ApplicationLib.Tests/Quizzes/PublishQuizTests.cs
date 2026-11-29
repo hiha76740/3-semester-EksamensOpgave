@@ -3,7 +3,7 @@ using GameService.ApplicationLib.Handlers;
 using GameService.ApplicationLib.Repositories;
 using GameService.DomainLib.Entities.Drafts;
 using GameService.DomainLib.Entities.Quizzes;
-using GameService.FacadeLib.Commands.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Quizzes;
 using GameService.FacadeLib.Commands.Interfaces;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
@@ -17,9 +17,9 @@ public class PublishQuizTests
     private static PublishQuizCommand PublishCommand(Guid draftId)
     {
         return new PublishQuizCommand(draftId, "Quiz", "Quiz EN", Guid.NewGuid(), "vertical",
-            [new CreateQuestionCommand("Question", "Question EN",
-                [new CreateChoiceCommand("Yes", "Yes EN", true, "Correct", "Correct EN"),
-                 new CreateChoiceCommand("No", "No EN", false, "Incorrect", "Incorrect EN")])],
+            [new PublishQuestionCommand("Question", "Question EN",
+                [new PublishChoiceCommand("Yes", "Yes EN", true, "Correct", "Correct EN"),
+                 new PublishChoiceCommand("No", "No EN", false, "Incorrect", "Incorrect EN")])],
             "Done", "Done EN", "Instructions", "Instructions EN", [1, 2, 3]);
     }
 

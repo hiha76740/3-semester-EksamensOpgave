@@ -4,7 +4,8 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Components.WebAssembly.Http;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
-using VidensVejen.ContractsLib.Responses.ExhibitionService;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 using VidensVejen.Web.ServicesInterfaces;
 
 namespace VidensVejen.Web.Services;
@@ -67,7 +68,7 @@ public class ExhibitionService(HttpClient httpClient) : IExhibitionService
         response.EnsureSuccessStatusCode();
     }
 
-    async Task<HttpStatusCode> IExhibitionService.CreateAsync(CreateExhibitionRequest exhibition)
+    async Task<HttpStatusCode> IExhibitionService.PublishAsync(PublishExhibitionRequest exhibition)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, BaseUrl)
         {
@@ -110,7 +111,7 @@ public class ExhibitionService(HttpClient httpClient) : IExhibitionService
             ?? throw new JsonException("The created revision draft response was empty.");
     }
 
-    async Task IExhibitionService.PublishRevisionAsync(Guid draftId, CreateExhibitionRequest exhibition)
+    async Task IExhibitionService.PublishRevisionAsync(Guid draftId, PublishExhibitionRequest exhibition)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, $"{DraftBaseUrl}/{draftId:D}/publish-revision")
         {
