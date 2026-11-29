@@ -23,7 +23,6 @@ services:
       retries: 3
       start_period: 60s
 
-
 # -------- Frontend Kiosk --------
 
   VidensVejen-Frontend-Kiosk:
@@ -46,7 +45,6 @@ services:
       timeout: 3s
       retries: 3
       start_period: 60s
-
 
 # -------- Proxy --------
 
@@ -136,13 +134,13 @@ services:
       - "--resources-path"
       - "/components"
     depends_on:
-      - VidensVejen-UserService
+      VidensVejen-UserService:
           condition: service_healthy
-      - placement
+      placement:
           condition: service_started
-      - scheduler
+      scheduler:
           condition: service_started
-      - kafka-broker
+      kafka-broker:
           condition: service_started
     volumes:
       - "./components:/components:ro"
@@ -216,13 +214,13 @@ services:
       - "--resources-path"
       - "/components"
     depends_on:
-      - VidensVejen-AuthService
+      VidensVejen-AuthService:
           condition: service_healthy
-      - placement
+      placement:
           condition: service_started
-      - scheduler
+      scheduler:
           condition: service_started
-      - kafka-broker
+      kafka-broker:
           condition: service_started
     volumes:
       - "./components:/components:ro"
@@ -292,13 +290,13 @@ services:
       - "--resources-path"
       - "/components"
     depends_on:
-      - VidensVejen-ExhibitionService
+      VidensVejen-ExhibitionService:
           condition: service_healthy
-      - placement
+      placement:
           condition: service_started
-      - scheduler
+      scheduler:
           condition: service_started
-      - kafka-broker
+      kafka-broker:
           condition: service_started
     volumes:
       - "./components:/components:ro"
@@ -368,13 +366,13 @@ services:
       - "--resources-path"
       - "/components"
     depends_on:
-      - VidensVejen-GameService
+      VidensVejen-GameService:
           condition: service_healthy
-      - placement
+      placement:
           condition: service_started
-      - scheduler
+      scheduler:
           condition: service_started
-      - kafka-broker
+      kafka-broker:
           condition: service_started
     volumes:
       - "./components:/components:ro"
@@ -444,13 +442,13 @@ services:
       - "--resources-path"
       - "/components"
     depends_on:
-      - VidensVejen-StatisticsService
+      VidensVejen-StatisticsService:
           condition: service_healthy
-      - placement
+      placement:
           condition: service_started
-      - scheduler
+      scheduler:
           condition: service_started
-      - kafka-broker
+      kafka-broker:
           condition: service_started
     volumes:
       - "./components:/components:ro"
@@ -524,13 +522,13 @@ services:
       - "--resources-path"
       - "/components"
     depends_on:
-      - VidensVejen-ImageService
+      VidensVejen-ImageService:
           condition: service_healthy
-      - placement
+      placement:
           condition: service_started
-      - scheduler
+      scheduler:
           condition: service_started
-      - kafka-broker
+      kafka-broker:
           condition: service_started
     volumes:
       - "./components:/components:ro"
