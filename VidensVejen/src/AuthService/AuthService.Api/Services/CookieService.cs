@@ -12,7 +12,7 @@ public class CookieService : ICookieService
         context.Response.Cookies.Append("accessToken", token.AccessToken,
            new CookieOptions
            {
-               Expires = DateTimeOffset.UtcNow.AddDays(1),
+               Expires = DateTimeOffset.UtcNow.AddHours(8),
                HttpOnly = true,
                IsEssential = true,
                Secure = true,
@@ -22,7 +22,7 @@ public class CookieService : ICookieService
         context.Response.Cookies.Append("refreshToken", token.RefreshToken,
             new CookieOptions
             {
-                Expires = DateTimeOffset.UtcNow.AddDays(7),
+                Expires = DateTimeOffset.UtcNow.AddHours(8),
                 HttpOnly = true,
                 IsEssential = true,
                 Secure = true,

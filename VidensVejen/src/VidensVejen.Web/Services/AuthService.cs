@@ -27,6 +27,16 @@ public class AuthService(HttpClient httpClient) : IAuthService
         return (int)response.StatusCode;
     }
 
+    async Task IAuthService.RefreshAsync()
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post, $"{_baseUrl}/refresh-token");
+        request.SetBrowserRequestCredentials(BrowserRequestCredentials.Include);
+
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+        using var response = await httpClient.SendAsync(request, timeout.Token);
+        response.EnsureSuccessStatusCode();
+    }
+
     async Task IAuthService.LogOut()
     {
         var request = new HttpRequestMessage(HttpMethod.Post, $"{_baseUrl}/logout");

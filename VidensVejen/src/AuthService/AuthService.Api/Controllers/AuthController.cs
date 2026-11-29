@@ -67,7 +67,7 @@ public class AuthController(
 
 
     [HttpPost("refresh-token")]
-    [Authorize]
+    [AllowAnonymous]
     [EndpointSummary("This endpoint will create a new refresh token")]
     [EndpointDescription("Creates a new refresh token when all required info is given")]
     [ProducesResponseType(StatusCodes.Status200OK, Description = "Refresh token was created succesfully")]

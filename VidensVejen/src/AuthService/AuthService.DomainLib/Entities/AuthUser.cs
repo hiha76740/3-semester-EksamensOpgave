@@ -132,7 +132,7 @@ public class AuthUser
             throw new DomainException("Refresh token could not be set, no value");
 
         if (refreshExpiryTime == true)
-            RefreshTokenExpiryTime = DateTime.UtcNow.AddDays(7);
+            RefreshTokenExpiryTime = DateTime.UtcNow.AddHours(8);
 
         RefreshToken = refreshToken;
     }
