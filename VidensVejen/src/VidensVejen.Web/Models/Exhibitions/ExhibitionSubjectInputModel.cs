@@ -40,9 +40,13 @@ public sealed class ExhibitionSubjectInputModel
     /// </summary>
     public Guid? QuizId { get; set; }
 
-    /// <summary>Gets or sets the identifier of the linked quiz draft.</summary>
+    /// <summary>
+    /// Gets or sets the identifier of the linked quiz draft.
+    /// </summary>
     public Guid? QuizDraftId { get; set; }
 
-    /// <summary>Gets the topics shown for a content subject.</summary>
+    /// <summary>
+    /// Gets the topics shown for a content subject.
+    /// </summary>
     public List<ExhibitionTopicInputModel> Topics { get; } = [];
 }
