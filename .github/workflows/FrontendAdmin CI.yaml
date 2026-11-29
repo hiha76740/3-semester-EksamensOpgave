@@ -1,4 +1,4 @@
-name: FrontendKiosk CI
+name: FrontendAdmin CI
 
 on:
   push:
