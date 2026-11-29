@@ -39,7 +39,6 @@ jobs:
 
       - name: Test Domain
         run: dotnet test --project ${{ env.DOMAIN_PROJECT_PATH }}
-          --configuration Release
           --no-restore
           --no-build
           --verbosity normal
