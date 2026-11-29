@@ -23,6 +23,7 @@ services:
       retries: 3
       start_period: 60s
 
+
 # -------- Frontend Kiosk --------
 
   VidensVejen-Frontend-Kiosk:
@@ -45,6 +46,7 @@ services:
       timeout: 3s
       retries: 3
       start_period: 60s
+
 
 # -------- Proxy --------
 
@@ -135,9 +137,13 @@ services:
       - "/components"
     depends_on:
       - VidensVejen-UserService
+          condition: service_healthy
       - placement
+          condition: service_started
       - scheduler
+          condition: service_started
       - kafka-broker
+          condition: service_started
     volumes:
       - "./components:/components:ro"
     network_mode: "service:VidensVejen-UserService"
@@ -211,9 +217,13 @@ services:
       - "/components"
     depends_on:
       - VidensVejen-AuthService
+          condition: service_healthy
       - placement
+          condition: service_started
       - scheduler
+          condition: service_started
       - kafka-broker
+          condition: service_started
     volumes:
       - "./components:/components:ro"
     network_mode: "service:VidensVejen-AuthService"
@@ -283,9 +293,13 @@ services:
       - "/components"
     depends_on:
       - VidensVejen-ExhibitionService
+          condition: service_healthy
       - placement
+          condition: service_started
       - scheduler
+          condition: service_started
       - kafka-broker
+          condition: service_started
     volumes:
       - "./components:/components:ro"
     network_mode: "service:VidensVejen-ExhibitionService"
@@ -355,9 +369,13 @@ services:
       - "/components"
     depends_on:
       - VidensVejen-GameService
+          condition: service_healthy
       - placement
+          condition: service_started
       - scheduler
+          condition: service_started
       - kafka-broker
+          condition: service_started
     volumes:
       - "./components:/components:ro"
     network_mode: "service:VidensVejen-GameService"
@@ -427,9 +445,13 @@ services:
       - "/components"
     depends_on:
       - VidensVejen-StatisticsService
+          condition: service_healthy
       - placement
+          condition: service_started
       - scheduler
+          condition: service_started
       - kafka-broker
+          condition: service_started
     volumes:
       - "./components:/components:ro"
     network_mode: "service:VidensVejen-StatisticsService"
@@ -503,9 +525,13 @@ services:
       - "/components"
     depends_on:
       - VidensVejen-ImageService
+          condition: service_healthy
       - placement
+          condition: service_started
       - scheduler
+          condition: service_started
       - kafka-broker
+          condition: service_started
     volumes:
       - "./components:/components:ro"
     network_mode: "service:VidensVejen-ImageService"
