@@ -6,8 +6,6 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
 
-// Add services to the container.
-
 builder.Services.AddDatabaseDI(builder.Configuration);
 
 builder.Services.AddHandlerDI();
@@ -30,13 +28,16 @@ builder.Services.AddOpenApi(options =>
 var app = builder.Build();
 app.Services.ApplyDatabaseMigrations();
 
-app.MapDefaultEndpoints();
-
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+    app.MapDefaultEndpoints();
     app.MapOpenApi();
     app.AddCustomScalar(serviceName);
+}
+else
+{
+    app.MapHealthChecks("/health");
 }
 
 app.UseHttpsRedirection();
