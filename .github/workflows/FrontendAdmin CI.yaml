@@ -7,7 +7,6 @@ on:
     paths:
       - "VidensVejen/src/VidensVejen.Web/**"
       - "VidensVejen/src/Shared/**"
-      - "VidensVejen/tests/VidensVejen.Web.Tests/**"
 
 permissions:
   contents: read
