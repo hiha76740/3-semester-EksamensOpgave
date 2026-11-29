@@ -1,6 +1,5 @@
 @page "/users"
 @attribute [Authorize(Policy = "Users.Access")]
-@using VidensVejen.Web.Helpers
 
 @inject IUserService UserService
 @inject IAuthUserService AuthUsers
@@ -81,11 +80,12 @@
             }
 
             var account = await AuthUsers.GetByIdAsync(user.Id);
-            var confirmed = await DeleteConfirmation.ConfirmAsync(Dialog,
+            var confirmed = await Dialog.Confirm(
                 $"Vil du slette {user.Firstname} {user.Surname} ({account.Email})?",
-                "Slet bruger");
+                "Slet bruger",
+                new ConfirmOptions { OkButtonText = "Slet", CancelButtonText = "Annullér" });
 
-            if (!confirmed)
+            if (confirmed != true)
             {
                 return;
             }
