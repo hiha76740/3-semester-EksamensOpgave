@@ -2,32 +2,78 @@ using VidensVejen.ContractsLib.Requests.GameService.Drafts;
 using VidensVejen.ContractsLib.Requests.GameService.Quizzes;
 using VidensVejen.ContractsLib.Responses.GameService.Drafts;
 using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
+using VidensVejen.Web.Models.Games;
 
-namespace VidensVejen.Web.Models.Games;
+namespace VidensVejen.Web.Mappers;
 
 internal static class QuizEditorMapper
 {
     internal static QuizInputModel FromDraft(QuizDraftResponse draft)
     {
         return Create(
-        draft.Title, draft.TitleEn, draft.ExhibitionId, draft.QuizLayout, draft.Instruction, draft.InstructionEn,
-        draft.EndMessage, draft.EndMessageEn, draft.Questions.Select(question => MapQuestion(
-            question.Text, question.TextEn, question.Choices.Select(choice =>
-                MapAnswer(choice.Text, choice.TextEn, choice.CorrectAnswer, choice.Feedback, choice.FeedbackEn)))));
+            draft.Title,
+            draft.TitleEn,
+            draft.ExhibitionId,
+            draft.QuizLayout,
+            draft.Instruction,
+            draft.InstructionEn,
+            draft.EndMessage,
+            draft.EndMessageEn,
+            draft.Questions
+                .Select(question => MapQuestion(
+                    question.Text,
+                    question.TextEn,
+                    question.Choices
+                        .Select(choice => MapAnswer(
+                            choice.Text,
+                            choice.TextEn,
+                            choice.CorrectAnswer,
+                            choice.Feedback,
+                            choice.FeedbackEn
+                            )
+                        )
+                    )
+                )
+        );
     }
 
     internal static QuizInputModel FromPublished(QuizResponse quiz)
     {
         return Create(
-        quiz.Title, quiz.TitleEn, quiz.ExhibitionId, quiz.QuizLayout, quiz.Instruction, quiz.InstructionEn,
-        quiz.EndMessage, quiz.EndMessageEn, quiz.Questions.Select(question => MapQuestion(
-            question.Text, question.TextEn, question.Choices.Select(choice =>
-                MapAnswer(choice.Text, choice.TextEn, choice.CorrectAnswer, choice.Feedback, choice.FeedbackEn)))));
+            quiz.Title,
+            quiz.TitleEn,
+            quiz.ExhibitionId,
+            quiz.QuizLayout,
+            quiz.Instruction,
+            quiz.InstructionEn,
+            quiz.EndMessage,
+            quiz.EndMessageEn,
+            quiz.Questions.Select(question => MapQuestion(
+                question.Text,
+                question.TextEn,
+                question.Choices.Select(choice => MapAnswer(
+                    choice.Text,
+                    choice.TextEn,
+                    choice.CorrectAnswer,
+                    choice.Feedback,
+                    choice.FeedbackEn
+                    )
+                )
+            ))
+        );
     }
 
-    private static QuizInputModel Create(string? title, string? titleEn, Guid? exhibitionId,
-        string? layout, string? instruction, string? instructionEn, string? endMessage, string? endMessageEn,
-        IEnumerable<QuizQuestionInputModel> questions)
+    private static QuizInputModel Create(
+        string? title,
+        string? titleEn,
+        Guid? exhibitionId,
+        string? layout,
+        string? instruction,
+        string? instructionEn,
+        string? endMessage,
+        string? endMessageEn,
+        IEnumerable<QuizQuestionInputModel> questions
+        )
     {
         var model = new QuizInputModel
         {
@@ -47,18 +93,29 @@ internal static class QuizEditorMapper
         return model;
     }
 
-    private static QuizQuestionInputModel MapQuestion(string? text, string? textEn,
-        IEnumerable<QuizAnswerInputModel> answers)
+    private static QuizQuestionInputModel MapQuestion(
+        string? text,
+        string? textEn,
+        IEnumerable<QuizAnswerInputModel> answers
+        )
     {
-        var question = new QuizQuestionInputModel { Text = text ?? string.Empty, TextEn = textEn ?? string.Empty };
+        var question = new QuizQuestionInputModel
+        {
+            Text = text ?? string.Empty,
+            TextEn = textEn ?? string.Empty
+        };
         question.Answers.Clear();
         question.Answers.AddRange(answers);
 
         return question;
     }
 
-    private static QuizAnswerInputModel MapAnswer(string? text, string? textEn,
-        bool correctAnswer, string? feedback, string? feedbackEn)
+    private static QuizAnswerInputModel MapAnswer(
+        string? text,
+        string? textEn,
+        bool correctAnswer,
+        string? feedback,
+        string? feedbackEn)
     {
         return new()
         {
@@ -72,24 +129,56 @@ internal static class QuizEditorMapper
 
     internal static PublishQuizRequest BuildRequest(Guid draftId, QuizInputModel input)
     {
-        return new(draftId, input.Title, input.TitleEn, input.ExhibitionId.GetValueOrDefault(), input.QuizLayout,
+        return new(
+            draftId,
+            input.Title,
+            input.TitleEn,
+            input.ExhibitionId.GetValueOrDefault(),
+            input.QuizLayout,
             input.Questions.Select(question => new PublishQuestionRequest(
-                question.Text, question.TextEn,
+                question.Text,
+                question.TextEn,
                 question.Answers.Select(answer => new PublishChoiceRequest(
-                    answer.Text, answer.TextEn, answer.IsCorrect,
-                    answer.Feedback, answer.FeedbackEn)).ToList())).ToList(),
-            input.EndMessage, input.EndMessageEn, input.Instruction, input.InstructionEn, input.RowVersion);
+                    answer.Text,
+                    answer.TextEn,
+                    answer.IsCorrect,
+                    answer.Feedback,
+                    answer.FeedbackEn
+                    ))
+                .ToList()
+            )).ToList(),
+            input.EndMessage,
+            input.EndMessageEn,
+            input.Instruction,
+            input.InstructionEn,
+            input.RowVersion
+        );
     }
 
     internal static UpdateQuizDraftRequest BuildDraftRequest(QuizInputModel input)
     {
-        return new(input.Title, input.TitleEn, input.ExhibitionId, input.QuizLayout,
+        return new(
+            input.Title,
+            input.TitleEn,
+            input.ExhibitionId,
+            input.QuizLayout,
             input.Questions.Select(question => new UpdateQuestionDraftRequest(
-                question.Text, question.TextEn,
+                question.Text,
+                question.TextEn,
                 question.Answers.Select(answer => new UpdateChoiceDraftRequest(
-                    answer.Text, answer.TextEn, answer.IsCorrect,
-                    answer.Feedback, answer.FeedbackEn)).ToList())).ToList(),
-            input.EndMessage, input.EndMessageEn, input.Instruction, input.InstructionEn, input.RowVersion);
+                    answer.Text,
+                    answer.TextEn,
+                    answer.IsCorrect,
+                    answer.Feedback
+                    , answer.FeedbackEn
+                    )).ToList()
+                )).ToList(),
+            input.EndMessage,
+            input.EndMessageEn,
+            input.Instruction,
+            input.InstructionEn,
+            input.RowVersion
+            );
     }
 
     internal static void ValidatePublication(QuizInputModel input, List<string> errors)

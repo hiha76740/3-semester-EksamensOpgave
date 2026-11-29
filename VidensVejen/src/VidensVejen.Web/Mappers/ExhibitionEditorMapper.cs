@@ -1,7 +1,8 @@
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
+using VidensVejen.Web.Models.Exhibitions;
 
-namespace VidensVejen.Web.Models.Exhibitions;
+namespace VidensVejen.Web.Mappers;
 
 internal static class ExhibitionEditorMapper
 {
