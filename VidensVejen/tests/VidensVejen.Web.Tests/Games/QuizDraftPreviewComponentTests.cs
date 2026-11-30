@@ -2,6 +2,12 @@ namespace VidensVejen.Web.Tests.Games;
 
 public class QuizDraftPreviewComponentTests : BunitContext
 {
+    public QuizDraftPreviewComponentTests()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        Services.AddRadzenComponents();
+    }
+
     [Fact]
     public void Render_GivenEmptyContent_ShowsPlaceholders()
     {
@@ -32,5 +38,19 @@ public class QuizDraftPreviewComponentTests : BunitContext
         Assert.Contains("Glascontainer", cut.Markup);
         Assert.Contains("Papircontainer", cut.Markup);
         Assert.DoesNotContain("Dit første spørgsmål vises her.", cut.Markup);
+    }
+    [Theory]
+    [InlineData("Vertikalt", false)]
+    [InlineData("Horisontalt", true)]
+    public void Render_GivenLayout_UsesSharedAnswerLayout(string layout, bool horizontal)
+    {
+        // Act
+        var cut = Render<QuizDraftPreviewComponent>(p => p.Add(c => c.Question, new QuizQuestionInputModel())
+            .Add(c => c.Layout, layout));
+
+        // Assert
+        Assert.Equal(layout, cut.FindComponent<KioskQuizAnswers>().Instance.Layout);
+        Assert.Equal(horizontal, cut.Find(".quiz-answers").ClassList.Contains("quiz-answers-horizontal"));
+        Assert.Equal(2, cut.FindAll("button").Count);
     }
 }

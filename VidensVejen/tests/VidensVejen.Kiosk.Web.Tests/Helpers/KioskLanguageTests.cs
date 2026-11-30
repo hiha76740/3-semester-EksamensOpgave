@@ -1,5 +1,3 @@
-using VidensVejen.KioskUiLib;
-
 namespace VidensVejen.Kiosk.Web.Tests.Helpers;
 
 public class KioskLanguageTests

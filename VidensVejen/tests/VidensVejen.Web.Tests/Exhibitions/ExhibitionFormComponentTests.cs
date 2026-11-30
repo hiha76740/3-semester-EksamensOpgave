@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Components.Forms;
-
 namespace VidensVejen.Web.Tests.Exhibitions;
 
 public class ExhibitionFormComponentTests : BunitContext
@@ -125,5 +123,23 @@ public class ExhibitionFormComponentTests : BunitContext
         Assert.Null(model.MascotFile);
         Assert.Null(model.FrameFile);
         Assert.Contains("Vælg et billede på højst 5 MB.", cut.Markup);
+    }
+    [Fact]
+    public void Preview_GivenClick_SendsUnsavedModelWithoutSaving()
+    {
+        // Arrange
+        var model = new ExhibitionInputModel { Subjects = [], ExhibitionName = "Ugemt navn" };
+        ExhibitionInputModel? preview = null;
+        var saves = 0;
+        var cut = Render<ExhibitionFormComponent>(p => p.Add(c => c.Model, model)
+            .Add(c => c.SubmitButtonText, "Publicér").Add(c => c.CanSaveDraft, true)
+            .Add(c => c.PreviewCallback, value => preview = value).Add(c => c.SaveDraftCallback, _ => saves++));
+
+        // Act
+        cut.FindComponents<RadzenButton>().Single(b => b.Instance.Text == "Vis kiosk-preview").Find("button").Click();
+
+        // Assert
+        Assert.Same(model, preview);
+        Assert.Equal(0, saves);
     }
 }

@@ -238,7 +238,7 @@ public class HomeTests : BunitContext
         // Arrange
         Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>().NavigateTo("/?demo=true");
         _exhibitions.Setup(s => s.GetDemoAsync()).ReturnsAsync(
-            new VidensVejen.Kiosk.Web.Models.Exhibitions.ExhibitionDemoModel(_exhibition, _quiz));
+            new ExhibitionDemoModel(_exhibition, _quiz));
 
         // Act
         var cut = Render<Home>();
@@ -248,6 +248,37 @@ public class HomeTests : BunitContext
         Assert.Single(cut.FindComponents<ExhibitionMenuComponent>());
         _exhibitions.Verify(s => s.GetNamesAsync(), Times.Never);
         _games.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task Open_GivenExhibition_PassesFontToSharedScreen()
+    {
+        // Arrange
+        var cut = Render<Home>();
+
+        // Act
+        await cut.InvokeAsync(() => cut.FindComponent<ExhibitionListComponent>().Instance.Open.InvokeAsync(_exhibition.Id));
+
+        // Assert
+        Assert.Equal(_exhibition.FontKey, cut.FindComponent<KioskScreen>().Instance.FontKey);
+        Assert.Contains("Georgia, serif", cut.Find(".kiosk").GetAttribute("style"));
+    }
+
+    [Fact]
+    public async Task Start_GivenHorizontalQuiz_UsesSharedAnswerLayout()
+    {
+        // Arrange
+        var session = _session with { Quiz = _session.Quiz with { QuizLayout = "Horisontalt" } };
+        _games.Setup(s => s.StartAsync(_quiz.Id)).ReturnsAsync(session);
+        var cut = Render<Home>();
+        await OpenQuizAsync(cut);
+
+        // Act
+        await cut.InvokeAsync(cut.FindComponent<QuizIntroComponent>().Instance.Start.InvokeAsync);
+
+        // Assert
+        Assert.Equal("Horisontalt", cut.FindComponent<KioskQuizAnswers>().Instance.Layout);
+        Assert.Contains("quiz-answers-horizontal", cut.Find(".quiz-answers").ClassList);
     }
 
     private async Task OpenQuizAsync(IRenderedComponent<Home> cut)

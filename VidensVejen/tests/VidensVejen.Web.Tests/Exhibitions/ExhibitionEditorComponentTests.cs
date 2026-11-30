@@ -203,4 +203,37 @@ public class ExhibitionEditorComponentTests : BunitContext
         Assert.Contains("Publiceringen kunne ikke bekræftes", cut.Markup);
         _exhibitions.Verify(s => s.PublishAsync(It.IsAny<PublishExhibitionRequest>()), Times.Never);
     }
+    [Fact]
+    public async Task Preview_GivenRevision_UsesSourceAndImagesWithoutSaving()
+    {
+        // Arrange
+        _currentUser = new ClaimsPrincipal(new ClaimsIdentity(
+            [new Claim(CustomClaimTypes.Permission, "Exhibition.Edit")], "Test"));
+        var draftId = Guid.NewGuid();
+        var sourceId = Guid.NewGuid();
+        var mascotId = Guid.NewGuid();
+        var frameId = Guid.NewGuid();
+        _exhibitions.Setup(s => s.GetDraftAsync(draftId)).ReturnsAsync(
+            new ExhibitionDraftResponse(draftId, "Draft", "Draft EN", mascotId, frameId, "Georgia", sourceId, [1], []));
+        var cut = Render<CascadingAuthenticationState>(p => p.AddChildContent<ExhibitionEditorComponent>(
+            c => c.Add(x => x.ExistingDraftId, draftId)));
+        var form = cut.FindComponent<ExhibitionFormComponent>().Instance;
+        var dialog = Services.GetRequiredService<DialogService>();
+        Dictionary<string, object?>? values = null;
+        dialog.OnOpen += (_, _, parameters, _) => values = parameters;
+
+        // Act
+        var opening = cut.InvokeAsync(() => form.PreviewCallback.InvokeAsync(form.Model));
+        cut.WaitForAssertion(() => Assert.NotNull(values));
+        await cut.InvokeAsync(() => dialog.Close());
+        await opening;
+
+        // Assert
+        Assert.Same(form.Model, values![nameof(ExhibitionPreviewComponent.Model)]);
+        Assert.Equal(sourceId, values[nameof(ExhibitionPreviewComponent.ExhibitionId)]);
+        Assert.Equal(mascotId, values[nameof(ExhibitionPreviewComponent.MascotImageId)]);
+        Assert.Equal(frameId, values[nameof(ExhibitionPreviewComponent.FrameImageId)]);
+        _exhibitions.Verify(s => s.SaveDraftAsync(It.IsAny<Guid>(), It.IsAny<UpdateExhibitionDraftRequest>()), Times.Never);
+        _images.Verify(s => s.UploadImage(It.IsAny<IBrowserFile>(), It.IsAny<long>()), Times.Never);
+    }
 }
