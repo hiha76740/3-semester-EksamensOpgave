@@ -1,5 +1,5 @@
 using ExhibitionService.ApplicationLib.Repositories;
-using ExhibitionService.DomainLib.ValueObjects;
+using ExhibitionService.DomainLib.ValueObjects.Drafts;
 using ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
 using ExhibitionService.FacadeLib.Commands.Interfaces;
 using Microsoft.Extensions.Logging;

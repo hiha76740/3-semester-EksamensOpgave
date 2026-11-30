@@ -2,13 +2,13 @@ using VidensVejen.BuildingBlocksLib.UnitOfWork;
 using ExhibitionService.ApplicationLib.Handlers;
 using ExhibitionService.ApplicationLib.Repositories;
 using ExhibitionService.ApplicationLib.Services;
-using ExhibitionService.DomainLib.Entities;
-using ExhibitionService.DomainLib.ValueObjects;
 using ExhibitionService.FacadeLib.Commands.Interfaces;
 using Microsoft.Extensions.Logging;
 using Moq;
 using VidensVejen.SharedKernelLib.Exceptions;
 using ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
+using ExhibitionService.DomainLib.Entities.Exhibitions;
+using ExhibitionService.DomainLib.ValueObjects.ServiceIds;
 
 namespace ExhibitionService.ApplicationLib.Tests;
 

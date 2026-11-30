@@ -1,5 +1,7 @@
-using ExhibitionService.DomainLib.Entities;
-using ExhibitionService.DomainLib.ValueObjects;
+using ExhibitionService.DomainLib.Entities.Drafts;
+using ExhibitionService.DomainLib.ValueObjects.Drafts;
+using ExhibitionService.DomainLib.ValueObjects.Exhibitions;
+using ExhibitionService.DomainLib.ValueObjects.ServiceIds;
 
 namespace ExhibitionService.DomainLib.Tests;
 

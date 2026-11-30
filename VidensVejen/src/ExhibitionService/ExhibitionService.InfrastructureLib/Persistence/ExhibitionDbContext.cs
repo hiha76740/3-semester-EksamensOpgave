@@ -1,4 +1,5 @@
-using ExhibitionService.DomainLib.Entities;
+using ExhibitionService.DomainLib.Entities.Drafts;
+using ExhibitionService.DomainLib.Entities.Exhibitions;
 using Microsoft.EntityFrameworkCore;
 using VidensVejen.BuildingBlocksLib.Messaging.Outbox;
 

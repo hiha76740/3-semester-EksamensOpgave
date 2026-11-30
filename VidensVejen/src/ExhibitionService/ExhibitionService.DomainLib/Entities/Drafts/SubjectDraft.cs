@@ -1,6 +1,7 @@
-using ExhibitionService.DomainLib.ValueObjects;
+using ExhibitionService.DomainLib.ValueObjects.Drafts;
+using ExhibitionService.DomainLib.ValueObjects.ServiceIds;
 
-namespace ExhibitionService.DomainLib.Entities;
+namespace ExhibitionService.DomainLib.Entities.Drafts;
 
 /// <summary>
 /// 

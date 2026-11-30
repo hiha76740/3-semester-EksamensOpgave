@@ -1,6 +1,6 @@
 using ExhibitionService.ApplicationLib.Handlers;
 using ExhibitionService.ApplicationLib.Repositories;
-using ExhibitionService.DomainLib.Entities;
+using ExhibitionService.DomainLib.Entities.Drafts;
 using ExhibitionService.FacadeLib.Commands.Interfaces;
 using Moq;
 using VidensVejen.SharedKernelLib.Exceptions;

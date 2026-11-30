@@ -1,4 +1,4 @@
-namespace ExhibitionService.DomainLib.ValueObjects;
+namespace ExhibitionService.DomainLib.ValueObjects.ServiceIds;
 
 /// <summary>
 /// 

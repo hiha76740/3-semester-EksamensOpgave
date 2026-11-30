@@ -1,5 +1,5 @@
-using ExhibitionService.DomainLib.Entities;
-using ExhibitionService.DomainLib.ValueObjects;
+using ExhibitionService.DomainLib.Entities.Drafts;
+using ExhibitionService.DomainLib.ValueObjects.Drafts;
 
 namespace ExhibitionService.ApplicationLib.Repositories;
 

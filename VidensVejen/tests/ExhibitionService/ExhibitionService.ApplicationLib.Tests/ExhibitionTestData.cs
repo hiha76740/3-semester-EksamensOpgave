@@ -1,5 +1,6 @@
-using ExhibitionService.DomainLib.Entities;
-using ExhibitionService.DomainLib.ValueObjects;
+using ExhibitionService.DomainLib.Entities.Exhibitions;
+using ExhibitionService.DomainLib.ValueObjects.Exhibitions;
+using ExhibitionService.DomainLib.ValueObjects.ServiceIds;
 using ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
 using ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
 

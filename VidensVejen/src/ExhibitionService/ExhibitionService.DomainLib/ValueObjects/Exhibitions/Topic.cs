@@ -1,6 +1,6 @@
 using VidensVejen.SharedKernelLib.Exceptions;
 
-namespace ExhibitionService.DomainLib.ValueObjects;
+namespace ExhibitionService.DomainLib.ValueObjects.Exhibitions;
 
 /// <summary>
 /// 

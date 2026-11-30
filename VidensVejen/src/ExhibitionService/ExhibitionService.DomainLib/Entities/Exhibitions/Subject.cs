@@ -1,7 +1,8 @@
-using ExhibitionService.DomainLib.ValueObjects;
+using ExhibitionService.DomainLib.ValueObjects.Exhibitions;
+using ExhibitionService.DomainLib.ValueObjects.ServiceIds;
 using VidensVejen.SharedKernelLib.Exceptions;
 
-namespace ExhibitionService.DomainLib.Entities;
+namespace ExhibitionService.DomainLib.Entities.Exhibitions;
 
 /// <summary>
 /// 

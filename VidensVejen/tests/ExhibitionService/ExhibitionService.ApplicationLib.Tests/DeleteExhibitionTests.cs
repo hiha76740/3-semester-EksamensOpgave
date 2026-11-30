@@ -5,12 +5,12 @@ using VidensVejen.BuildingBlocksLib.Messaging.Outbox;
 using VidensVejen.ContractsLib.Events;
 using ExhibitionService.ApplicationLib.Handlers;
 using ExhibitionService.ApplicationLib.Repositories;
-using ExhibitionService.DomainLib.Entities;
 using ExhibitionService.FacadeLib.Commands.Interfaces;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using VidensVejen.SharedKernelLib.Exceptions;
 using ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
+using ExhibitionService.DomainLib.Entities.Exhibitions;
 
 namespace ExhibitionService.ApplicationLib.Tests;
 
