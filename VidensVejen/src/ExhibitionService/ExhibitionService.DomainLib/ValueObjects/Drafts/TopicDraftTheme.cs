@@ -44,7 +44,7 @@ public record TopicDraftTheme
             throw new DomainException("Topic text color could not be set, invalid hex format");
         }
 
-        ButtonColor = buttonColor;
-        TextColor = textColor;
+        ButtonColor = normalizedButtonColor;
+        TextColor = normalizedTextColor;
     }
 }

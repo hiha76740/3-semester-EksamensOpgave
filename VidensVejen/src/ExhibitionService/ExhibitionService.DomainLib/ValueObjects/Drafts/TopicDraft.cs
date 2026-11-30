@@ -73,7 +73,7 @@ public record TopicDraft
     /// <summary>
     /// 
     /// </summary>
-    public TopicDraftTheme Theme { get; init; }
+    public TopicDraftTheme Theme { get; init; } = null!;
 
     internal TopicDraft(
         string? title,
@@ -107,4 +107,7 @@ public record TopicDraft
         Position = position;
         Theme = theme;
     }
+
+    // EF constructor
+    private TopicDraft() { }
 }

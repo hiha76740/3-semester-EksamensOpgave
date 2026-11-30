@@ -50,7 +50,7 @@ public record SubjectTheme
             throw new DomainException("Subject text color could not be set, invalid hex format");
         }
 
-        ButtonColor = buttonColor;
-        TextColor = textColor;
+        ButtonColor = normalizedButtonColor;
+        TextColor = normalizedTextColor;
     }
 }

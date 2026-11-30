@@ -67,7 +67,7 @@ public class ExhibitionDraft
     /// <summary>
     /// 
     /// </summary>
-    public ExhibitionDraftTheme Theme { get; set; } = null!;
+    public ExhibitionDraftTheme Theme { get; set; } = new(null, null, "system");
 
 
     /// <summary>

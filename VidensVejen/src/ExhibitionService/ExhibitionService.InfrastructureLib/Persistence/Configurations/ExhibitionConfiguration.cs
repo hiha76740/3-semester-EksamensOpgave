@@ -21,21 +21,20 @@ internal sealed class ExhibitionConfiguration : IEntityTypeConfiguration<Exhibit
             .HasMaxLength(200)
             .IsRequired();
 
-        builder.Property(e => e.Theme.MascotImage)
-            .HasConversion(
-            id => id.Value,
-            value => new ImageId(value));
+        builder.ComplexProperty(e => e.Theme, theme =>
+        {
+            theme.ToJson();
 
-        builder.Property(e => e.Theme.FrameImage)
-            .HasConversion(
-            id => id.Value,
-            value => new ImageId(value));
+            theme.Property(t => t.MascotImage)
+                .HasConversion(id => id.Value, value => new ImageId(value));
 
-        builder.Property(e => e.Theme.FontKey)
-            .HasMaxLength(50);
+            theme.Property(t => t.FrameImage)
+                .HasConversion(id => id.Value, value => new ImageId(value));
 
-        builder.ComplexProperty(e => e.Theme,
-            t => t.ToJson());
+            theme.Property(t => t.FontKey)
+                .HasMaxLength(50)
+                .IsRequired();
+        });
 
         builder.HasMany(e => e.Subjects)
             .WithOne()

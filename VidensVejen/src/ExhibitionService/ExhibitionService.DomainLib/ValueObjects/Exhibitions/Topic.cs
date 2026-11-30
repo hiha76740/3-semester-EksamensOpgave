@@ -142,5 +142,8 @@ public record Topic
         Position = position;
         Theme = theme ?? throw new DomainException("Topic must have a theme");
     }
+
+    // EF constructor
+    private Topic() { }
 }
 
