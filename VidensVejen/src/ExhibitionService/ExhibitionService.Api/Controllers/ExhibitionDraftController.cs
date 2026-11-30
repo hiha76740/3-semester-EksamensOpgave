@@ -136,7 +136,7 @@ public class ExhibitionDraftController(
     [HttpPut("{id:guid}")]
     [EndpointSummary("Update exhibition draft")]
     [EndpointDescription("Saves the exhibition draft. Every field may be empty until the draft is published")]
-    [ProducesResponseType(StatusCodes.Status200OK, Description = "Exhibition draft was saved successfully")]
+    [ProducesResponseType<ActionResult<UpdateExhibitionDraftResponse>>(StatusCodes.Status200OK, "application/json", Description = "Returns the saved draft row version")]
     [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to save the Exhibition draft")]
     [ProducesResponseType(StatusCodes.Status404NotFound, Description = "Exhibition draft not found")]
     public async Task<ActionResult> UpdateExhibitionDraft(
@@ -145,9 +145,11 @@ public class ExhibitionDraftController(
     {
         try
         {
-            await update.HandleAsync(request.AsUpdateDraftCommand(id));
+            var rowVersion = await update.HandleAsync(request.AsUpdateDraftCommand(id));
 
-            return Ok();
+            var response = new UpdateExhibitionDraftResponse(rowVersion);
+
+            return Ok(response);
         }
         catch (NotFoundException ex)
         {
