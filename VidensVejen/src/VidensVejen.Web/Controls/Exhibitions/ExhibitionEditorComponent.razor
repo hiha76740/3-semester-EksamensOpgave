@@ -61,8 +61,10 @@ else
     private ExhibitionInputModel? _model;
     private Guid? _draftId;
     private Guid? _sourceExhibitionId;
-    private IBrowserFile? _uploadedThemeFile;
-    private Guid? _uploadedThemeId;
+    private IBrowserFile? _uploadedMascotFile;
+    private IBrowserFile? _uploadedFrameFile;
+    private Guid? _uploadedMascotId;
+    private Guid? _uploadedFrameId;
     private bool _isBusy;
     private string? _error;
     private string? _message;
@@ -101,8 +103,10 @@ else
         _message = null;
         _draftId = null;
         _sourceExhibitionId = null;
-        _uploadedThemeFile = null;
-        _uploadedThemeId = null;
+        _uploadedMascotFile = null;
+        _uploadedMascotId = null;
+        _uploadedFrameFile = null;
+        _uploadedFrameId = null;
         if (ExistingDraftId.HasValue)
         {
             await LoadDraftAsync();
@@ -158,7 +162,9 @@ else
         }).ToList();
 
         _sourceExhibitionId = exhibition.Id;
-        _uploadedThemeId = exhibition.ThemeImageId;
+        _uploadedMascotId = exhibition.MascotImageId;
+        _uploadedFrameId = exhibition.FrameImageId;
+
         _model = new ExhibitionInputModel
         {
             ExhibitionName = exhibition.Title,
@@ -238,7 +244,8 @@ else
             subjects.Add(new ExhibitionSubjectInputModel());
         }
 
-        _uploadedThemeId = draft.ThemeImageId;
+        _uploadedMascotId = draft.MascotImageId;
+        _uploadedFrameId = draft.FrameImageId;
         _draftId = id;
         _sourceExhibitionId = draft.SourceExhibitionId;
         _model = new ExhibitionInputModel
@@ -273,8 +280,10 @@ else
         Guid? savedId = null;
         await RunAsync(async () =>
         {
-            var imageId = await ResolveThemeIdAsync(input.ThemeFile);
-            savedId = await SaveDraftContentAsync(input, imageId);
+            var mascotImageId = await ResolveMascotIdAsync(input.MascotFile);
+            var frameImageId = await ResolveFrameIdAsync(input.FrameFile);
+
+            savedId = await SaveDraftContentAsync(input, mascotImageId, frameImageId);
             _message = "Kladden er gemt.";
         }, "Kladden kunne ikke gemmes.");
 
@@ -285,9 +294,9 @@ else
         }
     }
 
-    private async Task<Guid> SaveDraftContentAsync(ExhibitionInputModel input, Guid? imageId)
+    private async Task<Guid> SaveDraftContentAsync(ExhibitionInputModel input, Guid? mascotImageId, Guid? frameImageId)
     {
-        var request = BuildDraftRequest(input, imageId);
+        var request = BuildDraftRequest(input, mascotImageId, frameImageId);
         if (_draftId is Guid id)
         {
             input.RowVersion = await ExhibitionService.SaveDraftAsync(id, request);
@@ -320,22 +329,29 @@ else
             return;
         }
 
-        var imageId = await ResolveThemeIdAsync(input.ThemeFile);
-        if (!imageId.HasValue)
+        var mascotId = await ResolveMascotIdAsync(input.MascotFile);
+        if (mascotId.HasValue == false)
         {
-            _error = "Vælg et temabillede.";
+            _error = "Vælg et maskot billede.";
+            return;
+        }
+
+        var frameId = await ResolveFrameIdAsync(input.FrameFile);
+        if (frameId.HasValue == false)
+        {
+            _error = "Vælg et ramme billede.";
             return;
         }
 
         var quizzes = new List<(ExhibitionSubjectInputModel Subject, Guid DraftId, QuizInputModel Quiz)>();
         foreach (var subject in input.Subjects)
         {
-            if (!subject.IsQuiz || subject.QuizDraftId is not Guid quizDraftId)
+            if (subject.IsQuiz == false || subject.QuizDraftId is not Guid quizDraftId)
             {
                 continue;
             }
 
-            if (!_canPublishQuiz)
+            if (_canPublishQuiz == false)
             {
                 _error = "Du skal have Game.Publish for at publicere quizkladderne.";
                 return;
@@ -364,7 +380,7 @@ else
         }
 
         var id = _canEditExhibition
-            ? await SaveDraftContentAsync(input, imageId)
+            ? await SaveDraftContentAsync(input, mascotId, frameId)
             : _draftId.GetValueOrDefault();
         foreach (var (subject, quizDraftId, quiz) in quizzes)
         {
@@ -373,11 +389,11 @@ else
             subject.QuizDraftId = null;
             if (_canEditExhibition)
             {
-                input.RowVersion = await ExhibitionService.SaveDraftAsync(id, BuildDraftRequest(input, imageId));
+                input.RowVersion = await ExhibitionService.SaveDraftAsync(id, BuildDraftRequest(input, mascotId, frameId));
             }
         }
 
-        var request = BuildPublicationRequest(id, input, imageId.Value);
+        var request = BuildPublicationRequest(id, input, mascotId.Value, frameId.Value);
 
         if (_sourceExhibitionId.HasValue)
         {
@@ -394,22 +410,40 @@ else
     }, "Publiceringen kunne ikke bekræftes. Kontrollér udstillingslisten, før du prøver igen.");
     }
 
-    private async Task<Guid?> ResolveThemeIdAsync(IBrowserFile? file)
+    private async Task<Guid?> ResolveMascotIdAsync(IBrowserFile? file)
     {
         if (file == null)
         {
-            return _uploadedThemeId;
+            return _uploadedMascotId;
         }
 
-        if (ReferenceEquals(file, _uploadedThemeFile))
+        if (ReferenceEquals(file, _uploadedMascotFile))
         {
-            return _uploadedThemeId;
+            return _uploadedMascotId;
         }
 
         var image = await ImageService.UploadImage(file, ExhibitionInputModel.MaxThemeFileSize);
-        _uploadedThemeFile = file;
-        _uploadedThemeId = image.ImageId;
-        return _uploadedThemeId;
+        _uploadedMascotFile = file;
+        _uploadedMascotId = image.ImageId;
+        return _uploadedFrameId;
+    }
+
+    private async Task<Guid?> ResolveFrameIdAsync(IBrowserFile? file)
+    {
+        if (file == null)
+        {
+            return _uploadedFrameId;
+        }
+
+        if (ReferenceEquals(file, _uploadedFrameFile))
+        {
+            return _uploadedFrameId;
+        }
+
+        var image = await ImageService.UploadImage(file, ExhibitionInputModel.MaxThemeFileSize);
+        _uploadedFrameFile = file;
+        _uploadedFrameId = image.ImageId;
+        return _uploadedFrameId;
     }
 
     private async Task RunAsync(Func<Task> action, string failureMessage)
@@ -444,9 +478,14 @@ else
             return "Udfyld udstillingsnavnet på dansk og engelsk.";
         }
 
-        if (input.ThemeFile == null && !_uploadedThemeId.HasValue)
+        if (input.MascotFile == null && _uploadedMascotId.HasValue == false)
         {
-            return "Vælg et temabillede.";
+            return "Vælg et maskot billede.";
+        }
+
+        if (input.FrameFile == null && _uploadedFrameId.HasValue == false)
+        {
+            return "Vælg et ramme billede.";
         }
 
         var selectedQuizIds = new HashSet<Guid>();
@@ -494,12 +533,14 @@ else
         return null;
     }
 
-    private UpdateExhibitionDraftRequest BuildDraftRequest(ExhibitionInputModel input, Guid? imageId)
+    private UpdateExhibitionDraftRequest BuildDraftRequest(ExhibitionInputModel input, Guid? mascotImageId, Guid? frameImageId)
     {
         return new UpdateExhibitionDraftRequest(
             input.ExhibitionName,
             input.ExhibitionNameEn,
-            imageId,
+            mascotImageId,
+            frameImageId,
+            input.FontKey,
             input.Subjects
             .Select(subject => new UpdateSubjectDraftRequest(
                 Guid.Empty,
@@ -511,6 +552,8 @@ else
                 subject.QuizId,
                 subject.QuizDraftId,
                 subject.IsQuiz,
+                subject.ButtonColor,
+                subject.TextColor,
                 subject.Topics.Select(topic => new UpdateTopicDraftRequest(
                     topic.Title,
                     topic.TitleEn,
@@ -523,7 +566,9 @@ else
                     topic.CalloutText,
                     topic.CalloutTextEn,
                     topic.Quote,
-                    topic.QuoteEn
+                    topic.QuoteEn,
+                    topic.ButtonColor,
+                    topic.TextColor
                 )).ToList()
             )).ToList(),
             input.RowVersion
@@ -531,19 +576,23 @@ else
     }
 
     private PublishExhibitionRequest BuildPublicationRequest(
-        Guid draftId, ExhibitionInputModel input, Guid imageId)
+        Guid draftId, ExhibitionInputModel input, Guid mascotImageId, Guid frameImageId)
     {
         return new PublishExhibitionRequest(
             draftId,
             input.ExhibitionName,
             input.ExhibitionNameEn,
-            imageId,
+            mascotImageId,
+            frameImageId,
+            input.FontKey,
             input.Subjects.Select(s => new PublishSubjectRequest(
                 s.Title,
                 s.TitleEn,
                 GetSubjectSlug(s),
                 s.Description,
                 s.DescriptionEn,
+                s.ButtonColor,
+                s.TextColor,
                 s.IsQuiz ? s.QuizId : null,
                 s.IsQuiz ? [] : s.Topics.Select(t => new PublishTopicRequest(
                     t.Title,
@@ -557,7 +606,9 @@ else
                     t.CalloutText,
                     t.CalloutTextEn,
                     t.Quote,
-                    t.QuoteEn
+                    t.QuoteEn,
+                    t.ButtonColor,
+                    t.TextColor
                 )).ToList()
             )).ToList(),
             input.RowVersion

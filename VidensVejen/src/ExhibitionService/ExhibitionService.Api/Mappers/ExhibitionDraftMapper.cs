@@ -13,13 +13,15 @@ internal static class ExhibitionDraftMapper
             dto.Id,
             dto.Name,
             dto.NameEn,
-            dto.ThemeImageId,
+            dto.MascotImageId,
+            dto.FrameImageId,
+            dto.FontKey,
+            dto.SourceExhibitionId,
+            dto.RowVersion,
             dto.SubjectDrafts
             .Select(
                 sd => sd.AsResponse())
-            .ToList(),
-            dto.SourceExhibitionId,
-            dto.RowVersion
+            .ToList()
             );
 
         return output;
@@ -31,7 +33,9 @@ internal static class ExhibitionDraftMapper
             id,
             request.Name,
             request.NameEn,
-            request.ThemeImageId,
+            request.MascotImageId,
+            request.FrameImageId,
+            request.FontKey,
             request.SubjectDrafts
             .Select(
                 sd => sd.AsUpdateDraftCommand())

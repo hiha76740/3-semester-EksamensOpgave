@@ -73,6 +73,12 @@ public record Topic
     public int Position { get; private set; }
 
 
+    /// <summary>
+    /// 
+    /// </summary>
+    public TopicTheme Theme { get; private set; } = null!;
+
+
     internal Topic(
         string title,
         string titleEn,
@@ -86,7 +92,8 @@ public record Topic
         string calloutTextEn,
         string? quote,
         string? quoteEn,
-        int position
+        int position,
+        TopicTheme theme
         )
     {
 
@@ -133,6 +140,7 @@ public record Topic
         Quote = quote;
         QuoteEn = quoteEn;
         Position = position;
+        Theme = theme ?? throw new DomainException("Topic must have a theme");
     }
 }
 

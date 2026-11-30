@@ -24,6 +24,8 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 /// <param name="QuizId">
 /// The identifier of the published quiz. This is null when the subject has no published quiz assigned.
 /// </param>
+/// <param name="ButtonColor"></param>
+/// <param name="TextColor"></param>
 /// <param name="Topics">
 /// The topics in display order.
 /// </param>
@@ -62,6 +64,8 @@ public record SubjectResponse(
     string Description,
     string DescriptionEn,
     Guid? QuizId,
+    string ButtonColor,
+    string TextColor,
     IReadOnlyList<TopicResponse> Topics
     )
 {
@@ -90,6 +94,16 @@ public record SubjectResponse(
     /// The identifier of the published quiz. This is null when the subject has no published quiz assigned.
     /// </summary>
     public Guid? QuizId { get; init; } = QuizId;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public string ButtonColor { get; init; } = ButtonColor;
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public string TextColor { get; init; } = TextColor;
 
     /// <summary>
     /// The topics in display order.

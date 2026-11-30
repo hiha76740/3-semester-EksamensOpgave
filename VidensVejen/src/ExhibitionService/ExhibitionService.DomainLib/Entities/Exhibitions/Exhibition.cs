@@ -27,11 +27,6 @@ public class Exhibition
     /// <summary>
     /// 
     /// </summary>
-    public ImageId ThemeImageId { get; private set; } = null!;
-
-    /// <summary>
-    /// 
-    /// </summary>
     public IReadOnlyList<Subject> Subjects => _subjects.AsReadOnly();
 
     private readonly List<Subject> _subjects = [];
@@ -49,10 +44,15 @@ public class Exhibition
     /// <summary>
     /// 
     /// </summary>
+    public ExhibitionTheme Theme { get; set; } = null!;
+
+    /// <summary>
+    /// 
+    /// </summary>
     /// <param name="id"></param>
     /// <param name="exhibitionName"></param>
     /// <param name="exhibitionNameEn"></param>
-    /// <param name="themeImageId"></param>
+    /// <param name="theme"></param>
     /// <param name="subjects"></param>
     /// <returns></returns>
     /// <exception cref="DomainException"></exception>
@@ -60,7 +60,7 @@ public class Exhibition
         ExhibitionId id,
         string exhibitionName,
         string exhibitionNameEn,
-        ImageId themeImageId,
+        ExhibitionTheme theme,
         List<NewSubject> subjects)
     {
         if (id == null)
@@ -75,7 +75,10 @@ public class Exhibition
         if (subjects.Count == 0)
             throw new DomainException("An exhibition must have at least one subject");
 
-        var exhibition = new Exhibition(id, exhibitionName, exhibitionNameEn, themeImageId, subjects);
+        if (theme == null)
+            throw new DomainException("Exhibition must have a theme");
+
+        var exhibition = new Exhibition(id, exhibitionName, exhibitionNameEn, theme, subjects);
 
         return exhibition;
     }
@@ -94,7 +97,7 @@ public class Exhibition
         LastModifiedAtUtc = DateTime.UtcNow;
         Name = revision.Name;
         NameEn = revision.NameEn;
-        ThemeImageId = revision.ThemeImageId;
+        Theme = revision.Theme;
         _subjects.Clear();
         _subjects.AddRange(revision.Subjects);
     }
@@ -116,6 +119,7 @@ public class Exhibition
             newSubject.DescriptionEn,
             quizId,
             _subjects.Count,
+            newSubject.Theme,
             newSubject.Topics
             );
 
@@ -123,12 +127,12 @@ public class Exhibition
     }
 
 
-    private Exhibition(ExhibitionId id, string exhibitionName, string exhibitionNameEn, ImageId themeImageId, List<NewSubject> subjects)
+    private Exhibition(ExhibitionId id, string exhibitionName, string exhibitionNameEn, ExhibitionTheme theme, List<NewSubject> subjects)
     {
         Id = id;
         Name = exhibitionName;
         NameEn = exhibitionNameEn;
-        ThemeImageId = themeImageId;
+        Theme = theme;
 
         foreach (var subject in subjects)
         {

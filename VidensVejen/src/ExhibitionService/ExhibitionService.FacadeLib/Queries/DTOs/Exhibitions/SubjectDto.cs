@@ -10,6 +10,8 @@ namespace ExhibitionService.FacadeLib.Queries.DTOs.Exhibitions;
 /// <param name="Description"></param>
 /// <param name="DescriptionEn"></param>
 /// <param name="QuizId"></param>
+/// <param name="ButtonColor"></param>
+/// <param name="TextColor"></param>
 /// <param name="Topics"></param>
 public record SubjectDto(
     Guid Id,
@@ -19,5 +21,7 @@ public record SubjectDto(
     string Description,
     string DescriptionEn,
     Guid? QuizId,
+    string ButtonColor,
+    string TextColor,
     IReadOnlyList<TopicDto> Topics
     );

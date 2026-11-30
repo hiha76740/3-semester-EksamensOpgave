@@ -13,7 +13,9 @@ internal static class ExhibitionMapper
             dto.Id,
             dto.Name,
             dto.NameEn,
-            dto.ThemeImageId,
+            dto.MascotImageId,
+            dto.FrameImageId,
+            dto.FontKey,
             dto.Subjects
             .Select(
                 s => s.AsResponse())
@@ -30,7 +32,9 @@ internal static class ExhibitionMapper
             request.Id,
             request.ExhibitionName,
             request.ExhibitionNameEn,
-            request.ThemeImageId,
+            request.MascotImageId,
+            request.FrameImageId,
+            request.FontKey,
             request.Subjects
             .Select(
                 s => s.AsPublishCommand())

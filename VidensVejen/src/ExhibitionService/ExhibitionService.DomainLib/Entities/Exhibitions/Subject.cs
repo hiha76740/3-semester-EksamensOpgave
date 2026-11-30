@@ -57,6 +57,11 @@ public class Subject
     /// </summary>
     public IReadOnlyList<Topic> Topics => _topics.AsReadOnly();
 
+    /// <summary>
+    /// 
+    /// </summary>
+    public SubjectTheme Theme { get; init; } = null!;
+
 
     internal Subject(
         string title,
@@ -66,6 +71,7 @@ public class Subject
         string descriptionEn,
         QuizId? quizId,
         int position,
+        SubjectTheme theme,
         List<NewTopic> topics
         )
     {
@@ -95,6 +101,7 @@ public class Subject
         Slug = slug;
         QuizId = quizId;
         Position = position;
+        Theme = theme ?? throw new DomainException("Subject must have a theme");
 
         foreach (var topic in topics)
         {
@@ -118,7 +125,8 @@ public class Subject
             newTopic.CalloutTextEn,
             newTopic.Qoute,
             newTopic.QouteEn,
-            _topics.Count
+            _topics.Count,
+            newTopic.Theme
             );
 
         _topics.Add(topic);

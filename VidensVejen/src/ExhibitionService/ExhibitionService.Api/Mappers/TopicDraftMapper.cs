@@ -41,7 +41,9 @@ internal static class TopicDraftMapper
             request.CalloutText,
             request.CalloutTextEn,
             request.Quote,
-            request.QuoteEn
+            request.QuoteEn,
+            request.ButtonColor,
+            request.TextColor
             );
 
         return output;

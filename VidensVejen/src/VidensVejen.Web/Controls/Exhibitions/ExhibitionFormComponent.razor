@@ -19,12 +19,19 @@
                 </RadzenFormField>
                 <RadzenFieldset Text="Temabillede *">
                     <RadzenStack Gap="0.5rem">
-                        <InputFile OnChange="SelectTheme" accept=".png,.jpg,.jpeg"
-                                   aria-label="Vælg temabillede" />
+                        <InputFile OnChange="SelectMascot" accept=".png,.jpg,.jpeg"
+                                   aria-label="Vælg maskot billede" />
                         <RadzenText Text="PNG eller JPG, maks. 5 MB." />
-                        @if (themeError != null)
+                        <InputFile OnChange="SelectFrame" accept=".png,.jpg,.jpeg"
+                                   aria-label="Vælg ramme billede" />
+                        <RadzenText Text="PNG eller JPG, maks. 5 MB." />
+                        @if (mascotError != null)
                         {
-                            <RadzenAlert AlertStyle="AlertStyle.Warning" AllowClose="false">@themeError</RadzenAlert>
+                            <RadzenAlert AlertStyle="AlertStyle.Warning" AllowClose="false">@mascotError</RadzenAlert>
+                        }
+                        @if (frameError != null)
+                        {
+                            <RadzenAlert AlertStyle="AlertStyle.Warning" AllowClose="false">@frameError</RadzenAlert>
                         }
                     </RadzenStack>
                 </RadzenFieldset>
@@ -132,7 +139,8 @@
     }
 
     private bool[] expandedSubjects = [];
-    private string? themeError;
+    private string? mascotError;
+    private string? frameError;
 
     protected override void OnInitialized()
     {
@@ -146,25 +154,47 @@
     private Task HandleSubmit(ExhibitionInputModel input) =>
         CanPublish && !IsBusy ? SubmitCallback.InvokeAsync(input) : Task.CompletedTask;
 
-    private void SelectTheme(InputFileChangeEventArgs args)
+    private void SelectMascot(InputFileChangeEventArgs args)
     {
         var file = args.File;
         var extension = Path.GetExtension(file.Name).ToLowerInvariant();
-        Model.ThemeFile = null;
-        themeError = null;
+        Model.MascotFile = null;
+        mascotError = null;
 
         if (file.Size == 0 || file.Size > ExhibitionInputModel.MaxThemeFileSize)
         {
-            themeError = "Vælg et billede på højst 5 MB.";
+            mascotError = "Vælg et billede på højst 5 MB.";
             return;
         }
 
         if (extension != ".png" && extension != ".jpg" && extension != ".jpeg")
         {
-            themeError = "Vælg en PNG- eller JPG-fil.";
+            mascotError = "Vælg en PNG- eller JPG-fil.";
             return;
         }
 
-        Model.ThemeFile = file;
+        Model.MascotFile = file;
+    }
+
+    private void SelectFrame(InputFileChangeEventArgs args)
+    {
+        var file = args.File;
+        var extension = Path.GetExtension(file.Name).ToLowerInvariant();
+        Model.FrameFile = null;
+        frameError = null;
+
+        if (file.Size == 0 || file.Size > ExhibitionInputModel.MaxThemeFileSize)
+        {
+            frameError = "Vælg et billede på højst 5 MB.";
+            return;
+        }
+
+        if (extension != ".png" && extension != ".jpg" && extension != ".jpeg")
+        {
+            frameError = "Vælg en PNG- eller JPG-fil.";
+            return;
+        }
+
+        Model.FrameFile = file;
     }
 }

@@ -15,6 +15,8 @@ namespace ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
 /// <param name="CalloutTextEn"></param>
 /// <param name="Qoute"></param>
 /// <param name="QouteEn"></param>
+/// <param name="ButtonColor"></param>
+/// <param name="TextColor"></param>
 public record PublishTopicCommand(
     string Title,
     string TitleEn,
@@ -27,5 +29,7 @@ public record PublishTopicCommand(
     string CalloutText,
     string CalloutTextEn,
     string? Qoute,
-    string? QouteEn
+    string? QouteEn,
+    string ButtonColor,
+    string TextColor
     );

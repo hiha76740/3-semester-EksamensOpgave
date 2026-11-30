@@ -69,21 +69,31 @@ public class PublishExhibitionHandler(
             if (logger.IsEnabled(LogLevel.Information))
                 logger.LogInformation("Beginning to create exhibition with name {ExhibitionName}", command.ExhibtionName);
 
-            var imageId = new ImageId(command.ThemeImageId);
+            var mascotId = new ImageId(command.MascotImageId);
+            var frameId = new ImageId(command.FrameImageId);
 
-            var imageExists = await imageService.ExistsAsync(imageId);
+            var mascotExists = await imageService.ExistsAsync(mascotId);
+            var frameExists = await imageService.ExistsAsync(frameId);
 
-            if (imageExists == false)
-                throw new InvalidOperationException("Creation aborted, Theme image not found");
+            if (mascotExists == false)
+                throw new InvalidOperationException("Creation aborted, Mascot image not found");
+
+            if (frameExists == false)
+                throw new InvalidOperationException("Creation aborted, frame image not found");
+
 
             var subjects = new List<NewSubject>();
 
             foreach (var subjectCommand in command.Subjects)
             {
+                var subjectTheme = new SubjectTheme(subjectCommand.ButtonColor, subjectCommand.TextColor);
+
                 var topics = new List<NewTopic>();
 
                 foreach (var topicCommand in subjectCommand.Topics)
                 {
+                    var topicTheme = new TopicTheme(topicCommand.ButtonColor, topicCommand.TextColor);
+
                     topics.Add(new NewTopic(
                         topicCommand.Title,
                         topicCommand.TitleEn,
@@ -96,7 +106,8 @@ public class PublishExhibitionHandler(
                         topicCommand.CalloutText,
                         topicCommand.CalloutTextEn,
                         topicCommand.Qoute,
-                        topicCommand.QouteEn
+                        topicCommand.QouteEn,
+                        topicTheme
                         ));
                 }
 
@@ -107,16 +118,20 @@ public class PublishExhibitionHandler(
                     subjectCommand.Description,
                     subjectCommand.DescriptionEn,
                     subjectCommand.QuizId,
+                    subjectTheme,
                     topics));
             }
 
             var exhibitionId = original?.Id ?? new ExhibitionId(command.Id);
 
+
+            var exhibitionTheme = new ExhibitionTheme(mascotId, frameId, command.FontKey);
+
             var exhibition = Exhibition.Create(
                 exhibitionId,
                 command.ExhibtionName,
                 command.ExhibitionNameEn,
-                imageId,
+                exhibitionTheme,
                 subjects);
 
             if (logger.IsEnabled(LogLevel.Information))

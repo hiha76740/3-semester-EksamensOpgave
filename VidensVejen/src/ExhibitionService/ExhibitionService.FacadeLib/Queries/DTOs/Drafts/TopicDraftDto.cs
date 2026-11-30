@@ -15,6 +15,8 @@ namespace ExhibitionService.FacadeLib.Queries.DTOs.Drafts;
 /// <param name="CalloutTextEn"></param>
 /// <param name="Quote"></param>
 /// <param name="QuoteEn"></param>
+/// <param name="ButtonColor"></param>
+/// <param name="TextColor"></param>
 public record TopicDraftDto(
     string? Title,
     string? TitleEn,
@@ -27,4 +29,7 @@ public record TopicDraftDto(
     string? CalloutText,
     string? CalloutTextEn,
     string? Quote,
-    string? QuoteEn);
+    string? QuoteEn,
+    string ButtonColor,
+    string TextColor
+    );

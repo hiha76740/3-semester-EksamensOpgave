@@ -59,6 +59,11 @@ public class SubjectDraft
     /// </summary>
     public int Position { get; private set; }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    public SubjectDraftTheme Theme { get; init; } = null!;
+
     private readonly List<TopicDraft> _topicDrafts = [];
     /// <summary>
     /// 
@@ -76,6 +81,7 @@ public class SubjectDraft
         QuizDraftId? quizDraftId,
         bool isQuiz,
         int position,
+        SubjectDraftTheme theme,
         List<NewTopicDraft>? topicDrafts)
     {
 
@@ -89,6 +95,7 @@ public class SubjectDraft
         QuizDraftId = quizDraftId;
         IsQuiz = isQuiz;
         Position = position;
+        Theme = theme;
 
         foreach (var topicDraft in topicDrafts ?? [])
         {
@@ -105,7 +112,8 @@ public class SubjectDraft
                 topicDraft.CalloutTextEn,
                 topicDraft.Quote,
                 topicDraft.QuoteEn,
-                _topicDrafts.Count
+                _topicDrafts.Count,
+                topicDraft.Theme
                 );
 
             _topicDrafts.Add(topic);

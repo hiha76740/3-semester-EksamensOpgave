@@ -17,6 +17,8 @@ internal static class SubjectMapper
             dto.Description,
             dto.DescriptionEn,
             dto.QuizId,
+            dto.ButtonColor,
+            dto.TextColor,
             dto.Topics
             .Select(
                 t => t.AsResponse())
@@ -35,6 +37,8 @@ internal static class SubjectMapper
             request.Description,
             request.DescriptionEn,
             request.QuizId,
+            request.ButtonColor,
+            request.TextColor,
             request.Topics
             .Select(
                 t => t.AsPublishCommand())

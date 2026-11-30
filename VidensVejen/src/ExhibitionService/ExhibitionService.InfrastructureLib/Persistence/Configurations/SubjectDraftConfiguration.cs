@@ -45,6 +45,12 @@ internal sealed class SubjectDraftConfiguration : IEntityTypeConfiguration<Subje
         builder.Property(sd => sd.Position)
             .IsRequired();
 
+        builder.Property(s => s.Theme.ButtonColor)
+            .HasMaxLength(7);
+
+        builder.Property(s => s.Theme.TextColor)
+            .HasMaxLength(7);
+
         builder.OwnsMany(sd => sd.TopicDrafts, td => td.ToJson());
     }
 }

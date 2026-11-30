@@ -39,6 +39,8 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
 /// <param name="QouteEn">
 /// The mascot quote in English. This can be null.
 /// </param>
+/// <param name="ButtonColor"></param>
+/// <param name="TextColor"></param>
 /// <example>
 /// {
 ///     "title": "Forebyggelse",
@@ -67,7 +69,9 @@ public record PublishTopicRequest(
     string CalloutText,
     string CalloutTextEn,
     string? Qoute,
-    string? QouteEn
+    string? QouteEn,
+    string ButtonColor,
+    string TextColor
     )
 {
     /// <summary>
@@ -129,4 +133,13 @@ public record PublishTopicRequest(
     /// </summary>
     public string? QouteEn { get; init; } = QouteEn;
 
+    /// <summary>
+    /// The color of the button in hex format.
+    /// </summary>
+    public string ButtonColor { get; init; } = ButtonColor;
+
+    /// <summary>
+    /// The color of the text in hex format.
+    /// </summary>
+    public string TextColor { get; init; } = TextColor;
 }

@@ -9,6 +9,8 @@ namespace ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
 /// <param name="Description"></param>
 /// <param name="DescriptionEn"></param>
 /// <param name="QuizId"></param>
+/// <param name="ButtonColor"></param>
+/// <param name="TextColor"></param>
 /// <param name="Topics"></param>
 public record PublishSubjectCommand(
     string Title,
@@ -17,5 +19,7 @@ public record PublishSubjectCommand(
     string Description,
     string DescriptionEn,
     Guid? QuizId,
+    string ButtonColor,
+    string TextColor,
     List<PublishTopicCommand> Topics
     );

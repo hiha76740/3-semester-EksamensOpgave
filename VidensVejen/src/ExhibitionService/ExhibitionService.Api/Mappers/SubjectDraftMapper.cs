@@ -40,6 +40,8 @@ internal static class SubjectDraftMapper
             request.QuizId,
             request.QuizDraftId,
             request.IsQuiz,
+            request.ButtonColor,
+            request.TextColor,
             request.TopicDrafts
             .Select(
                 td => td.AsUpdateDraftCommand())

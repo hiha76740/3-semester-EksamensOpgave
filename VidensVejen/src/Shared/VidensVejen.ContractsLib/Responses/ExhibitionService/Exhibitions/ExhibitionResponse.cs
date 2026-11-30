@@ -12,8 +12,14 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 /// <param name="TitleEn">
 /// The title in English.
 /// </param>
-/// <param name="ThemeImageId">
-/// The ImageService identifier of the exhibition theme image.
+/// <param name="MascotImageId">
+/// The ImageService identifier of the exhibition mascot image.
+/// </param>
+/// <param name="FrameImageId">
+/// The ImageService identifier of the exhibition frame image.
+/// </param>
+/// <param name="FontKey">
+/// The font of the text
 /// </param>
 /// <param name="Subjects">
 /// The subjects in display order.
@@ -61,7 +67,9 @@ public record ExhibitionResponse(
     Guid Id,
     string Title,
     string TitleEn,
-    Guid ThemeImageId,
+    Guid MascotImageId,
+    Guid FrameImageId,
+    string FontKey,
     IReadOnlyList<SubjectResponse> Subjects,
     byte[] RowVersion
     )
@@ -82,9 +90,19 @@ public record ExhibitionResponse(
     public string TitleEn { get; init; } = TitleEn;
 
     /// <summary>
-    /// The ImageService identifier of the exhibition theme image.
+    /// The ImageService identifier of the exhibition mascot image.
     /// </summary>
-    public Guid ThemeImageId { get; init; } = ThemeImageId;
+    public Guid MascotImageId { get; init; } = MascotImageId;
+
+    /// <summary>
+    /// The ImageService identifier of the exhibition frame image.
+    /// </summary>
+    public Guid FrameImageId { get; init; } = FrameImageId;
+
+    /// <summary>
+    /// The font of the text.
+    /// </summary>
+    public string FontKey { get; init; } = FontKey;
 
     /// <summary>
     /// The subjects in display order.

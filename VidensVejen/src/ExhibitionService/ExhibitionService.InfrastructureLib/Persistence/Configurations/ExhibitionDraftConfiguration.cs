@@ -26,11 +26,23 @@ internal sealed class ExhibitionDraftConfiguration : IEntityTypeConfiguration<Ex
         builder.Property(ed => ed.Name)
             .HasMaxLength(200);
 
-        builder.Property(ed => ed.ThemeImageId)
+        builder.Property(ed => ed.Theme.MascotImage)
             .HasConversion(
             id => id!.Value,
             value => new ImageId(value))
             .IsRequired(false);
+
+        builder.Property(ed => ed.Theme.FrameImage)
+            .HasConversion(
+            id => id!.Value,
+            value => new ImageId(value))
+            .IsRequired(false);
+
+        builder.Property(e => e.Theme.FontKey)
+            .HasMaxLength(50);
+
+        builder.ComplexProperty(e => e.Theme,
+            t => t.ToJson());
 
         builder.HasMany(ed => ed.SubjectDrafts)
             .WithOne()

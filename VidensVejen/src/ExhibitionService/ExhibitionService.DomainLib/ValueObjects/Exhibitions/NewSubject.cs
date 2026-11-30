@@ -9,6 +9,7 @@ namespace ExhibitionService.DomainLib.ValueObjects.Exhibitions;
 /// <param name="Description"></param>
 /// <param name="DescriptionEn"></param>
 /// <param name="QuizId"></param>
+/// <param name="Theme"></param>
 /// <param name="Topics"></param>
 public record NewSubject(
     string Title,
@@ -17,4 +18,5 @@ public record NewSubject(
     string Description,
     string DescriptionEn,
     Guid? QuizId,
+    SubjectTheme Theme,
     List<NewTopic> Topics);

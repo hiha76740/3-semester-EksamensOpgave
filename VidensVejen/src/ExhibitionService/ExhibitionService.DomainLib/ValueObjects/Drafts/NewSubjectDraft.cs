@@ -11,6 +11,7 @@ namespace ExhibitionService.DomainLib.ValueObjects.Drafts;
 /// <param name="QuizId"></param>
 /// <param name="QuizDraftId"></param>
 /// <param name="IsQuiz"></param>
+/// <param name="Theme"></param>
 /// <param name="Topics"></param>
 public record NewSubjectDraft(
     string? Title,
@@ -21,4 +22,5 @@ public record NewSubjectDraft(
     Guid? QuizId,
     Guid? QuizDraftId,
     bool IsQuiz,
+    SubjectDraftTheme Theme,
     List<NewTopicDraft> Topics);

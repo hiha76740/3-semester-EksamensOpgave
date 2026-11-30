@@ -18,6 +18,8 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
 /// <param name="DescriptionEn">
 /// The short description in English.
 /// </param>
+/// <param name="ButtonColor"></param>
+/// <param name="TextColor"></param>
 /// <param name="QuizId">
 /// The identifier of the published quiz. This is null when the subject has no published quiz assigned.
 /// </param>
@@ -56,6 +58,8 @@ public record PublishSubjectRequest(
     string Slug,
     string Description,
     string DescriptionEn,
+    string ButtonColor,
+    string TextColor,
     Guid? QuizId,
     List<PublishTopicRequest> Topics
     )
@@ -91,7 +95,17 @@ public record PublishSubjectRequest(
     public Guid? QuizId { get; init; } = QuizId;
 
     /// <summary>
-    /// The topics in display order.
+    /// The color of the button.
+    /// </summary>
+    public string ButtonColor { get; init; } = ButtonColor;
+
+    /// <summary>
+    /// The color of the text in hex format.
+    /// </summary>
+    public string TextColor { get; init; } = TextColor;
+
+    /// <summary>
+    /// The topics in display order in hex format.
     /// </summary>
     public List<PublishTopicRequest> Topics { get; init; } = Topics;
 }

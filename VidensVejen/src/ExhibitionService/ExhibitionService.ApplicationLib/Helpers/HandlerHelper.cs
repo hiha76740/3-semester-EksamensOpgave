@@ -9,21 +9,34 @@ internal static class HandlerHelper
 {
     internal static void Apply(ExhibitionDraft exhibitionDraft, UpdateExhibitionDraftCommand command)
     {
-        ImageId? themeImageId = null;
+        ImageId? mascotImageId = null;
+        ImageId? frameImageId = null;
 
-        if (command.ThemeImageId.HasValue)
+
+        if (command.MascotImageId.HasValue)
         {
-            themeImageId = new ImageId(command.ThemeImageId.Value);
+            mascotImageId = new ImageId(command.MascotImageId.Value);
         }
+
+        if (command.FrameImageId.HasValue)
+        {
+            frameImageId = new ImageId(command.FrameImageId.Value);
+        }
+
+        var exhibitionTheme = new ExhibitionDraftTheme(mascotImageId, frameImageId, command.FontKey);
 
         var subjectDrafts = new List<NewSubjectDraft>();
 
         foreach (var subjectCommand in command.SubjectDrafts ?? [])
         {
+            var subjectTheme = new SubjectDraftTheme(subjectCommand.ButtonColor, subjectCommand.TextColor);
+
             var topicDrafts = new List<NewTopicDraft>();
 
             foreach (var topicCommand in subjectCommand.TopicDrafts ?? [])
             {
+                var topicTheme = new TopicDraftTheme(topicCommand.ButtonColor, topicCommand.TextColor);
+
                 topicDrafts.Add(new NewTopicDraft(
                     topicCommand.Title,
                     topicCommand.TitleEn,
@@ -36,9 +49,11 @@ internal static class HandlerHelper
                     topicCommand.CalloutText,
                     topicCommand.CalloutTextEn,
                     topicCommand.Quote,
-                    topicCommand.QuoteEn
+                    topicCommand.QuoteEn,
+                    topicTheme
                     ));
             }
+
             subjectDrafts.Add(new NewSubjectDraft(
                 subjectCommand.Title,
                 subjectCommand.TitleEn,
@@ -48,13 +63,15 @@ internal static class HandlerHelper
                 subjectCommand.QuizId,
                 subjectCommand.QuizDraftId,
                 subjectCommand.IsQuiz,
-                topicDrafts));
+                subjectTheme,
+                topicDrafts
+                ));
         }
 
         exhibitionDraft.UpdateExhibitionDraft(
             command.ExhibtionName,
             command.ExhibitionNameEn,
-            themeImageId,
+            exhibitionTheme,
             subjectDrafts);
     }
 }

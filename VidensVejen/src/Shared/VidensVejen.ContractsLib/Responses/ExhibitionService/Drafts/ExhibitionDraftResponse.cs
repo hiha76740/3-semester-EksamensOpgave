@@ -12,17 +12,23 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
 /// <param name="NameEn">
 /// The name of the exhibition draft in English. This can be null.
 /// </param>
-/// <param name="ThemeImageId">
-/// The ImageService identifier of the exhibition theme image. This can be null.
+/// <param name="MascotImageId">
+/// The ImageService identifier of the exhibition mascot image.
 /// </param>
-/// <param name="SubjectDrafts">
-/// The subject drafts in display order.
+/// <param name="FrameImageId">
+/// The ImageService identifier of the exhibition frame image.
+/// </param>
+/// <param name="FontKey">
+/// The font of the text
 /// </param>
 /// <param name="SourceExhibitionId">
 /// The identifier of the published exhibition being revised. This is null for a new exhibition draft.
 /// </param>
 /// <param name="RowVersion">
 /// The current version of the exhibition draft, returned as Base64 in JSON for subsequent operations that check concurrency.
+/// </param>
+/// <param name="SubjectDrafts">
+/// The subject drafts in display order.
 /// </param>
 /// <example>
 /// {
@@ -67,10 +73,12 @@ public record ExhibitionDraftResponse(
     Guid Id,
     string? Name,
     string? NameEn,
-    Guid? ThemeImageId,
-    IReadOnlyList<SubjectDraftResponse> SubjectDrafts,
+    Guid? MascotImageId,
+    Guid? FrameImageId,
+    string FontKey,
     Guid? SourceExhibitionId,
-    byte[] RowVersion
+    byte[] RowVersion,
+    IReadOnlyList<SubjectDraftResponse> SubjectDrafts
     )
 {
     /// <summary>
@@ -89,14 +97,19 @@ public record ExhibitionDraftResponse(
     public string? NameEn { get; init; } = NameEn;
 
     /// <summary>
-    /// The ImageService identifier of the exhibition theme image. This can be null.
+    /// The ImageService identifier of the exhibition mascot image.
     /// </summary>
-    public Guid? ThemeImageId { get; init; } = ThemeImageId;
+    public Guid? MascotImageId { get; init; } = MascotImageId;
 
     /// <summary>
-    /// The subject drafts in display order.
+    /// The ImageService identifier of the exhibition frame image.
     /// </summary>
-    public IReadOnlyList<SubjectDraftResponse> SubjectDrafts { get; init; } = SubjectDrafts;
+    public Guid? FrameImageId { get; init; } = FrameImageId;
+
+    /// <summary>
+    /// The font of the text.
+    /// </summary>
+    public string FontKey { get; init; } = FontKey;
 
     /// <summary>
     /// The identifier of the published exhibition being revised. This is null for a new exhibition draft.
@@ -107,5 +120,10 @@ public record ExhibitionDraftResponse(
     /// The current version of the exhibition draft, returned as Base64 in JSON for subsequent operations that check concurrency.
     /// </summary>
     public byte[] RowVersion { get; init; } = RowVersion;
+
+    /// <summary>
+    /// The subject drafts in display order.
+    /// </summary>
+    public IReadOnlyList<SubjectDraftResponse> SubjectDrafts { get; init; } = SubjectDrafts;
 }
 

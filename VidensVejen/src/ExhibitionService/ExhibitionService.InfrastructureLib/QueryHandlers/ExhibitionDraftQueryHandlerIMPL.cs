@@ -20,6 +20,11 @@ public class ExhibitionDraftQueryHandlerIMPL(ExhibitionDbContext db) : IExhibiti
                     ed.Id.Value,
                     ed.Name,
                     ed.NameEn,
+                    ed.Theme.MascotImage == null ? null : ed.Theme.MascotImage.Value,
+                    ed.Theme.FrameImage == null ? null : ed.Theme.FrameImage.Value,
+                    ed.Theme.FontKey,
+                    ed.SourceExhibitionId == null ? null : ed.SourceExhibitionId.Value,
+                    ed.RowVersion,
                     ed.SubjectDrafts
                         .OrderBy(sd => sd.Position)
                         .Select(sd => new SubjectDraftDto(
@@ -32,6 +37,8 @@ public class ExhibitionDraftQueryHandlerIMPL(ExhibitionDbContext db) : IExhibiti
                             sd.QuizId == null ? null : sd.QuizId.Value,
                             sd.QuizDraftId == null ? null : sd.QuizDraftId.Value,
                             sd.IsQuiz,
+                            sd.Theme.ButtonColor,
+                            sd.Theme.TextColor,
                             sd.TopicDrafts
                                 .OrderBy(td => td.Position)
                                 .Select(td => new TopicDraftDto(
@@ -46,13 +53,12 @@ public class ExhibitionDraftQueryHandlerIMPL(ExhibitionDbContext db) : IExhibiti
                                     td.CalloutText,
                                     td.CalloutTextEn,
                                     td.Quote,
-                                    td.QuoteEn))
-                                .ToList()))
-                        .ToList(),
-                    ed.ThemeImageId == null ? null : ed.ThemeImageId.Value,
-                    ed.SourceExhibitionId == null ? null : ed.SourceExhibitionId.Value,
-                    ed.RowVersion
-                    ))
+                                    td.QuoteEn,
+                                    td.Theme.ButtonColor,
+                                    td.Theme.TextColor
+                                    )).ToList()
+                            )).ToList()
+                        ))
                 .ToListAsync();
     }
 
@@ -67,6 +73,11 @@ public class ExhibitionDraftQueryHandlerIMPL(ExhibitionDbContext db) : IExhibiti
                     ed.Id.Value,
                     ed.Name,
                     ed.NameEn,
+                    ed.Theme.MascotImage == null ? null : ed.Theme.MascotImage.Value,
+                    ed.Theme.FrameImage == null ? null : ed.Theme.FrameImage.Value,
+                    ed.Theme.FontKey,
+                    ed.SourceExhibitionId == null ? null : ed.SourceExhibitionId.Value,
+                    ed.RowVersion,
                     ed.SubjectDrafts
                         .OrderBy(sd => sd.Position)
                         .Select(sd => new SubjectDraftDto(
@@ -79,6 +90,8 @@ public class ExhibitionDraftQueryHandlerIMPL(ExhibitionDbContext db) : IExhibiti
                             sd.QuizId == null ? null : sd.QuizId.Value,
                             sd.QuizDraftId == null ? null : sd.QuizDraftId.Value,
                             sd.IsQuiz,
+                            sd.Theme.ButtonColor,
+                            sd.Theme.TextColor,
                             sd.TopicDrafts
                                 .OrderBy(td => td.Position)
                                 .Select(td => new TopicDraftDto(
@@ -93,13 +106,12 @@ public class ExhibitionDraftQueryHandlerIMPL(ExhibitionDbContext db) : IExhibiti
                                     td.CalloutText,
                                     td.CalloutTextEn,
                                     td.Quote,
-                                    td.QuoteEn))
-                                .ToList()))
-                        .ToList(),
-                    ed.ThemeImageId == null ? null : ed.ThemeImageId.Value,
-                    ed.SourceExhibitionId == null ? null : ed.SourceExhibitionId.Value,
-                    ed.RowVersion
-                    ))
+                                    td.QuoteEn,
+                                    td.Theme.ButtonColor,
+                                    td.Theme.TextColor))
+                                .ToList()
+                            )).ToList()
+                        ))
                 .FirstOrDefaultAsync();
     }
 }

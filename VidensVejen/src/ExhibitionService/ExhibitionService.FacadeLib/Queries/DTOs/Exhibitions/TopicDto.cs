@@ -15,6 +15,8 @@ namespace ExhibitionService.FacadeLib.Queries.DTOs.Exhibitions;
 /// <param name="CalloutTextEn"></param>
 /// <param name="Quote"></param>
 /// <param name="QuoteEn"></param>
+/// <param name="ButtonColor"></param>
+/// <param name="TextColor"></param>
 public record TopicDto(
     string Title,
     string TitleEn,
@@ -27,5 +29,7 @@ public record TopicDto(
     string CalloutText,
     string CalloutTextEn,
     string? Quote,
-    string? QuoteEn
+    string? QuoteEn,
+    string ButtonColor,
+    string TextColor
     );

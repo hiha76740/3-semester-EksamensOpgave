@@ -70,6 +70,10 @@ public record TopicDraft
     /// </summary>
     public int Position { get; private set; }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    public TopicDraftTheme Theme { get; init; }
 
     internal TopicDraft(
         string? title,
@@ -84,7 +88,8 @@ public record TopicDraft
         string? calloutTextEn,
         string? quote,
         string? quoteEn,
-        int position
+        int position,
+        TopicDraftTheme theme
         )
     {
         Title = title;
@@ -100,5 +105,6 @@ public record TopicDraft
         Quote = quote;
         QuoteEn = quoteEn;
         Position = position;
+        Theme = theme;
     }
 }

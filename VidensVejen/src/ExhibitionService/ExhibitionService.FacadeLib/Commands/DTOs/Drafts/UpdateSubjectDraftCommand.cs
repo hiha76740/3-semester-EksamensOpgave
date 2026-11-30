@@ -12,6 +12,8 @@ namespace ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
 /// <param name="QuizId"></param>
 /// <param name="QuizDraftId"></param>
 /// <param name="IsQuiz"></param>
+/// <param name="ButtonColor"></param>
+/// <param name="TextColor"></param>
 /// <param name="TopicDrafts"></param>
 public record UpdateSubjectDraftCommand(
     Guid Id,
@@ -23,5 +25,7 @@ public record UpdateSubjectDraftCommand(
     Guid? QuizId,
     Guid? QuizDraftId,
     bool IsQuiz,
+    string ButtonColor,
+    string TextColor,
     List<UpdateTopicDraftCommand> TopicDrafts
     );

@@ -12,6 +12,8 @@ namespace ExhibitionService.FacadeLib.Queries.DTOs.Drafts;
 /// <param name="QuizId"></param>
 /// <param name="QuizDraftId"></param>
 /// <param name="IsQuiz"></param>
+/// <param name="ButtonColor"></param>
+/// <param name="TextColor"></param>
 /// <param name="Topics"></param>
 public record SubjectDraftDto(
     Guid Id,
@@ -23,4 +25,6 @@ public record SubjectDraftDto(
     Guid? QuizId,
     Guid? QuizDraftId,
     bool IsQuiz,
+    string ButtonColor,
+    string TextColor,
     List<TopicDraftDto> Topics);

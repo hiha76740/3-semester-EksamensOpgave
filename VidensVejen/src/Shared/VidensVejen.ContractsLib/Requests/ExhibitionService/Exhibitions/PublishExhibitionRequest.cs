@@ -12,8 +12,14 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
 /// <param name="ExhibitionNameEn">
 /// The exhibition name in English.
 /// </param>
-/// <param name="ThemeImageId">
-/// The ImageService identifier of the exhibition theme image.
+/// <param name="MascotImageId">
+/// The ImageService identifier of the exhibition mascot image.
+/// </param>
+/// <param name="FrameImageId">
+/// The ImageService identifier of the exhibition frame image.
+/// </param>
+/// <param name="FontKey">
+/// The text font.
 /// </param>
 /// <param name="Subjects">
 /// The subjects in display order.
@@ -60,7 +66,9 @@ public record PublishExhibitionRequest(
     Guid Id,
     string ExhibitionName,
     string ExhibitionNameEn,
-    Guid ThemeImageId,
+    Guid MascotImageId,
+    Guid FrameImageId,
+    string FontKey,
     List<PublishSubjectRequest> Subjects,
     byte[] RowVersion
     )
@@ -81,9 +89,19 @@ public record PublishExhibitionRequest(
     public string ExhibitionNameEn { get; init; } = ExhibitionNameEn;
 
     /// <summary>
-    /// The ImageService identifier of the exhibition theme image.
+    /// The ImageService identifier of the exhibition mascot image.
     /// </summary>
-    public Guid ThemeImageId { get; init; } = ThemeImageId;
+    public Guid MascotImageId { get; init; } = MascotImageId;
+
+    /// <summary>
+    /// The ImageService identifier of the exhibition frame image.
+    /// </summary>
+    public Guid FrameImageId { get; init; } = FrameImageId;
+
+    /// <summary>
+    /// The text font.
+    /// </summary>
+    public string FontKey { get; init; } = FontKey;
 
     /// <summary>
     /// The subjects in display order.

@@ -19,7 +19,7 @@ public class ExhibitionQueryHandlerIMPL(ExhibitionDbContext db) : IExhibitionQue
 
         return await db.Exhibitions
             .AsNoTracking()
-            .AnyAsync(e => e.ThemeImageId == imageId);
+            .AnyAsync(e => e.Theme.FrameImage == imageId || e.Theme.MascotImage == imageId);
     }
 
     async Task<bool> IExhibitionQueries.CheckIfQuizInUseAsync(Guid id)
@@ -61,6 +61,8 @@ public class ExhibitionQueryHandlerIMPL(ExhibitionDbContext db) : IExhibitionQue
                     s.Description,
                     s.DescriptionEn,
                     s.QuizId == null ? null : s.QuizId.Value,
+                    s.Theme.ButtonColor,
+                    s.Theme.TextColor,
                     s.Topics
                     .OrderBy(t => t.Position)
                     .Select(t => new TopicDto(
@@ -75,11 +77,15 @@ public class ExhibitionQueryHandlerIMPL(ExhibitionDbContext db) : IExhibitionQue
                         t.CalloutText,
                         t.CalloutTextEn,
                         t.Quote,
-                        t.QuoteEn
+                        t.QuoteEn,
+                        t.Theme.ButtonColor,
+                        t.Theme.TextColor
                         ))
                     .ToList()))
                 .ToList(),
-                e.ThemeImageId.Value,
+                e.Theme.MascotImage.Value,
+                e.Theme.FrameImage.Value,
+                e.Theme.FontKey,
                 e.RowVersion
                 ))
             .FirstOrDefaultAsync();

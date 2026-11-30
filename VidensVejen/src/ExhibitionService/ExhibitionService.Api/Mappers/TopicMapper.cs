@@ -21,7 +21,9 @@ internal static class TopicMapper
             dto.CalloutText,
             dto.CalloutTextEn,
             dto.Quote,
-            dto.QuoteEn
+            dto.QuoteEn,
+            dto.ButtonColor,
+            dto.TextColor
             );
 
         return output;
@@ -41,7 +43,9 @@ internal static class TopicMapper
             request.CalloutText,
             request.CalloutTextEn,
             request.Qoute,
-            request.QouteEn
+            request.QouteEn,
+            request.ButtonColor,
+            request.TextColor
             );
 
         return output;

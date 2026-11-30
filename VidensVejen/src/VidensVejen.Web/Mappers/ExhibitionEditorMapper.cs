@@ -6,12 +6,14 @@ namespace VidensVejen.Web.Mappers;
 
 internal static class ExhibitionEditorMapper
 {
-    internal static UpdateExhibitionDraftRequest BuildDraftRequest(ExhibitionInputModel input, Guid? imageId, bool preserveSlug)
+    internal static UpdateExhibitionDraftRequest BuildDraftRequest(ExhibitionInputModel input, Guid? mascotImageId, Guid? frameImageId, bool preserveSlug)
     {
         return new UpdateExhibitionDraftRequest(
             input.ExhibitionName,
             input.ExhibitionNameEn,
-            imageId,
+            mascotImageId,
+            frameImageId,
+            input.FontKey,
             input.Subjects
             .Select(subject => new UpdateSubjectDraftRequest(
                 Guid.Empty,
@@ -23,6 +25,8 @@ internal static class ExhibitionEditorMapper
                 subject.QuizId,
                 subject.QuizDraftId,
                 subject.IsQuiz,
+                subject.ButtonColor,
+                subject.TextColor,
                 subject.Topics.Select(topic => new UpdateTopicDraftRequest(
                     topic.Title,
                     topic.TitleEn,
@@ -35,7 +39,9 @@ internal static class ExhibitionEditorMapper
                     topic.CalloutText,
                     topic.CalloutTextEn,
                     topic.Quote,
-                    topic.QuoteEn
+                    topic.QuoteEn,
+                    topic.ButtonColor,
+                    topic.TextColor
                 )).ToList()
             )).ToList(),
             input.RowVersion
@@ -43,19 +49,23 @@ internal static class ExhibitionEditorMapper
     }
 
     internal static PublishExhibitionRequest BuildPublicationRequest(
-        Guid draftId, ExhibitionInputModel input, Guid imageId, bool preserveSlug)
+        Guid draftId, ExhibitionInputModel input, Guid mascotImageId, Guid frameImageId, bool preserveSlug)
     {
         return new PublishExhibitionRequest(
             draftId,
             input.ExhibitionName,
             input.ExhibitionNameEn,
-            imageId,
+            mascotImageId,
+            frameImageId,
+            input.FontKey,
             input.Subjects.Select(s => new PublishSubjectRequest(
                 s.Title,
                 s.TitleEn,
                 GetSubjectSlug(s, preserveSlug),
                 s.Description,
                 s.DescriptionEn,
+                s.ButtonColor,
+                s.TextColor,
                 s.IsQuiz ? s.QuizId : null,
                 s.IsQuiz ? [] : s.Topics.Select(t => new PublishTopicRequest(
                     t.Title,
@@ -69,7 +79,9 @@ internal static class ExhibitionEditorMapper
                     t.CalloutText,
                     t.CalloutTextEn,
                     t.Quote,
-                    t.QuoteEn
+                    t.QuoteEn,
+                    t.ButtonColor,
+                    t.TextColor
                 )).ToList()
             )).ToList(),
             input.RowVersion

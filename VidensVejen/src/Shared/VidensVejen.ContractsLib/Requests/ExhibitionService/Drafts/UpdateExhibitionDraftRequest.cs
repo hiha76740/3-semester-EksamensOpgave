@@ -9,8 +9,14 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts;
 /// <param name="NameEn">
 /// The name of the exhibition draft in English. This can be null.
 /// </param>
-/// <param name="ThemeImageId">
-/// The ImageService identifier of the exhibition theme image. This can be null.
+/// <param name="MascotImageId">
+/// The ImageService identifier of the exhibition mascot image. This can be null.
+/// </param>
+/// <param name="FrameImageId">
+/// The ImageService identifier of the exhibition frame image. This can be null.
+/// </param>
+/// <param name="FontKey">
+/// The font of the text.
 /// </param>
 /// <param name="SubjectDrafts">
 /// The subject drafts in display order.
@@ -58,7 +64,9 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts;
 public record UpdateExhibitionDraftRequest(
     string? Name,
     string? NameEn,
-    Guid? ThemeImageId,
+    Guid? MascotImageId,
+    Guid? FrameImageId,
+    string FontKey,
     List<UpdateSubjectDraftRequest> SubjectDrafts,
     byte[] RowVersion
     )
@@ -74,9 +82,19 @@ public record UpdateExhibitionDraftRequest(
     public string? NameEn { get; init; } = NameEn;
 
     /// <summary>
-    /// The ImageService identifier of the exhibition theme image. This can be null.
+    /// The ImageService identifier of the exhibition mascot image. This can be null.
     /// </summary>
-    public Guid? ThemeImageId { get; init; } = ThemeImageId;
+    public Guid? MascotImageId { get; init; } = MascotImageId;
+
+    /// <summary>
+    /// The ImageService identifier of the exhibition frame image. This can be null.
+    /// </summary>
+    public Guid? FrameImageId { get; init; } = FrameImageId;
+
+    /// <summary>
+    /// The font of the text.
+    /// </summary>
+    public string FontKey { get; init; } = FontKey;
 
     /// <summary>
     /// The subject drafts in display order.

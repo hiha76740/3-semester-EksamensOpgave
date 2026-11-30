@@ -64,6 +64,11 @@ public class ExhibitionDraft
     /// </summary>
     public DateTime LastModifiedAtUtc { get; private set; }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    public ExhibitionDraftTheme Theme { get; set; } = null!;
+
 
     /// <summary>
     /// 
@@ -81,18 +86,18 @@ public class ExhibitionDraft
     /// </summary>
     /// <param name="exhibitionName"></param>
     /// <param name="exhibitionNameEn"></param>
-    /// <param name="themeImageId"></param>
+    /// <param name="theme"></param>
     /// <param name="subjectDrafts"></param>
     public void UpdateExhibitionDraft(
         string? exhibitionName,
         string? exhibitionNameEn,
-        ImageId? themeImageId,
+        ExhibitionDraftTheme theme,
         List<NewSubjectDraft>? subjectDrafts)
     {
         LastModifiedAtUtc = DateTime.UtcNow;
         Name = exhibitionName;
         NameEn = exhibitionNameEn;
-        ThemeImageId = themeImageId;
+        Theme = theme;
 
         _subjectDrafts.Clear();
 
@@ -117,6 +122,7 @@ public class ExhibitionDraft
                 quizDraftId,
                 subjectDraft.IsQuiz,
                 _subjectDrafts.Count,
+                subjectDraft.Theme,
                 subjectDraft.Topics
                 );
 

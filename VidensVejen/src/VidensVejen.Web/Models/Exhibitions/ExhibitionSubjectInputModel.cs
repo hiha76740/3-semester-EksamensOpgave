@@ -46,6 +46,16 @@ public sealed class ExhibitionSubjectInputModel
     public Guid? QuizDraftId { get; set; }
 
     /// <summary>
+    /// Gets or sets the color of the button.
+    /// </summary>
+    public string ButtonColor { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the color of the text.
+    /// </summary>
+    public string TextColor { get; set; } = string.Empty;
+
+    /// <summary>
     /// Gets the topics shown for a content subject.
     /// </summary>
     public List<ExhibitionTopicInputModel> Topics { get; } = [];

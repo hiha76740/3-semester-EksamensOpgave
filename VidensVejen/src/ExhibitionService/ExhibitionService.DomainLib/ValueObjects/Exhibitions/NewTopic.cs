@@ -15,6 +15,7 @@ namespace ExhibitionService.DomainLib.ValueObjects.Exhibitions;
 /// <param name="CalloutTextEn"></param>
 /// <param name="Qoute"></param>
 /// <param name="QouteEn"></param>
+/// <param name="Theme"></param>
 
 public record NewTopic(
     string Title,
@@ -28,5 +29,6 @@ public record NewTopic(
     string CalloutText,
     string CalloutTextEn,
     string? Qoute,
-    string? QouteEn
+    string? QouteEn,
+    TopicTheme Theme
     );
