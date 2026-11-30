@@ -5,6 +5,7 @@ using ExhibitionService.ApplicationLib.Helpers;
 using ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
 using ExhibitionService.DomainLib.Entities.Drafts;
 using ExhibitionService.DomainLib.ValueObjects.Exhibitions;
+using ExhibitionService.FacadeLib.Queries.DTOs.Drafts;
 
 namespace ExhibitionService.ApplicationLib.Handlers;
 
@@ -22,7 +23,7 @@ public class CreateExhibitionDraftHandler(
         return SaveAsync(ExhibitionDraft.Create());
     }
 
-    async Task<(Guid Id, byte[] RowVersion)> ICreateExhibitionDraftHandler.CreateRevisionAsync(UpdateExhibitionDraftCommand command)
+    async Task<RevisionDto> ICreateExhibitionDraftHandler.CreateRevisionAsync(UpdateExhibitionDraftCommand command)
     {
         var id = new ExhibitionId(command.Id);
 
@@ -39,7 +40,8 @@ public class CreateExhibitionDraftHandler(
         HandlerHelper.Apply(draft, command);
 
         var draftId = await SaveAsync(draft);
-        return (draftId, draft.RowVersion);
+
+        return new RevisionDto(draftId, draft.RowVersion);
     }
 
     private async Task<Guid> SaveAsync(ExhibitionDraft exhibitionDraft)

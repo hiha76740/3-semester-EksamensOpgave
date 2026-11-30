@@ -107,8 +107,13 @@ public class ExhibitionService(HttpClient httpClient) : IExhibitionService
         using var response = await httpClient.SendAsync(request);
         response.EnsureSuccessStatusCode();
 
-        return await response.Content.ReadFromJsonAsync<CreatedExhibitionRevisionResponse>()
-            ?? throw new JsonException("The created revision draft response was empty.");
+        var revision = await response.Content.ReadFromJsonAsync<CreatedExhibitionRevisionResponse>();
+        if (revision == null || revision.Id == Guid.Empty || revision.RowVersion == null || revision.RowVersion.Length == 0)
+        {
+            throw new JsonException("The revision draft response is missing its identifier or row version.");
+        }
+
+        return revision;
     }
 
     async Task IExhibitionService.PublishRevisionAsync(Guid draftId, PublishExhibitionRequest exhibition)

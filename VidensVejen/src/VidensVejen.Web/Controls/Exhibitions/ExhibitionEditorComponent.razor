@@ -393,9 +393,17 @@ else
             quizzes.Add((subject, quizDraftId, quiz));
         }
 
-        var id = _canEditExhibition
-            ? await SaveDraftContentAsync(input, mascotId, frameId)
-            : _draftId.GetValueOrDefault();
+        if (_canEditExhibition)
+        {
+            await SaveDraftContentAsync(input, mascotId, frameId);
+        }
+
+        if (_draftId is not Guid id || id == Guid.Empty)
+        {
+            _error = "Publiceringen kræver en gyldig udstillingskladde. Gå tilbage til udstillingslisten og åbn kladden igen.";
+            return;
+        }
+
         foreach (var (subject, quizDraftId, quiz) in quizzes)
         {
             var response = await QuizService.PublishAsync(quizDraftId, QuizEditorMapper.BuildRequest(quizDraftId, quiz));

@@ -1,4 +1,5 @@
 using ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
+using ExhibitionService.FacadeLib.Queries.DTOs.Drafts;
 
 namespace ExhibitionService.FacadeLib.Commands.Interfaces;
 
@@ -16,5 +17,5 @@ public interface ICreateExhibitionDraftHandler
     /// <summary>
     /// Saves the initial content of a draft linked to a published exhibition.
     /// </summary>
-    Task<(Guid Id, byte[] RowVersion)> CreateRevisionAsync(UpdateExhibitionDraftCommand command);
+    Task<RevisionDto> CreateRevisionAsync(UpdateExhibitionDraftCommand command);
 }

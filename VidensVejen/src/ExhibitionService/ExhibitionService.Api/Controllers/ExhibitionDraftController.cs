@@ -86,18 +86,20 @@ public class ExhibitionDraftController(
 
     [HttpPost("from-exhibition/{exhibitionId:guid}")]
     [EndpointSummary("Create an edit draft for a published exhibition")]
-    [ProducesResponseType<Guid>(StatusCodes.Status200OK, Description = "Edit draft for exhibition created successfully")]
+    [ProducesResponseType<CreatedExhibitionRevisionResponse>(StatusCodes.Status200OK, Description = "Returns the revision draft identifier and row version")]
     [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to create edit draft")]
     [ProducesResponseType(StatusCodes.Status404NotFound, Description = "Original exhibition not found")]
-    public async Task<ActionResult<Guid>> CreateRevision(
+    public async Task<ActionResult<CreatedExhibitionRevisionResponse>> CreateRevision(
         [Required][Description("A unique identifier for a exhibition")] Guid exhibitionId,
         [Required][Description("Object used to create a revision for a  exhibition")] UpdateExhibitionDraftRequest request)
     {
         try
         {
-            var id = await create.CreateRevisionAsync(request.AsUpdateDraftCommand(exhibitionId));
+            var dto = await create.CreateRevisionAsync(request.AsUpdateDraftCommand(exhibitionId));
 
-            return Ok(id);
+            var response = new CreatedExhibitionRevisionResponse(dto.Id, dto.RowVersion);
+
+            return Ok(response);
         }
         catch (NotFoundException ex)
         {
