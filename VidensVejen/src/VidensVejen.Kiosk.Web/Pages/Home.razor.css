@@ -11,7 +11,7 @@
     margin: 0;
     background: #f3f6ee;
     color: #253528;
-    font: 22px system-ui,sans-serif
+    font: 22px var(--kiosk-font-family, system-ui, sans-serif);
 }
 
     .kiosk ::deep .kiosk-frame {
@@ -40,6 +40,12 @@
 
     .kiosk ::deep .kiosk-navigation {
         margin-top: 1.5rem;
+    }
+
+    .kiosk ::deep .rz-text,
+    .kiosk ::deep .rz-button,
+    .kiosk ::deep .rz-button-text {
+        font-family: var(--kiosk-font-family, system-ui, sans-serif);
     }
 
     .kiosk ::deep h1 {

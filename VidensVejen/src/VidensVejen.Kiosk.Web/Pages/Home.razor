@@ -6,7 +6,7 @@
 @inject IImageService Images
 @inject IStatisticsService Statistics
 
-<div class="kiosk @(frameUrl != null ? "kiosk-has-frame" : string.Empty)">
+<div class="kiosk @(frameUrl != null ? "kiosk-has-frame" : string.Empty)" style="@ExhibitionFontStyle">
     @if (frameUrl != null)
     {
         <RadzenImage class="kiosk-frame" Path="@frameUrl" AlternateText="" aria-hidden="true" />
@@ -128,6 +128,31 @@
     }
     private string? mascotUrl;
     private string? frameUrl;
+
+    private string ExhibitionFontStyle
+    {
+        get
+        {
+            var fontFamily = exhibition?.FontKey?.Trim().ToLowerInvariant() switch
+            {
+                "aptos" => "Aptos, Calibri, sans-serif",
+                "arial" => "Arial, sans-serif",
+                "calibri" => "Calibri, Arial, sans-serif",
+                "cambria" => "Cambria, Georgia, serif",
+                "comic sans ms" => "'Comic Sans MS', cursive",
+                "courier new" => "'Courier New', monospace",
+                "georgia" => "Georgia, serif",
+                "segoe ui" => "'Segoe UI', system-ui, sans-serif",
+                "tahoma" => "Tahoma, sans-serif",
+                "times new roman" => "'Times New Roman', serif",
+                "trebuchet ms" => "'Trebuchet MS', sans-serif",
+                "verdana" => "Verdana, sans-serif",
+                _ => "system-ui, sans-serif"
+            };
+
+            return $"--kiosk-font-family: {fontFamily};";
+        }
+    }
 
     protected override Task OnInitializedAsync()
         => Run(Load);
