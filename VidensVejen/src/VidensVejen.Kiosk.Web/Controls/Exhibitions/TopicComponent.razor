@@ -1,0 +1,13 @@
+<RadzenCard class="panel">
+    <RadzenText TextStyle="TextStyle.H1">@Topic.Title</RadzenText>
+    <RadzenText>@Topic.Description</RadzenText>
+    <RadzenText>@Topic.Body</RadzenText>
+    <RadzenText TextStyle="TextStyle.H2">@Topic.CalloutLabel</RadzenText>
+    <RadzenText>@Topic.CalloutText</RadzenText>
+    <RadzenText>@Topic.Quote</RadzenText>
+</RadzenCard>
+
+@code {
+    [Parameter]
+    public TopicResponse Topic { get; set; } = default!;
+}

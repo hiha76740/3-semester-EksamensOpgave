@@ -1,0 +1,18 @@
+<RadzenCard class="panel stack">
+    <RadzenText TextStyle="TextStyle.H1">@Quiz.Title</RadzenText>
+    <RadzenText>@Quiz.Instruction</RadzenText>
+
+    <RadzenButton Disabled="@Busy"
+            Click="() => Start.InvokeAsync()" Text="Start quiz" />
+</RadzenCard>
+
+@code {
+    [Parameter]
+    public QuizResponse Quiz { get; set; } = default!;
+
+    [Parameter]
+    public bool Busy { get; set; }
+
+    [Parameter]
+    public EventCallback Start { get; set; }
+}

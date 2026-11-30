@@ -1,0 +1,19 @@
+<RadzenText TextStyle="TextStyle.H1">@Subject.Title</RadzenText>
+<RadzenText>@Subject.Description</RadzenText>
+
+<RadzenStack class="grid">
+    @foreach (var item in Subject.Topics)
+    {
+        <RadzenButton class="tile"
+                Style="@($"background: {item.ButtonColor}; color: {item.TextColor}")"
+                Click="() => OpenTopic.InvokeAsync(item)" Text="@item.Title" />
+    }
+</RadzenStack>
+
+@code {
+    [Parameter]
+    public SubjectResponse Subject { get; set; } = default!;
+
+    [Parameter]
+    public EventCallback<TopicResponse> OpenTopic { get; set; }
+}

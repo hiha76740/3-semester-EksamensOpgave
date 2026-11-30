@@ -1,0 +1,36 @@
+<RadzenCard class="panel center stack">
+    <RadzenText TextStyle="TextStyle.H1">@(EndMessage ?? "Godt klaret!")</RadzenText>
+
+    <RadzenText>
+        Du fik @Result.CorrectCount ud af
+        @Result.TotalCount rigtige!
+    </RadzenText>
+
+    <RadzenText class="score">@Result.Percentage %</RadzenText>
+    <RadzenText>@AverageText</RadzenText>
+
+    <RadzenButton Disabled="@Busy"
+            Click="() => Retry.InvokeAsync()" Text="Prøv igen" />
+
+    <RadzenButton Click="() => GoHome.InvokeAsync()" Text="Til forsiden" />
+</RadzenCard>
+
+@code {
+    [Parameter]
+    public SessionScoreResponse Result { get; set; } = default!;
+
+    [Parameter]
+    public string? EndMessage { get; set; }
+
+    [Parameter]
+    public string AverageText { get; set; } = string.Empty;
+
+    [Parameter]
+    public bool Busy { get; set; }
+
+    [Parameter]
+    public EventCallback Retry { get; set; }
+
+    [Parameter]
+    public EventCallback GoHome { get; set; }
+}

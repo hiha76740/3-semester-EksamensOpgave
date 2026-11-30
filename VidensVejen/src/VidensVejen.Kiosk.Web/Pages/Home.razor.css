@@ -1,4 +1,4 @@
-* {
+.kiosk ::deep * {
     box-sizing: border-box
 }
 
@@ -10,7 +10,7 @@
     font: 22px system-ui,sans-serif
 }
 
-header {
+.kiosk ::deep header {
     background: #547737;
     color: white;
     padding: 18px 5%;
@@ -20,25 +20,26 @@ header {
     gap: 12px
 }
 
-    header img {
+    .kiosk ::deep header img {
         width: 190px;
         max-width: 40%
     }
 
-main {
+.kiosk ::deep main {
     max-width: 1400px;
     margin: auto;
     padding: 40px 5%
 }
 
-h1 {
+.kiosk ::deep h1 {
     font-size: clamp(32px,4vw,56px);
     margin: 0 0 16px
 }
 
-button {
+.kiosk ::deep .rz-button {
     font: inherit;
     font-weight: 650;
+    text-transform: none;
     cursor: pointer;
     border: 0;
     border-radius: 14px;
@@ -48,98 +49,97 @@ button {
     min-height: 64px
 }
 
-    button:focus-visible {
+    .kiosk ::deep .rz-button:focus-visible {
         outline: 4px solid #222;
         outline-offset: 3px
     }
 
-nav button {
+.kiosk ::deep nav .rz-button {
     margin: 4px
 }
 
-header button {
+.kiosk ::deep header .rz-button {
     background: white;
     color: #344b24
 }
 
-.grid {
+.kiosk ::deep .grid {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 20px
 }
 
-.tile {
+.kiosk ::deep .rz-button.tile {
     min-height: 150px;
     font-size: 28px
 }
 
-.panel {
+.kiosk ::deep .panel {
     background: white;
     border: 1px solid #dce4d6;
     border-radius: 20px;
     padding: 32px
 }
 
-.hero {
+.kiosk ::deep .hero {
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 32px;
     align-items: center
 }
 
-.mascot {
+.kiosk ::deep .mascot {
     width: 100%;
     max-height: 480px;
     object-fit: contain
 }
 
-.stack {
+.kiosk ::deep .stack {
     display: grid;
     gap: 16px
 }
 
-.center {
+.kiosk ::deep .center {
     text-align: center
 }
 
-.score {
+.kiosk ::deep .score {
     font-size: 80px;
     color: #547737;
     font-weight: bold
 }
 
-progress {
+.kiosk ::deep .rz-progressbar {
     width: 100%;
-    accent-color: #547737;
     height: 24px
 }
 
-.correct {
+.kiosk ::deep .rz-button.correct {
     background: #dcebcf;
     color: #284519
 }
 
-.wrong {
+.kiosk ::deep .rz-button.wrong {
     background: #f8dfd4;
     color: #71351e
 }
 
-footer {
+.kiosk ::deep footer {
     text-align: center;
     padding: 20px;
     font-size: 14px
 }
 
 @media(max-width:750px) {
-    .hero, .grid {
+    .kiosk ::deep .hero, .kiosk ::deep .grid {
         grid-template-columns: 1fr
     }
 
-    .mascot {
+    .kiosk ::deep .mascot {
         max-height: 220px
     }
 
-    main {
+    .kiosk ::deep main {
         padding: 20px
     }
 }

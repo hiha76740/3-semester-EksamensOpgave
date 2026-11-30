@@ -1,0 +1,79 @@
+@{ var questions = Quiz.Questions; }
+
+@if (questions.Count == 0)
+{
+    <RadzenText>Quizzen har ingen spørgsmål.</RadzenText>
+}
+else
+{
+    var question = questions[Index];
+
+    <RadzenText TextStyle="TextStyle.H1">@Quiz.Title</RadzenText>
+
+    <RadzenText>Spørgsmål @(Index + 1) af @questions.Count</RadzenText>
+
+    <RadzenProgressBar Max="@questions.Count" Value="@(Index + (Answer != null ? 1 : 0))" ShowValue="false" aria-label="Quizfremskridt" />
+
+    <RadzenCard class="panel stack">
+        <RadzenText TextStyle="TextStyle.H2">@question.Text</RadzenText>
+
+        @foreach (var choice in question.Choices)
+        {
+            <RadzenButton class="@ChoiceClass(choice)"
+                    Disabled="@(Busy || Answer != null)"
+                    Click="() => Submit.InvokeAsync(new AnswerQuestionRequest(question.Id, choice.Index))" Text="@choice.Text" />
+        }
+
+        @if (Answer != null)
+        {
+            <RadzenText TextStyle="TextStyle.H2">@(Answer.IsCorrect ? "Rigtigt!" : "Ikke helt!")</RadzenText>
+            <RadzenText>@Answer.Feedback</RadzenText>
+
+            @if (!Answer.IsCorrect)
+            {
+                <RadzenText>Rigtigt svar: @Answer.CorrectAnswer</RadzenText>
+            }
+
+            <RadzenButton Disabled="@Busy"
+                    Click="() => Next.InvokeAsync()" Text="@(Index + 1 == questions.Count ? "Se resultat" : "Næste spørgsmål")" />
+        }
+    </RadzenCard>
+}
+
+@code {
+    [Parameter]
+    public PlayQuizResponse Quiz { get; set; } = default!;
+
+    [Parameter]
+    public int Index { get; set; }
+
+    [Parameter]
+    public int Selected { get; set; }
+
+    [Parameter]
+    public bool Busy { get; set; }
+
+    [Parameter]
+    public AnswerResultResponse? Answer { get; set; }
+
+    [Parameter]
+    public EventCallback<AnswerQuestionRequest> Submit { get; set; }
+
+    [Parameter]
+    public EventCallback Next { get; set; }
+
+    private string ChoiceClass(PlayChoiceResponse choice)
+    {
+        if (Answer == null)
+        {
+            return string.Empty;
+        }
+
+        if (choice.Text == Answer.CorrectAnswer || (Answer.IsCorrect && Selected == choice.Index))
+        {
+            return "correct";
+        }
+
+        return Selected == choice.Index ? "wrong" : string.Empty;
+    }
+}

@@ -1,0 +1,26 @@
+<RadzenText TextStyle="TextStyle.H1">Vælg en udstilling</RadzenText>
+
+<RadzenStack class="grid">
+    @foreach (var item in Items)
+    {
+        <RadzenButton class="tile"
+                Disabled="@Busy"
+                Click="() => Open.InvokeAsync(item.Id)" Text="@item.Name" />
+    }
+</RadzenStack>
+
+<RadzenButton Disabled="@Busy" Click="() => Reload.InvokeAsync()" Text="Genindlæs" />
+
+@code {
+    [Parameter]
+    public IReadOnlyList<ExhibitionNameResponse> Items { get; set; } = [];
+
+    [Parameter]
+    public bool Busy { get; set; }
+
+    [Parameter]
+    public EventCallback<Guid> Open { get; set; }
+
+    [Parameter]
+    public EventCallback Reload { get; set; }
+}

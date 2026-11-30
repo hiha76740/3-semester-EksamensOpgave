@@ -1,0 +1,45 @@
+<RadzenStack class="hero">
+    <RadzenImage class="mascot"
+         Path="@(MascotUrl ?? "logo.png")"
+         AlternateText="Udstillingens maskot" />
+
+    <RadzenStack class="stack">
+        <RadzenCard class="panel">
+            <RadzenText TextStyle="TextStyle.H1">@Exhibition.Title</RadzenText>
+            <RadzenText>Vil du med på opdagelse?</RadzenText>
+        </RadzenCard>
+
+        <nav class="grid">
+            @foreach (var item in Exhibition.Subjects)
+            {
+                <RadzenButton class="tile"
+                        Style="@($"background: {item.ButtonColor}; color: {item.TextColor}")"
+                        Click="() => OpenSubject.InvokeAsync(item)" Text="@item.Title" />
+            }
+
+            @foreach (var quiz in Quizzes)
+            {
+                <RadzenButton class="tile"
+                        Style="background: #a84d13"
+                        Click="() => OpenQuiz.InvokeAsync(quiz)" Text="@quiz.Title" />
+            }
+        </nav>
+    </RadzenStack>
+</RadzenStack>
+
+@code {
+    [Parameter]
+    public ExhibitionResponse Exhibition { get; set; } = default!;
+
+    [Parameter]
+    public string? MascotUrl { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<QuizResponse> Quizzes { get; set; } = [];
+
+    [Parameter]
+    public EventCallback<SubjectResponse> OpenSubject { get; set; }
+
+    [Parameter]
+    public EventCallback<QuizResponse> OpenQuiz { get; set; }
+}

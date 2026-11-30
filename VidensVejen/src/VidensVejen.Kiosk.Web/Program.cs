@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Radzen;
 using VidensVejen.Kiosk.Web;
+using VidensVejen.Kiosk.Web.Extensions;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
@@ -12,5 +13,6 @@ var apiBaseAddress = builder.Configuration["ApiBaseAddress"]
 
 builder.Services.AddScoped(_ => new HttpClient { BaseAddress = new Uri(apiBaseAddress) });
 builder.Services.AddRadzenComponents();
+builder.Services.AddServiceDI();
 
 await builder.Build().RunAsync();

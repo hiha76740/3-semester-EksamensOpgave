@@ -1,27 +1,27 @@
 @page "/"
 @layout MainLayout
 
-@using System.Net.Http
-@using System.Net.Http.Json
-@using Microsoft.AspNetCore.Components
-@inject HttpClient Http
+@inject IExhibitionService Exhibitions
+@inject IGameService Games
+@inject IImageService Images
+@inject IStatisticsService Statistics
 @inject NavigationManager Nav
 
 <div class="kiosk">
     <header>
-        <img src="@(Nav.ToAbsoluteUri("logo.png"))"
-             alt="Økolariet" />
+        <RadzenImage Path="@(Nav.ToAbsoluteUri("logo.png").AbsoluteUri)"
+             AlternateText="Økolariet" />
 
         <nav>
             @if (view != "list" && view != "home")
             {
-                <button disabled="@busy" @onclick="Back">← Tilbage</button>
-                <button disabled="@busy" @onclick="ResetView">Hjem</button>
+                <RadzenButton Disabled="@busy" Click="Back" Text="← Tilbage" />
+                <RadzenButton Disabled="@busy" Click="ResetView" Text="Hjem" />
             }
 
             @if (view == "home" && !Demo)
             {
-                <button @onclick="Back">Vælg udstilling</button>
+                <RadzenButton Click="Back" Text="Vælg udstilling" />
             }
         </nav>
     </header>
@@ -30,190 +30,48 @@
 
         @if (Demo)
         {
-            <p>Demotilstand – lokale eksempeldata</p>
+            <RadzenText>Demotilstand – lokale eksempeldata</RadzenText>
         }
 
         @if (busy)
         {
-            <p>Indlæser...</p>
+            <RadzenText role="status" Text="Indlæser..." />
         }
 
         @if (!string.IsNullOrEmpty(error))
         {
-            <p class="panel">@error</p>
+            <RadzenAlert AlertStyle="AlertStyle.Danger" AllowClose="false">@error</RadzenAlert>
         }
 
         @if (view == "list")
         {
-            <h1>Vælg en udstilling</h1>
-
-            <section class="grid">
-                @foreach (var item in exhibitions)
-                {
-                    <button class="tile"
-                            disabled="@busy"
-                            @onclick="() => Run(() => OpenExhibition(item.Id))">
-                        @item.Name
-                    </button>
-                }
-            </section>
-
-            <button disabled="@busy" @onclick="() => Run(Load)">
-                Genindlæs
-            </button>
+            <ExhibitionListComponent Items="exhibitions" Busy="busy" Open="OpenExhibitionAsync" Reload="ReloadAsync" />
         }
-
         else if (view == "home" && exhibition != null)
         {
-            <section class="hero">
-                <img class="mascot"
-                     src="@(Nav.ToAbsoluteUri("otto.png"))"
-                     alt="Otto Odder" />
-
-                <section class="stack">
-                    <article class="panel">
-                        <h1>@exhibition.Title</h1>
-                        <p>@(exhibition.Intro ?? "Vil du med på opdagelse?")</p>
-                    </article>
-
-                    <nav class="grid">
-                        @foreach (var item in exhibition.Subjects)
-                        {
-                            <button class="tile"
-                                    style="background:@item.Color"
-                                    @onclick="() => OpenSubject(item)">
-                                @item.Title
-                            </button>
-                        }
-
-                        @foreach (var quiz in quizzes)
-                        {
-                            <button class="tile"
-                                    style="background:#a84d13"
-                                    @onclick="() => OpenQuiz(quiz)">
-                                @quiz.Title
-                            </button>
-                        }
-                    </nav>
-                </section>
-            </section>
+            <ExhibitionMenuComponent Exhibition="exhibition" MascotUrl="@mascotUrl" Quizzes="quizzes" OpenSubject="OpenSubject" OpenQuiz="OpenQuiz" />
         }
-
         else if (view == "subject" && subject != null)
         {
-            <h1>@subject.Title</h1>
-            <p>@subject.Description</p>
-
-            <section class="grid">
-                @foreach (var item in subject.Topics)
-                {
-                    <button class="tile"
-                            style="background:@subject.Color"
-                            @onclick="() => OpenTopic(item)">
-                        @item.Title
-                    </button>
-                }
-            </section>
+            <SubjectComponent Subject="subject" OpenTopic="OpenTopic" />
         }
-
         else if (view == "topic" && topic != null)
         {
-            <article class="panel">
-                <h1>@topic.Title</h1>
-                <p>@topic.Description</p>
-                <p>@topic.Body</p>
-                <h2>@topic.CalloutLabel</h2>
-                <p>@topic.CalloutText</p>
-                <p>@topic.Quote</p>
-            </article>
+            <TopicComponent Topic="topic" />
         }
-
         else if (view == "intro" && currentQuiz != null)
         {
-            <article class="panel stack">
-                <h1>@currentQuiz.Title</h1>
-                <p>@currentQuiz.Instruction</p>
-
-                <button disabled="@busy"
-                        @onclick="() => Run(StartQuiz)">
-                    Start quiz
-                </button>
-            </article>
+            <QuizIntroComponent Quiz="currentQuiz" Busy="busy" Start="StartQuizAsync" />
         }
-
         else if (view == "question" && session != null)
         {
-            var questions = session.Quiz.Questions;
-
-            @if (questions.Count == 0)
-            {
-                <p>Quizzen har ingen spørgsmål.</p>
-            }
-            else
-            {
-                var question = questions[index];
-
-                <h1>@session.Quiz.Title</h1>
-
-                <p>Spørgsmål @(index + 1) af @questions.Count</p>
-
-                <progress max="@questions.Count"
-                          value="@(index + (answer != null ? 1 : 0))">
-                </progress>
-
-                <section class="panel stack">
-                    <h2>@question.Text</h2>
-
-                    @foreach (var choice in question.Choices)
-                    {
-                        <button class="@ChoiceClass(choice)"
-                                disabled="@(busy || answer != null)"
-                                @onclick="() => Run(() => Submit(question, choice))">
-                            @choice.Text
-                        </button>
-                    }
-
-                    @if (answer != null)
-                    {
-                        <h2>@(answer.IsCorrect ? "Rigtigt!" : "Ikke helt!")</h2>
-                        <p>@answer.Feedback</p>
-
-                        @if (!answer.IsCorrect)
-                        {
-                            <p>Rigtigt svar: @answer.CorrectAnswer</p>
-                        }
-
-                        <button disabled="@busy"
-                                @onclick="() => Run(Next)">
-                            @(index + 1 == questions.Count
-                                ? "Se resultat"
-                                : "Næste spørgsmål")
-                        </button>
-                    }
-                </section>
-            }
+            <QuizQuestionComponent Quiz="session.Quiz" Index="index" Selected="selected" Busy="busy"
+                                   Answer="answer" Submit="SubmitAsync" Next="NextAsync" />
         }
-
         else if (view == "result" && result != null)
         {
-            <section class="panel center stack">
-                <h1>@(session?.Quiz.EndMessage ?? "Godt klaret!")</h1>
-
-                <p>
-                    Du fik @result.CorrectCount ud af
-                    @result.TotalCount rigtige!
-                </p>
-
-                <p class="score">@result.Percentage %</p>
-                <p>@averageText</p>
-
-                <button disabled="@busy"
-                        @onclick="() => Run(StartQuiz)">
-                    Prøv igen
-                </button>
-
-                <button @onclick="ResetView">Til forsiden</button>
-            </section>
+            <QuizResultComponent Result="result" EndMessage="@(session?.Quiz.EndMessage)" AverageText="@averageText"
+                                 Busy="busy" Retry="StartQuizAsync" GoHome="ResetView" />
         }
 
     </main>
@@ -225,52 +83,35 @@
     [SupplyParameterFromQuery(Name = "demo")]
     public bool Demo { get; set; }
 
-    // Lad være tom, hvis API'et ligger på samme gateway.
-    // Ellers indsæt gatewayens faktiske URL.
-    private const string ApiBase = "";
-
     private string view = "list";
     private string? error;
     private bool busy;
 
-    private Exhibition? exhibition;
-    private Subject? subject;
-    private Topic? topic;
-    private Quiz? currentQuiz;
-    private GameSession? session;
-    private Reply? answer;
-    private GameResult? result;
+    private ExhibitionResponse? exhibition;
+    private SubjectResponse? subject;
+    private TopicResponse? topic;
+    private QuizResponse? currentQuiz;
+    private StartSessionResponse? session;
+    private AnswerResultResponse? answer;
+    private SessionScoreResponse? result;
 
-    private List<ExhibitionName> exhibitions = new();
-    private List<Quiz> quizzes = new();
+    private IReadOnlyList<ExhibitionNameResponse> exhibitions = [];
+    private IReadOnlyList<QuizResponse> quizzes = [];
 
     private int index;
     private int score;
     private int selected = -1;
     private string averageText = "";
+    private string? mascotUrl;
 
     protected override Task OnInitializedAsync()
         => Run(Load);
 
-    private string Api(string path)
-        => string.IsNullOrWhiteSpace(ApiBase)
-            ? new Uri(new Uri(Nav.BaseUri), path).ToString()
-            : ApiBase.TrimEnd('/') + path;
-
-    private async Task<T> Get<T>(string path) where T : class
-    {
-        return await Http.GetFromJsonAsync<T>(Api(path))
-            ?? throw new InvalidOperationException("Intet svar fra API.");
-    }
-
-    private async Task<T> Post<T>(string path, object data) where T : class
-    {
-        using var response = await Http.PostAsJsonAsync(Api(path), data);
-        response.EnsureSuccessStatusCode();
-
-        return await response.Content.ReadFromJsonAsync<T>()
-            ?? throw new InvalidOperationException("Intet svar fra API.");
-    }
+    private Task ReloadAsync() => Run(Load);
+    private Task OpenExhibitionAsync(Guid id) => Run(() => OpenExhibition(id));
+    private Task StartQuizAsync() => Run(StartQuiz);
+    private Task SubmitAsync(AnswerQuestionRequest request) => Run(() => Submit(request));
+    private Task NextAsync() => Run(Next);
 
     private async Task Run(Func<Task> action)
     {
@@ -297,31 +138,39 @@
     {
         if (Demo)
         {
-            var data = await Http.GetFromJsonAsync<DemoData>(
-                Nav.ToAbsoluteUri("kiosk/demo.json"));
-
-            if (data == null)
-                throw new InvalidOperationException();
-
+            var data = await Exhibitions.GetDemoAsync();
             exhibition = data.Exhibition;
-            quizzes = new List<Quiz> { data.Quiz };
+            mascotUrl = null;
+            quizzes = [data.Quiz];
             ResetView();
         }
         else
         {
             view = "list";
-            exhibitions = await Get<List<ExhibitionName>>(
-                "/exhibitions-api/names");
+            exhibitions = await Exhibitions.GetNamesAsync();
         }
     }
 
-    private async Task OpenExhibition(string id)
+    private async Task OpenExhibition(Guid id)
     {
-        exhibition = await Get<Exhibition>("/exhibitions-api/" + id);
+        var loadedExhibition = await Exhibitions.GetAsync(id);
+        var loadedQuizzes = await Games.GetQuizzesAsync(id);
+        mascotUrl = null;
+        if (loadedExhibition.MascotImageId != Guid.Empty)
+        {
+            try
+            {
+                mascotUrl = await Images.GetUrlAsync(loadedExhibition.MascotImageId);
+            }
+            catch (Exception exception) when (exception is HttpRequestException or System.Text.Json.JsonException
+                or OperationCanceledException)
+            {
+                // The exhibition is still available if its mascot cannot be loaded.
+            }
+        }
 
-        quizzes = await Get<List<Quiz>>(
-            "/quizzes-api?exhibitionId=" + id);
-
+        exhibition = loadedExhibition;
+        quizzes = loadedQuizzes;
         ResetView();
     }
 
@@ -345,19 +194,19 @@
         };
     }
 
-    private void OpenSubject(Subject item)
+    private void OpenSubject(SubjectResponse item)
     {
         subject = item;
         view = "subject";
     }
 
-    private void OpenTopic(Topic item)
+    private void OpenTopic(TopicResponse item)
     {
         topic = item;
         view = "topic";
     }
 
-    private void OpenQuiz(Quiz quiz)
+    private void OpenQuiz(QuizResponse quiz)
     {
         currentQuiz = quiz;
         view = "intro";
@@ -367,11 +216,19 @@
     {
         if (currentQuiz == null) return;
 
-        session = Demo
-            ? new GameSession { SessionId = "demo", Quiz = currentQuiz }
-            : await Post<GameSession>(
-                "/sessions-api",
-                new { quizId = currentQuiz.Id });
+        if (Demo)
+        {
+            var questions = currentQuiz.Questions.Select(question => new PlayQuestionResponse(
+                question.Id, question.Text, question.TextEn,
+                question.Choices.Select((choice, index) => new PlayChoiceResponse(index, choice.Text, choice.TextEn)).ToList())).ToList();
+            session = new StartSessionResponse(Guid.Empty, new PlayQuizResponse(
+                currentQuiz.Id, currentQuiz.Title, currentQuiz.TitleEn, currentQuiz.QuizLayout,
+                currentQuiz.EndMessage, currentQuiz.EndMessageEn, questions));
+        }
+        else
+        {
+            session = await Games.StartAsync(currentQuiz.Id);
+        }
 
         index = 0;
         score = 0;
@@ -381,47 +238,31 @@
         view = "question";
     }
 
-    private async Task Submit(Question question, Choice choice)
+    private async Task Submit(AnswerQuestionRequest request)
     {
-        if (answer != null || session == null) return;
-
-        selected = choice.Index;
-
-        if (Demo)
+        if (answer != null || session == null)
         {
-            bool correct = choice.Index == question.CorrectIndex;
+            return;
+        }
 
-            if (correct) score++;
-
-            answer = new Reply
+        selected = request.ChoiceIndex;
+        if (Demo && currentQuiz != null)
+        {
+            var question = currentQuiz.Questions[index];
+            var choice = question.Choices[selected];
+            var correct = question.Choices.FirstOrDefault(item => item.CorrectAnswer);
+            if (choice.CorrectAnswer)
             {
-                IsCorrect = correct,
-                Feedback = question.Feedback,
-                CorrectAnswer = question.Choices
-                    .Find(c => c.Index == question.CorrectIndex)?.Text ?? ""
-            };
+                score++;
+            }
+
+            answer = new AnswerResultResponse(choice.CorrectAnswer, choice.Feedback, choice.FeedbackEn,
+                correct?.Text ?? string.Empty, correct?.TextEn);
         }
         else
         {
-            answer = await Post<Reply>(
-                $"/sessions-api/{session.SessionId}/answers",
-                new
-                {
-                    questionId = question.Id,
-                    choiceIndex = choice.Index
-                });
+            answer = await Games.AnswerAsync(session.SessionId, request);
         }
-    }
-
-    private string ChoiceClass(Choice choice)
-    {
-        if (answer == null) return "";
-
-        if (choice.Text == answer.CorrectAnswer ||
-            (answer.IsCorrect && selected == choice.Index))
-            return "correct";
-
-        return selected == choice.Index ? "wrong" : "";
     }
 
     private async Task Next()
@@ -447,14 +288,8 @@
         int total = session.Quiz.Questions.Count;
 
         result = Demo
-            ? new GameResult
-            {
-                CorrectCount = score,
-                TotalCount = total,
-                Percentage = total == 0 ? 0 : Math.Round(100m * score / total)
-            }
-            : await Post<GameResult>(
-                $"/sessions-api/{session.SessionId}/finish", new { });
+            ? new SessionScoreResponse(score, total, total == 0 ? 0 : (int)Math.Round(100m * score / total))
+            : await Games.FinishAsync(session.SessionId);
 
         averageText = "Intet gæstegennemsnit tilgængeligt.";
 
@@ -462,8 +297,7 @@
         {
             try
             {
-                var average = await Get<Average>(
-                    $"/statistics-api/quizzes/{currentQuiz.Id}/average");
+                var average = await Statistics.GetAverageAsync(currentQuiz.Id);
 
                 if (average.GameCount > 0)
                     averageText = $"Gennemsnit i dag: {average.AveragePercentage} %";
@@ -475,92 +309,5 @@
         }
 
         view = "result";
-    }
-
-    public class ExhibitionName
-    {
-        public string Id { get; set; } = "";
-        public string Name { get; set; } = "";
-    }
-
-    public class Exhibition
-    {
-        public string Title { get; set; } = "";
-        public string? Intro { get; set; }
-        public List<Subject> Subjects { get; set; } = new();
-    }
-
-    public class Subject
-    {
-        public string Title { get; set; } = "";
-        public string Color { get; set; } = "#547737";
-        public string? Description { get; set; }
-        public List<Topic> Topics { get; set; } = new();
-    }
-
-    public class Topic
-    {
-        public string Title { get; set; } = "";
-        public string? Description { get; set; }
-        public string? Body { get; set; }
-        public string? CalloutLabel { get; set; }
-        public string? CalloutText { get; set; }
-        public string? Quote { get; set; }
-    }
-
-    public class Quiz
-    {
-        public string Id { get; set; } = "";
-        public string Title { get; set; } = "";
-        public string? Instruction { get; set; }
-        public string? EndMessage { get; set; }
-        public List<Question> Questions { get; set; } = new();
-    }
-
-    public class Question
-    {
-        public string Id { get; set; } = "";
-        public string Text { get; set; } = "";
-        public int CorrectIndex { get; set; } = -1;
-        public string? Feedback { get; set; }
-        public List<Choice> Choices { get; set; } = new();
-    }
-
-    public class Choice
-    {
-        public int Index { get; set; }
-        public string Text { get; set; } = "";
-    }
-
-    public class GameSession
-    {
-        public string SessionId { get; set; } = "";
-        public Quiz Quiz { get; set; } = new();
-    }
-
-    public class Reply
-    {
-        public bool IsCorrect { get; set; }
-        public string? Feedback { get; set; }
-        public string? CorrectAnswer { get; set; }
-    }
-
-    public class GameResult
-    {
-        public int CorrectCount { get; set; }
-        public int TotalCount { get; set; }
-        public decimal Percentage { get; set; }
-    }
-
-    public class Average
-    {
-        public int GameCount { get; set; }
-        public decimal AveragePercentage { get; set; }
-    }
-
-    public class DemoData
-    {
-        public Exhibition Exhibition { get; set; } = new();
-        public Quiz Quiz { get; set; } = new();
     }
 }
