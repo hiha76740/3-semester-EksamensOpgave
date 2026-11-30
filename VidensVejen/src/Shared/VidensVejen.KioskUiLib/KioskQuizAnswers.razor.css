@@ -1,0 +1,18 @@
+.quiz-answers {
+    display: grid;
+    gap: 1rem;
+}
+
+.quiz-answers-horizontal {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.quiz-answers ::deep .rz-button {
+    width: 100%;
+    min-height: 64px;
+    white-space: normal;
+}
+
+.quiz-answers ::deep .rz-button-text {
+    overflow-wrap: anywhere;
+}

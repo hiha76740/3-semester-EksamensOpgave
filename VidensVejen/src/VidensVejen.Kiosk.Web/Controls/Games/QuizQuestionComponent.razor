@@ -19,12 +19,14 @@ else
     <RadzenCard class="panel stack">
         <RadzenText TextStyle="TextStyle.H2">@KioskLanguage.Text(English, question.Text, question.TextEn)</RadzenText>
 
-        @foreach (var choice in question.Choices)
-        {
-            <RadzenButton class="@ChoiceClass(choice)"
-                          Disabled="@(Busy || Answer != null)"
-                          Click="() => Submit.InvokeAsync(new AnswerQuestionRequest(question.Id, choice.Index))" Text="@KioskLanguage.Text(English, choice.Text, choice.TextEn)" />
-        }
+        <KioskQuizAnswers Layout="@Quiz.QuizLayout">
+            @foreach (var choice in question.Choices)
+            {
+                <RadzenButton class="@ChoiceClass(choice)"
+                              Disabled="@(Busy || Answer != null)"
+                              Click="() => Submit.InvokeAsync(new AnswerQuestionRequest(question.Id, choice.Index))" Text="@KioskLanguage.Text(English, choice.Text, choice.TextEn)" />
+            }
+        </KioskQuizAnswers>
 
         @if (Answer != null)
         {

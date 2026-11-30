@@ -1,3 +1,5 @@
+@inject DialogService Dialog
+
 <RadzenTemplateForm TItem="QuizInputModel" Data="@Model" Submit="@HandleSubmit">
     <RadzenStack Gap="1rem" Class="rz-my-4 rz-mx-auto rz-px-4" Style="max-width: 1000px;">
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.SpaceBetween"
@@ -45,6 +47,8 @@
                 <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End"
                              Wrap="FlexWrap.Wrap">
                     <RadzenButton Text="@ResetText" Disabled="@IsBusy" Variant="Variant.Outlined" ButtonType="ButtonType.Button" Click="@(() => ResetCallback.InvokeAsync())" />
+                    <RadzenButton ButtonType="ButtonType.Button" Text="Vis kiosk-preview" Icon="visibility"
+                                  Variant="Variant.Outlined" Click="OpenPreviewAsync" Disabled="@IsBusy" />
                     @if (SaveDraftCallback.HasDelegate)
                     {
                         <RadzenButton Text="Gem kladde" ButtonType="ButtonType.Button" Variant="Variant.Outlined"
@@ -58,10 +62,6 @@
             </RadzenStack>
         </RadzenCard>
 
-        @if (Model.Questions.Count > 0)
-        {
-            <QuizDraftPreviewComponent Title="@Model.Title" Instruction="@Model.Instruction" Question="Model.Questions[0]" />
-        }
     </RadzenStack>
 </RadzenTemplateForm>
 
@@ -110,6 +110,19 @@
 
     private Task HandleSubmit(QuizInputModel submittedModel) =>
         CanSubmit && !IsBusy ? SubmitCallback.InvokeAsync(submittedModel) : Task.CompletedTask;
+
+    private async Task OpenPreviewAsync()
+    {
+        await Dialog.OpenAsync<QuizDraftPreviewComponent>("Kiosk · forhåndsvisning",
+            new Dictionary<string, object?>
+            {
+                [nameof(QuizDraftPreviewComponent.Title)] = Model.Title,
+                [nameof(QuizDraftPreviewComponent.Instruction)] = Model.Instruction,
+                [nameof(QuizDraftPreviewComponent.Question)] = Model.Questions.FirstOrDefault() ?? new QuizQuestionInputModel(),
+                [nameof(QuizDraftPreviewComponent.Layout)] = Model.QuizLayout
+            },
+            new DialogOptions { Width = "min(96vw, 1500px)" });
+    }
 
     private async Task AddQuestion()
     {

@@ -1,0 +1,14 @@
+<div class="quiz-answers @(IsHorizontal ? "quiz-answers-horizontal" : string.Empty)">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter]
+    public string? Layout { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    private bool IsHorizontal =>
+        string.Equals(Layout?.Trim(), "Horisontalt", StringComparison.OrdinalIgnoreCase);
+}
