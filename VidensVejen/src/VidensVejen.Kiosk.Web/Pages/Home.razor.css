@@ -1,0 +1,145 @@
+* {
+    box-sizing: border-box
+}
+
+.kiosk {
+    min-height: 100vh;
+    margin: 0;
+    background: #f3f6ee;
+    color: #253528;
+    font: 22px system-ui,sans-serif
+}
+
+header {
+    background: #547737;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px
+}
+
+    header img {
+        width: 190px;
+        max-width: 40%
+    }
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 40px 5%
+}
+
+h1 {
+    font-size: clamp(32px,4vw,56px);
+    margin: 0 0 16px
+}
+
+button {
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    border: 0;
+    border-radius: 14px;
+    padding: 20px;
+    background: #547737;
+    color: white;
+    min-height: 64px
+}
+
+    button:focus-visible {
+        outline: 4px solid #222;
+        outline-offset: 3px
+    }
+
+nav button {
+    margin: 4px
+}
+
+header button {
+    background: white;
+    color: #344b24
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px
+}
+
+.tile {
+    min-height: 150px;
+    font-size: 28px
+}
+
+.panel {
+    background: white;
+    border: 1px solid #dce4d6;
+    border-radius: 20px;
+    padding: 32px
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 32px;
+    align-items: center
+}
+
+.mascot {
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain
+}
+
+.stack {
+    display: grid;
+    gap: 16px
+}
+
+.center {
+    text-align: center
+}
+
+.score {
+    font-size: 80px;
+    color: #547737;
+    font-weight: bold
+}
+
+progress {
+    width: 100%;
+    accent-color: #547737;
+    height: 24px
+}
+
+.correct {
+    background: #dcebcf;
+    color: #284519
+}
+
+.wrong {
+    background: #f8dfd4;
+    color: #71351e
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px
+}
+
+@media(max-width:750px) {
+    .hero, .grid {
+        grid-template-columns: 1fr
+    }
+
+    .mascot {
+        max-height: 220px
+    }
+
+    main {
+        padding: 20px
+    }
+}
