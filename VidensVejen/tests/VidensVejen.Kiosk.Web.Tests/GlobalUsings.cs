@@ -1,0 +1,17 @@
+global using System;
+global using System.Linq;
+global using System.Net.Http;
+global using System.Threading.Tasks;
+global using Radzen;
+global using Radzen.Blazor;
+global using Moq;
+global using VidensVejen.ContractsLib.Requests.GameService.Sessions;
+global using VidensVejen.ContractsLib.Responses.GameService.Sessions;
+global using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
+global using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
+global using VidensVejen.ContractsLib.Responses.StatisticsService;
+global using VidensVejen.Kiosk.Web.Controls.Games;
+global using VidensVejen.Kiosk.Web.Controls.Exhibitions;
+global using VidensVejen.Kiosk.Web.ServicesInterfaces;
+global using VidensVejen.Kiosk.Web.Helpers;
+global using Home = VidensVejen.Kiosk.Web.Pages.Home;

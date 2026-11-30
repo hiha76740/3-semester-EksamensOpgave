@@ -21,6 +21,7 @@
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
             <PrivateAssets>all</PrivateAssets>
         </PackageReference>
+        <PackageReference Include="Moq" Version="4.21.0" />
     </ItemGroup>
 
 
@@ -34,7 +35,7 @@
 
 
     <ItemGroup>
-        <ProjectReference Include="..\VidensVejen.Web.Tests\VidensVejen.Web.Tests.csproj" />
+        <ProjectReference Include="..\..\src\VidensVejen.Kiosk.Web\VidensVejen.Kiosk.Web.csproj" />
     </ItemGroup>
 
 

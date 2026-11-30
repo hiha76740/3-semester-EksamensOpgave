@@ -8,7 +8,6 @@ public class PermissionPolicyTests : BunitContext
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
         Services.AddRadzenComponents();
-        // Replace bUnit's placeholders with the application's real authorization services.
         Services.RemoveAll<IAuthorizationService>();
         Services.RemoveAll<IAuthorizationPolicyProvider>();
         Services.AddBlazorAuthenticationDI();
