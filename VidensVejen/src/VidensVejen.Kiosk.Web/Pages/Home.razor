@@ -8,70 +8,62 @@
 
 <KioskScreen FrameUrl="@frameUrl" FontKey="@exhibition?.FontKey" English="english">
 
-        @if (Demo)
-        {
-            <RadzenText>@KioskLanguage.Text(english, "Demotilstand – lokale eksempeldata", "Demo mode – local sample data")</RadzenText>
-        }
+    @if (busy)
+    {
+        <RadzenText role="status" Text="@KioskLanguage.Text(english, "Indlæser ...", "Loading ...")" />
+    }
 
-        @if (busy)
-        {
-            <RadzenText role="status" Text="@KioskLanguage.Text(english, "Indlæser ...", "Loading ...")" />
-        }
+    @if (!string.IsNullOrEmpty(error))
+    {
+        <RadzenAlert AlertStyle="AlertStyle.Danger" AllowClose="false">@KioskLanguage.Text(english, error, "The action failed. Check the connection and try again.")</RadzenAlert>
+    }
 
-        @if (!string.IsNullOrEmpty(error))
-        {
-            <RadzenAlert AlertStyle="AlertStyle.Danger" AllowClose="false">@KioskLanguage.Text(english, error, "The action failed. Check the connection and try again.")</RadzenAlert>
-        }
+    @if (view == "list")
+    {
+        <ExhibitionListComponent Items="exhibitions" Busy="busy" Open="OpenExhibitionAsync" Reload="ReloadAsync" />
+    }
+    else if (view == "home" && exhibition != null)
+    {
+        <ExhibitionMenuComponent English="english" Exhibition="exhibition" MascotUrl="@mascotUrl" Quizzes="quizzes" OpenSubject="OpenSubject" OpenQuiz="OpenQuiz" />
+    }
+    else if (view == "subject" && subject != null)
+    {
+        <SubjectComponent English="english" Subject="subject" OpenTopic="OpenTopic" />
+    }
+    else if (view == "topic" && topic != null)
+    {
+        <TopicComponent English="english" Topic="topic" />
+    }
+    else if (view == "intro" && currentQuiz != null)
+    {
+        <QuizIntroComponent English="english" Quiz="currentQuiz" Busy="busy" Start="StartQuizAsync" />
+    }
+    else if (view == "question" && session != null)
+    {
+        <QuizQuestionComponent English="english" Quiz="session.Quiz" Index="index" Selected="selected" Busy="busy"
+                               Answer="answer" Submit="SubmitAsync" Next="NextAsync" />
+    }
+    else if (view == "result" && result != null)
+    {
+        <QuizResultComponent English="english" Result="result" EndMessage="@(session?.Quiz.EndMessage)" EndMessageEn="@(session?.Quiz.EndMessageEn)" AverageText="@AverageText"
+                             Busy="busy" Retry="StartQuizAsync" GoHome="ResetView" />
+    }
 
-        @if (view == "list")
-        {
-            <ExhibitionListComponent Items="exhibitions" Busy="busy" Open="OpenExhibitionAsync" Reload="ReloadAsync" />
-        }
-        else if (view == "home" && exhibition != null)
-        {
-            <ExhibitionMenuComponent English="english" Exhibition="exhibition" MascotUrl="@mascotUrl" Quizzes="quizzes" OpenSubject="OpenSubject" OpenQuiz="OpenQuiz" />
-        }
-        else if (view == "subject" && subject != null)
-        {
-            <SubjectComponent English="english" Subject="subject" OpenTopic="OpenTopic" />
-        }
-        else if (view == "topic" && topic != null)
-        {
-            <TopicComponent English="english" Topic="topic" />
-        }
-        else if (view == "intro" && currentQuiz != null)
-        {
-            <QuizIntroComponent English="english" Quiz="currentQuiz" Busy="busy" Start="StartQuizAsync" />
-        }
-        else if (view == "question" && session != null)
-        {
-            <QuizQuestionComponent English="english" Quiz="session.Quiz" Index="index" Selected="selected" Busy="busy"
-                                   Answer="answer" Submit="SubmitAsync" Next="NextAsync" />
-        }
-        else if (view == "result" && result != null)
-        {
-            <QuizResultComponent English="english" Result="result" EndMessage="@(session?.Quiz.EndMessage)" EndMessageEn="@(session?.Quiz.EndMessageEn)" AverageText="@AverageText"
-                                 Busy="busy" Retry="StartQuizAsync" GoHome="ResetView" />
-        }
-
-        @if (view != "list" && view != "home")
-        {
-            <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center"
-                         Wrap="FlexWrap.Wrap" Gap="1rem" class="kiosk-navigation">
-                <RadzenButton Disabled="@busy" Click="Back" Text="@KioskLanguage.Text(english, "← Tilbage", "← Back")" />
-                <RadzenButton Disabled="@busy" Click="ResetView" Text="@KioskLanguage.Text(english, "Hjem", "Home")" />
-            </RadzenStack>
-        }
-        @if (exhibition != null && view != "list")
-        {
-            <KioskLanguagePicker @bind-English="english" />
-        }
+    @if (view != "list" && view != "home")
+    {
+        <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center"
+                     Wrap="FlexWrap.Wrap" Gap="1rem" class="kiosk-navigation">
+            <RadzenButton Disabled="@busy" Click="Back" Text="@KioskLanguage.Text(english, "← Tilbage", "← Back")" />
+            <RadzenButton Disabled="@busy" Click="ResetView" Text="@KioskLanguage.Text(english, "Hjem", "Home")" />
+        </RadzenStack>
+    }
+    @if (exhibition != null && view != "list")
+    {
+        <KioskLanguagePicker @bind-English="english" />
+    }
 </KioskScreen>
 
 @code {
-    [SupplyParameterFromQuery(Name = "demo")]
-    public bool Demo { get; set; }
-
     private string view = "list";
     private string? error;
     private bool busy;
@@ -88,7 +80,6 @@
     private IReadOnlyList<QuizResponse> quizzes = [];
 
     private int index;
-    private int score;
     private int selected = -1;
     private bool english;
     private int? averagePercentage;
@@ -146,20 +137,8 @@
 
     private async Task Load()
     {
-        if (Demo)
-        {
-            var data = await Exhibitions.GetDemoAsync();
-            exhibition = data.Exhibition;
-            mascotUrl = null;
-            frameUrl = null;
-            quizzes = [data.Quiz];
-            ResetView();
-        }
-        else
-        {
-            view = "list";
-            exhibitions = await Exhibitions.GetNamesAsync();
-        }
+        view = "list";
+        exhibitions = await Exhibitions.GetNamesAsync();
     }
 
     private async Task OpenExhibition(Guid id)
@@ -233,22 +212,9 @@
     {
         if (currentQuiz == null) return;
 
-        if (Demo)
-        {
-            var questions = currentQuiz.Questions.Select(question => new PlayQuestionResponse(
-                question.Id, question.Text, question.TextEn,
-                question.Choices.Select((choice, index) => new PlayChoiceResponse(index, choice.Text, choice.TextEn)).ToList())).ToList();
-            session = new StartSessionResponse(Guid.Empty, new PlayQuizResponse(
-                currentQuiz.Id, currentQuiz.Title, currentQuiz.TitleEn, currentQuiz.QuizLayout,
-                currentQuiz.EndMessage, currentQuiz.EndMessageEn, questions));
-        }
-        else
-        {
-            session = await Games.StartAsync(currentQuiz.Id);
-        }
+        session = await Games.StartAsync(currentQuiz.Id);
 
         index = 0;
-        score = 0;
         selected = -1;
         answer = null;
         result = null;
@@ -263,23 +229,7 @@
         }
 
         selected = request.ChoiceIndex;
-        if (Demo && currentQuiz != null)
-        {
-            var question = currentQuiz.Questions[index];
-            var choice = question.Choices[selected];
-            var correct = question.Choices.FirstOrDefault(item => item.CorrectAnswer);
-            if (choice.CorrectAnswer)
-            {
-                score++;
-            }
-
-            answer = new AnswerResultResponse(choice.CorrectAnswer, choice.Feedback, choice.FeedbackEn,
-                correct?.Text ?? string.Empty, correct?.TextEn);
-        }
-        else
-        {
-            answer = await Games.AnswerAsync(session.SessionId, request);
-        }
+        answer = await Games.AnswerAsync(session.SessionId, request);
     }
 
     private async Task Next()
@@ -302,28 +252,22 @@
     {
         if (session == null || currentQuiz == null) return;
 
-        int total = session.Quiz.Questions.Count;
-
-        result = Demo
-            ? new SessionScoreResponse(score, total, total == 0 ? 0 : (int)Math.Round(100m * score / total))
-            : await Games.FinishAsync(session.SessionId);
-
+        result = await Games.FinishAsync(session.SessionId);
         averagePercentage = null;
         averageFailed = false;
 
-        if (!Demo)
+        try
         {
-            try
-            {
-                var average = await Statistics.GetAverageAsync(currentQuiz.Id);
+            var average = await Statistics.GetAverageAsync(currentQuiz.Id);
 
-                if (average.GameCount > 0)
-                    averagePercentage = average.AveragePercentage;
-            }
-            catch
+            if (average.GameCount > 0)
             {
-                averageFailed = true;
+                averagePercentage = average.AveragePercentage;
             }
+        }
+        catch
+        {
+            averageFailed = true;
         }
 
         view = "result";

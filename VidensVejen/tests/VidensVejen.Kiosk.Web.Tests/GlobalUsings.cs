@@ -15,4 +15,3 @@ global using VidensVejen.Kiosk.Web.Controls.Exhibitions;
 global using VidensVejen.Kiosk.Web.ServicesInterfaces;
 global using Home = VidensVejen.Kiosk.Web.Pages.Home;
 global using VidensVejen.KioskUiLib;
-global using VidensVejen.Kiosk.Web.Models.Exhibitions;

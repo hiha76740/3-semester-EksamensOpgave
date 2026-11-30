@@ -233,24 +233,6 @@ public class HomeTests : BunitContext
     }
 
     [Fact]
-    public void Load_GivenDemoQuery_UsesLocalDataWithoutCallingGameBackend()
-    {
-        // Arrange
-        Services.GetRequiredService<Microsoft.AspNetCore.Components.NavigationManager>().NavigateTo("/?demo=true");
-        _exhibitions.Setup(s => s.GetDemoAsync()).ReturnsAsync(
-            new ExhibitionDemoModel(_exhibition, _quiz));
-
-        // Act
-        var cut = Render<Home>();
-
-        // Assert
-        Assert.Contains("Demotilstand", cut.Markup);
-        Assert.Single(cut.FindComponents<ExhibitionMenuComponent>());
-        _exhibitions.Verify(s => s.GetNamesAsync(), Times.Never);
-        _games.VerifyNoOtherCalls();
-    }
-
-    [Fact]
     public async Task Open_GivenExhibition_PassesFontToSharedScreen()
     {
         // Arrange
