@@ -62,6 +62,11 @@
 
 <RadzenComponents />
 
+@if (isAuthenticated)
+{
+    <InactivityDialog LogOut="LogOutAsync" />
+}
+
 @code {
     private bool menuOpen;
     private bool profileMenuOpen;
@@ -146,10 +151,11 @@
         try
         {
             await AuthService.LogOut();
-            isAuthenticated = false;
-            pendingAuthenticationState = null;
-            profileMenuOpen = false;
-            Navigation.NavigateTo("login", forceLoad: true);
+            NavigateToLogin();
+        }
+        catch (HttpRequestException exception) when (exception.StatusCode == HttpStatusCode.Unauthorized)
+        {
+            NavigateToLogin();
         }
         catch (HttpRequestException)
         {
@@ -159,6 +165,14 @@
         {
             isLoggingOut = false;
         }
+    }
+
+    private void NavigateToLogin()
+    {
+        isAuthenticated = false;
+        pendingAuthenticationState = null;
+        profileMenuOpen = false;
+        Navigation.NavigateTo("login", forceLoad: true);
     }
 
     public void Dispose()

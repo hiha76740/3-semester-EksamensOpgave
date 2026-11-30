@@ -1,6 +1,9 @@
 using ExhibitionService.ApplicationLib.Repositories;
-using ExhibitionService.DomainLib.Entities;
+using ExhibitionService.DomainLib.Entities.Exhibitions;
+using ExhibitionService.DomainLib.ValueObjects.Exhibitions;
 using ExhibitionService.InfrastructureLib.Persistence;
+using Microsoft.EntityFrameworkCore;
+using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace ExhibitionService.InfrastructureLib.Repositories;
 
@@ -16,8 +19,34 @@ public class ExhibitionRepository(ExhibitionDbContext db) : IExhibitionRepositor
         await db.Exhibitions.AddAsync(exhibition);
     }
 
+    void IExhibitionRepository.Delete(Exhibition exhibition)
+    {
+        db.Exhibitions.Remove(exhibition);
+    }
+
+    async Task<Exhibition?> IExhibitionRepository.GetExhibitionById(ExhibitionId id)
+    {
+        return await db.Exhibitions
+            .Include(e => e.Subjects)
+            .FirstOrDefaultAsync(exhibition => exhibition.Id == id);
+    }
+
     async Task IExhibitionRepository.SaveAsync()
     {
-        await db.SaveChangesAsync();
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException ex)
+        {
+            throw new ConcurrencyConflictException("The data was changed or deleted by another request", ex);
+        }
+    }
+
+    void IExhibitionRepository.SetOriginalRowVersion(Exhibition exhibition, byte[] originalRowVersion)
+    {
+        db.Entry(exhibition)
+            .Property(u => u.RowVersion)
+            .OriginalValue = originalRowVersion;
     }
 }

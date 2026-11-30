@@ -1,4 +1,4 @@
-using GameService.FacadeLib.Commands.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Drafts;
 
 namespace GameService.FacadeLib.Commands.Interfaces;
 
@@ -12,5 +12,5 @@ public interface IDeleteDraftHandler
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
-    Task HandleAsync(DeleteDraftCommand command);
+    Task HandleAsync(DeleteQuizDraftCommand command);
 }

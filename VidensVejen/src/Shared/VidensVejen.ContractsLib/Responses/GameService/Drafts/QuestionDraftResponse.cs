@@ -1,0 +1,67 @@
+namespace VidensVejen.ContractsLib.Responses.GameService.Drafts;
+
+/// <summary>
+/// Returns a quiz question draft with its answer choices.
+/// </summary>
+/// <param name="Id">
+/// The identifier of the question draft.
+/// </param>
+/// <param name="Text">
+/// The question text in Danish. This can be null.
+/// </param>
+/// <param name="TextEn">
+/// The question text in English. This can be null.
+/// </param>
+/// <param name="Choices">
+/// The answer choices in display order.
+/// </param>
+/// <example>
+/// {
+///     "id": "123e4567-e89b-42d3-a456-426614174010",
+///     "text": "Hvad skal en tom papkasse sorteres som?",
+///     "textEn": "How should an empty cardboard box be sorted?",
+///     "choices": [
+///         {
+///             "text": "Pap",
+///             "textEn": "Cardboard",
+///             "correctAnswer": true,
+///             "feedback": "Rigtigt!",
+///             "feedbackEn": "Correct!"
+///         },
+///         {
+///             "text": "Plast",
+///             "textEn": "Plastic",
+///             "correctAnswer": false,
+///             "feedback": "En papkasse skal sorteres som pap.",
+///             "feedbackEn": "A cardboard box belongs with cardboard."
+///         }
+///     ]
+/// }
+/// </example>
+public record QuestionDraftResponse(
+    Guid Id,
+    string? Text,
+    string? TextEn,
+    List<ChoiceDraftResponse> Choices
+    )
+{
+    /// <summary>
+    /// The identifier of the question draft.
+    /// </summary>
+    public Guid Id { get; init; } = Id;
+
+    /// <summary>
+    /// The question text in Danish. This can be null.
+    /// </summary>
+    public string? Text { get; init; } = Text;
+
+    /// <summary>
+    /// The question text in English. This can be null.
+    /// </summary>
+    public string? TextEn { get; init; } = TextEn;
+
+    /// <summary>
+    /// The answer choices in display order.
+    /// </summary>
+    public List<ChoiceDraftResponse> Choices { get; init; } = Choices;
+}

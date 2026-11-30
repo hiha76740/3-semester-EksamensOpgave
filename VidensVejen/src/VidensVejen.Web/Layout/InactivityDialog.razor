@@ -1,0 +1,63 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject IAuthService AuthService
+
+<dialog @ref="dialog" aria-labelledby="inactivity-title" aria-describedby="inactivity-description"
+        style="border: 0; border-radius: 0.5rem; padding: 1.5rem; max-width: min(28rem, 90vw);">
+    <RadzenStack Gap="1rem">
+        <RadzenText id="inactivity-title" TextStyle="TextStyle.H5" Text="Er du stadig der?" />
+        <p id="inactivity-description">Du bliver logget ud om ét minut, hvis du ikke svarer ja.</p>
+        <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Wrap="FlexWrap.Wrap">
+            <RadzenButton Text="Log ud" Variant="Variant.Outlined" data-idle-action="logout" />
+            <RadzenButton Text="Ja, jeg er her" data-idle-action="continue" />
+        </RadzenStack>
+    </RadzenStack>
+</dialog>
+
+@code {
+    [Parameter, EditorRequired]
+    public EventCallback LogOut { get; set; }
+
+    private ElementReference dialog;
+    private IJSObjectReference? module;
+    private DotNetObjectReference<InactivityDialog>? reference;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/inactivity.js");
+            reference = DotNetObjectReference.Create(this);
+            await module.InvokeVoidAsync("start", dialog, reference, TimeSpan.FromMinutes(10).TotalMilliseconds,
+                TimeSpan.FromMinutes(1).TotalMilliseconds);
+        }
+    }
+
+    [JSInvokable]
+    public Task LogOutAsync() => LogOut.InvokeAsync();
+
+    [JSInvokable]
+    public async Task<bool> RefreshSessionAsync()
+    {
+        try
+        {
+            await AuthService.RefreshAsync();
+            return true;
+        }
+        catch (Exception exception) when (exception is HttpRequestException or OperationCanceledException)
+        {
+            return false;
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (module != null)
+        {
+            await module.InvokeVoidAsync("stop", dialog);
+            await module.DisposeAsync();
+        }
+
+        reference?.Dispose();
+    }
+}

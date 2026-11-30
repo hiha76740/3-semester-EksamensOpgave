@@ -1,15 +1,15 @@
-using GameService.FacadeLib.Commands.DTOs;
-using GameService.FacadeLib.Queries.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Quizzes;
+using GameService.FacadeLib.Queries.DTOs.Quizzes;
 using VidensVejen.ContractsLib.Requests.GameService.Quizzes;
-using VidensVejen.ContractsLib.Responses.GameService;
+using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
 
 namespace GameService.Api.Mappers.Quizzes;
 
 internal static class ChoiceMapper
 {
-    internal static CreateChoiceCommand AsCreateCommand(this CreateChoiceRequest request)
+    internal static PublishChoiceCommand AsCreateCommand(this PublishChoiceRequest request)
     {
-        var output = new CreateChoiceCommand(
+        var output = new PublishChoiceCommand(
             request.Text,
             request.TextEn,
             request.CorrectAnswer,

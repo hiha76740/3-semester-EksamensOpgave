@@ -1,7 +1,7 @@
 using GameService.ApplicationLib.Mappers;
 using GameService.ApplicationLib.Repositories;
 using GameService.DomainLib.Entities.Drafts;
-using GameService.FacadeLib.Commands.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Drafts;
 using GameService.FacadeLib.Commands.Interfaces;
 using Microsoft.Extensions.Logging;
 using VidensVejen.SharedKernelLib.Exceptions;
@@ -40,6 +40,8 @@ public class UpdateQuizDraftHandler(
                 command.Questions.AsNewDraftQuestions(),
                 command.Instruction,
                 command.InstructionEn);
+
+            draftRepo.SetOriginalRowVersion(draft, command.RowVersion);
 
             await draftRepo.SaveAsync();
 

@@ -12,6 +12,9 @@ builder.Services.AddRepositoryDI();
 builder.Services.AddQueriesDI();
 builder.Services.AddServicesDI();
 builder.Services.AddDaprClient();
+builder.Services.AddEventPublisherDI();
+builder.Services.AddBackgroundWorkerDI();
+builder.Services.AddUnitOfWorkDI();
 
 builder.Services.AddControllers();
 
@@ -23,12 +26,15 @@ builder.Services.AddOpenApi(options =>
 var app = builder.Build();
 app.Services.ApplyDatabaseMigrations();
 
-app.MapDefaultEndpoints();
-
 if (app.Environment.IsDevelopment())
 {
+    app.MapDefaultEndpoints();
     app.MapOpenApi();
     app.AddCustomScalar(serviceName);
+}
+else
+{
+    app.MapHealthChecks("/health");
 }
 
 app.UseHttpsRedirection();

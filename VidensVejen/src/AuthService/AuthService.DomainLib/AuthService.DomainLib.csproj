@@ -6,6 +6,7 @@
 
     <ItemGroup>
         <InternalsVisibleTo Include="AuthService.DomainLib.Tests" />
+        <InternalsVisibleTo Include="AuthService.ApplicationLib.Tests"/>
     </ItemGroup>
     
     <PropertyGroup>

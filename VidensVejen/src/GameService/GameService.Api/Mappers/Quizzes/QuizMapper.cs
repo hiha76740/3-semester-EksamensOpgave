@@ -1,15 +1,15 @@
-using GameService.FacadeLib.Commands.DTOs;
-using GameService.FacadeLib.Queries.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Quizzes;
+using GameService.FacadeLib.Queries.DTOs.Quizzes;
 using VidensVejen.ContractsLib.Requests.GameService.Quizzes;
-using VidensVejen.ContractsLib.Responses.GameService;
+using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
 
 namespace GameService.Api.Mappers.Quizzes;
 
 internal static class QuizMapper
 {
-    internal static CreateQuizCommand AsCreateCommand(this CreateQuizRequest request, Guid draftId)
+    internal static PublishQuizCommand AsPublishCommand(this PublishQuizRequest request, Guid draftId)
     {
-        var output = new CreateQuizCommand(
+        var output = new PublishQuizCommand(
             draftId,
             request.Title,
             request.TitleEn,
@@ -22,7 +22,8 @@ internal static class QuizMapper
              request.EndMessage,
              request.EndMessageEn,
              request.Instruction,
-             request.InstructionEn
+             request.InstructionEn,
+             request.DraftRowVersion
         );
 
         return output;
@@ -43,7 +44,18 @@ internal static class QuizMapper
                 q => q.AsResponse())
             .ToList(),
             dto.Instruction,
-            dto.InstructionEn
+            dto.InstructionEn,
+            dto.RowVersion
+            );
+
+        return output;
+    }
+
+    internal static DeleteQuizCommand AsDeleteCommand(this DeleteQuizRequest request, Guid draftId)
+    {
+        var output = new DeleteQuizCommand(
+            draftId,
+            request.RowVersion
             );
 
         return output;

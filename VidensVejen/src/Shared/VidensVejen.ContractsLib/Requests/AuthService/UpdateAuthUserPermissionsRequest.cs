@@ -1,29 +1,34 @@
 namespace VidensVejen.ContractsLib.Requests.AuthService;
 
 /// <summary>
-/// 
+/// Supplies the replacement permissions and the expected account version.
 /// </summary>
-/// <param name="PermissionsIds"></param>
-/// <param name="RowVersion"></param>
+/// <param name="PermissionsIds">
+/// The IDs of the permissions to assign to the account.
+/// </param>
+/// <param name="RowVersion">
+/// The version of the permission returned by the API, used for optimistic concurrency. JSON uses Base64.
+/// </param>
 /// <example>
 /// {
 ///     "permissionsIds": [
-///                         "68A14B26-15D6-4831-A876-221B01260C6B",
-///                         "A5D70BF0-67D1-4A14-BF0B-2857D3307E11"
-///                     ],
+///         "123e4567-e89b-42d3-a456-426614174011"
+///     ],
+///     "permissionIds": [
+///         "123e4567-e89b-42d3-a456-426614174011"
+///     ],
 ///     "rowVersion": "AAAAAAAAB9E="
-///     
 /// }
 /// </example>
 public record UpdateAuthUserPermissionsRequest(List<Guid> PermissionsIds, byte[] RowVersion)
 {
     /// <summary>
-    /// List of guids required to find correct permission.
+    /// The IDs of the permissions to assign to the account.
     /// </summary>
     public List<Guid> PermissionIds { get; init; } = PermissionsIds;
 
     /// <summary>
-    /// The row version returned when the user was last retrieved.
+    /// The version of the permission returned by the API, used for optimistic concurrency. JSON uses Base64.
     /// </summary>
     public byte[] RowVersion { get; init; } = RowVersion;
 }

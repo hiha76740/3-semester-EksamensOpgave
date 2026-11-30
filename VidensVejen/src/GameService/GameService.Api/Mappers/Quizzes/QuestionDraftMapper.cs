@@ -1,4 +1,4 @@
-using GameService.FacadeLib.Commands.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Drafts;
 using VidensVejen.ContractsLib.Requests.GameService.Drafts;
 
 namespace GameService.Api.Mappers.Quizzes;

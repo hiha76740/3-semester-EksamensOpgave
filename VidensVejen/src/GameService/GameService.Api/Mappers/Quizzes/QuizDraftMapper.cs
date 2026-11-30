@@ -1,7 +1,7 @@
-using GameService.FacadeLib.Commands.DTOs;
-using GameService.FacadeLib.Queries.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Drafts;
+using GameService.FacadeLib.Queries.DTOs.Drafts;
 using VidensVejen.ContractsLib.Requests.GameService.Drafts;
-using VidensVejen.ContractsLib.Responses.GameService;
+using VidensVejen.ContractsLib.Responses.GameService.Drafts;
 
 namespace GameService.Api.Mappers.Quizzes;
 
@@ -22,15 +22,16 @@ internal static class QuizDraftMapper
                 q => q.AsResponse())
             .ToList(),
             dto.Instruction,
-            dto.InstructionEn
+            dto.InstructionEn,
+            dto.RowVersion
             );
 
         return output;
     }
 
-    internal static DraftQuestionResponse AsResponse(this DraftQuestionDto dto)
+    internal static QuestionDraftResponse AsResponse(this QuestionDraftDto dto)
     {
-        var output = new DraftQuestionResponse(
+        var output = new QuestionDraftResponse(
             dto.Id,
             dto.Text,
             dto.TextEn,
@@ -68,15 +69,16 @@ internal static class QuizDraftMapper
             request.EndMessage,
             request.EndMessageEn,
             request.Instruction,
-            request.InstructionEn
+            request.InstructionEn,
+            request.RowVersion
             );
 
         return output;
     }
 
-    internal static DeleteDraftCommand AsDeleteCommand(this DeleteQuizDraftRequest request, Guid draftId)
+    internal static DeleteQuizDraftCommand AsDeleteCommand(this DeleteQuizDraftRequest request, Guid draftId)
     {
-        var output = new DeleteDraftCommand(
+        var output = new DeleteQuizDraftCommand(
             draftId,
             request.RowVersion
             );

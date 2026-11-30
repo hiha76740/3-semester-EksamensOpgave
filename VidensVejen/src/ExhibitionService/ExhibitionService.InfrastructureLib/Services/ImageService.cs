@@ -1,7 +1,7 @@
 using Dapr.Client;
 using ExhibitionService.ApplicationLib.Services;
 using System.Net.Http.Json;
-using ExhibitionService.DomainLib.ValueObjects;
+using ExhibitionService.DomainLib.ValueObjects.ServiceIds;
 
 namespace ExhibitionService.InfrastructureLib.Services;
 /// <summary>

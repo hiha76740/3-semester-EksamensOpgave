@@ -70,4 +70,56 @@ public class UpdateUserEmailTests
         work.Verify(w => w.Commit(), Times.Never);
         work.Verify(w => w.Rollback(), Times.Once);
     }
+
+    [Fact]
+    public async Task Handle_GivenOutboxFailure_RollsBackAndRethrows()
+    {
+        // Arrange
+        var user = AuthUser.Create("old@example.com", "hash", []);
+        user.SetStatusActive();
+        var repository = new Mock<IAuthUserRepository>();
+        repository.Setup(r => r.GetAuthUserByIdAsync(user.Id)).ReturnsAsync(user);
+        var outbox = new Mock<IOutboxRepository>();
+        var work = new Mock<IUnitOfWork>();
+        var expected = new InvalidOperationException("Outbox failed");
+        outbox.Setup(r => r.AddAsync(It.IsAny<OutboxMessage>())).ThrowsAsync(expected);
+        IUpdateUserEmailHandler handler = new UpdateUserEmailHandler(
+            repository.Object, outbox.Object, work.Object, new Mock<ILogger<UpdateUserEmailHandler>>().Object);
+        var command = new UpdateAuthUserEmailCommand(user.Id.Value, "new@example.com", [1, 2, 3]);
+
+        // Act
+        var actual = await Assert.ThrowsAsync<InvalidOperationException>(() => handler.HandleAsync(command));
+
+        // Assert
+        Assert.Same(expected, actual);
+        work.Verify(w => w.SaveChangesAsync(), Times.Never);
+        work.Verify(w => w.Commit(), Times.Never);
+        work.Verify(w => w.Rollback(), Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_GivenSaveFailure_RollsBackAndRethrows()
+    {
+        // Arrange
+        var user = AuthUser.Create("old@example.com", "hash", []);
+        user.SetStatusActive();
+        var repository = new Mock<IAuthUserRepository>();
+        repository.Setup(r => r.GetAuthUserByIdAsync(user.Id)).ReturnsAsync(user);
+        var outbox = new Mock<IOutboxRepository>();
+        var work = new Mock<IUnitOfWork>();
+        var expected = new InvalidOperationException("Save failed");
+        work.Setup(w => w.SaveChangesAsync()).ThrowsAsync(expected);
+        IUpdateUserEmailHandler handler = new UpdateUserEmailHandler(
+            repository.Object, outbox.Object, work.Object, new Mock<ILogger<UpdateUserEmailHandler>>().Object);
+        var command = new UpdateAuthUserEmailCommand(user.Id.Value, "new@example.com", [1, 2, 3]);
+
+        // Act
+        var actual = await Assert.ThrowsAsync<InvalidOperationException>(() => handler.HandleAsync(command));
+
+        // Assert
+        Assert.Same(expected, actual);
+        work.Verify(w => w.SaveChangesAsync(), Times.Once);
+        work.Verify(w => w.Commit(), Times.Never);
+        work.Verify(w => w.Rollback(), Times.Once);
+    }
 }

@@ -1,5 +1,6 @@
-using ExhibitionService.DomainLib.ValueObjects;
-using ExhibitionService.FacadeLib.Queries.DTOs;
+using ExhibitionService.DomainLib.ValueObjects.Exhibitions;
+using ExhibitionService.DomainLib.ValueObjects.ServiceIds;
+using ExhibitionService.FacadeLib.Queries.DTOs.Exhibitions;
 using ExhibitionService.FacadeLib.Queries.Interfaces;
 using ExhibitionService.InfrastructureLib.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -7,17 +8,25 @@ using Microsoft.EntityFrameworkCore;
 namespace ExhibitionService.InfrastructureLib.QueryHandlers;
 
 /// <summary>
-/// 
+/// Provides database-backed queries for exhibitions.
 /// </summary>
+/// <param name="db">The exhibition database context.</param>
 public class ExhibitionQueryHandlerIMPL(ExhibitionDbContext db) : IExhibitionQueries
 {
-    async Task<bool> IExhibitionQueries.CheckIfInUseAsync(Guid id)
+    async Task<bool> IExhibitionQueries.CheckIfImageInUseAsync(Guid id)
     {
         var imageId = new ImageId(id);
 
         return await db.Exhibitions
             .AsNoTracking()
-            .AnyAsync(e => e.ThemeImageId == imageId);
+            .AnyAsync(e => e.Theme.FrameImage == imageId || e.Theme.MascotImage == imageId);
+    }
+
+    async Task<bool> IExhibitionQueries.CheckIfQuizInUseAsync(Guid id)
+    {
+        var quizId = new QuizId(id);
+
+        return await db.Subjects.AnyAsync(s => s.QuizId == quizId);
     }
 
     async Task<IReadOnlyList<ExhibitionNameDto>> IExhibitionQueries.GetAllExhibitionNamesAsync()
@@ -26,7 +35,8 @@ public class ExhibitionQueryHandlerIMPL(ExhibitionDbContext db) : IExhibitionQue
             .AsNoTracking()
             .Select(e => new ExhibitionNameDto(
                 e.Id.Value,
-                e.Name))
+                e.Name,
+                e.RowVersion))
             .ToListAsync();
     }
 
@@ -40,21 +50,44 @@ public class ExhibitionQueryHandlerIMPL(ExhibitionDbContext db) : IExhibitionQue
             .Select(e => new ExhibitionDto(
                 e.Id.Value,
                 e.Name,
-                e.Subjects.Select(s => new SubjectDto(
+                e.NameEn,
+                e.Subjects
+                .OrderBy(s => s.Position)
+                .Select(s => new SubjectDto(
                     s.Id.Value,
                     s.Slug,
                     s.Title,
+                    s.TitleEn,
                     s.Description,
-                    s.Topics.Select(t => new TopicDto(
+                    s.DescriptionEn,
+                    s.QuizId == null ? null : s.QuizId.Value,
+                    s.Theme.ButtonColor,
+                    s.Theme.TextColor,
+                    s.Topics
+                    .OrderBy(t => t.Position)
+                    .Select(t => new TopicDto(
                         t.Title,
+                        t.TitleEn,
                         t.Description,
+                        t.DescriptionEn,
                         t.Body,
+                        t.BodyEn,
                         t.CalloutLabel,
+                        t.CalloutLabelEn,
                         t.CalloutText,
-                        t.Quote))
+                        t.CalloutTextEn,
+                        t.Quote,
+                        t.QuoteEn,
+                        t.Theme.ButtonColor,
+                        t.Theme.TextColor
+                        ))
                     .ToList()))
                 .ToList(),
-                e.ThemeImageId.Value))
+                e.Theme.MascotImage.Value,
+                e.Theme.FrameImage.Value,
+                e.Theme.FontKey,
+                e.RowVersion
+                ))
             .FirstOrDefaultAsync();
     }
 }

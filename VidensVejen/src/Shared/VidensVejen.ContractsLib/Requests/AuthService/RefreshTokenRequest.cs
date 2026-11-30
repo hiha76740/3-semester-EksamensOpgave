@@ -1,14 +1,18 @@
 namespace VidensVejen.ContractsLib.Requests.AuthService;
 
 /// <summary>
-/// 
+/// Carries the token values read from the authentication cookies for a refresh.
 /// </summary>
-/// <param name="AccessToken"></param>
-/// <param name="RefreshToken"></param>
+/// <param name="AccessToken">
+/// The access token used to identify the account during refresh. It may have expired.
+/// </param>
+/// <param name="RefreshToken">
+/// The refresh token used to authorize token renewal.
+/// </param>
 /// <example>
 /// {
-///   "accessToken": "example-access-token",
-///   "refreshToken": "example-refresh-token"
+///     "accessToken": "example-expired-access-token",
+///     "refreshToken": "example-refresh-token"
 /// }
 /// </example>
 public record RefreshTokenRequest(
@@ -17,12 +21,12 @@ public record RefreshTokenRequest(
     )
 {
     /// <summary>
-    /// The access token of the user
+    /// The access token used to identify the account during refresh. It may have expired.
     /// </summary>
     public string AccessToken { get; init; } = AccessToken;
 
     /// <summary>
-    /// The refresh token of the user
+    /// The refresh token used to authorize token renewal.
     /// </summary>
     public string RefreshToken { get; init; } = RefreshToken;
 }

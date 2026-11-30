@@ -1,7 +1,7 @@
-using ExhibitionService.FacadeLib.Commands.DTOs;
-using ExhibitionService.FacadeLib.Queries.DTOs;
+using ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
+using ExhibitionService.FacadeLib.Queries.DTOs.Exhibitions;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
-using VidensVejen.ContractsLib.Responses.ExhibitionService;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 
 namespace ExhibitionService.Api.Mappers;
 
@@ -12,40 +12,34 @@ internal static class ExhibitionMapper
         var output = new ExhibitionResponse(
             dto.Id,
             dto.Name,
-            dto.ThemeImageId,
+            dto.NameEn,
+            dto.MascotImageId,
+            dto.FrameImageId,
+            dto.FontKey,
             dto.Subjects
             .Select(
                 s => s.AsResponse())
-            .ToList()
+            .ToList(),
+            dto.RowVersion
             );
 
         return output;
     }
 
-    internal static UpdateExhibitionCommand AsUpdateCommand(this UpdateExhibitionRequest request, Guid id)
+    internal static PublishExhibitionCommand AsPublishCommand(this PublishExhibitionRequest request)
     {
-        var output = new UpdateExhibitionCommand(
-            id,
-            request.ExhibitionName,
-            request.Subjects
-            .Select(
-                s => s.AsUpdateCommand())
-            .ToList()
-            );
-
-        return output;
-    }
-
-    internal static CreateExhibitionCommand AsCreateCommand(this CreateExhibitionRequest request)
-    {
-        var output = new CreateExhibitionCommand(
+        var output = new PublishExhibitionCommand(
+            request.Id,
             request.ExhibitionName,
             request.ExhibitionNameEn,
-            request.ThemeImageId,
+            request.MascotImageId,
+            request.FrameImageId,
+            request.FontKey,
             request.Subjects
             .Select(
-                s => s.AsCreateCommand())
-            .ToList()
+                s => s.AsPublishCommand())
+            .ToList(),
+            request.RowVersion
             );
 
         return output;
@@ -55,8 +49,18 @@ internal static class ExhibitionMapper
     {
         var output = new ExhibitionNameResponse(
             dto.Id,
-            dto.Name
+            dto.Name,
+            dto.RowVersion
             );
+
+        return output;
+    }
+
+    internal static DeleteExhibitionCommand AsDeleteCommand(this DeleteExhibitionRequest request, Guid exhibitionId)
+    {
+        var output = new DeleteExhibitionCommand(
+            exhibitionId,
+            request.RowVersion);
 
         return output;
     }

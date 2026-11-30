@@ -11,7 +11,6 @@ services:
     networks:
         - frontend-admin-net
         
-        #SKAL LAVES!!!
     volumes:
         - ./certs:/etc/nginx/certs:ro
         
@@ -35,7 +34,6 @@ services:
     networks:
         - frontend-kiosk-net
         
-        #SKAL LAVES!!!
     volumes:
         - ./certs:/etc/nginx/certs:ro
         
@@ -136,10 +134,14 @@ services:
       - "--resources-path"
       - "/components"
     depends_on:
-      - VidensVejen-UserService
-      - placement
-      - scheduler
-      - kafka-broker
+      VidensVejen-UserService:
+          condition: service_healthy
+      placement:
+          condition: service_started
+      scheduler:
+          condition: service_started
+      kafka-broker:
+          condition: service_started
     volumes:
       - "./components:/components:ro"
     network_mode: "service:VidensVejen-UserService"
@@ -212,10 +214,14 @@ services:
       - "--resources-path"
       - "/components"
     depends_on:
-      - VidensVejen-AuthService
-      - placement
-      - scheduler
-      - kafka-broker
+      VidensVejen-AuthService:
+          condition: service_healthy
+      placement:
+          condition: service_started
+      scheduler:
+          condition: service_started
+      kafka-broker:
+          condition: service_started
     volumes:
       - "./components:/components:ro"
     network_mode: "service:VidensVejen-AuthService"
@@ -284,10 +290,14 @@ services:
       - "--resources-path"
       - "/components"
     depends_on:
-      - VidensVejen-ExhibitionService
-      - placement
-      - scheduler
-      - kafka-broker
+      VidensVejen-ExhibitionService:
+          condition: service_healthy
+      placement:
+          condition: service_started
+      scheduler:
+          condition: service_started
+      kafka-broker:
+          condition: service_started
     volumes:
       - "./components:/components:ro"
     network_mode: "service:VidensVejen-ExhibitionService"
@@ -356,10 +366,14 @@ services:
       - "--resources-path"
       - "/components"
     depends_on:
-      - VidensVejen-GameService
-      - placement
-      - scheduler
-      - kafka-broker
+      VidensVejen-GameService:
+          condition: service_healthy
+      placement:
+          condition: service_started
+      scheduler:
+          condition: service_started
+      kafka-broker:
+          condition: service_started
     volumes:
       - "./components:/components:ro"
     network_mode: "service:VidensVejen-GameService"
@@ -428,10 +442,14 @@ services:
       - "--resources-path"
       - "/components"
     depends_on:
-      - VidensVejen-StatisticsService
-      - placement
-      - scheduler
-      - kafka-broker
+      VidensVejen-StatisticsService:
+          condition: service_healthy
+      placement:
+          condition: service_started
+      scheduler:
+          condition: service_started
+      kafka-broker:
+          condition: service_started
     volumes:
       - "./components:/components:ro"
     network_mode: "service:VidensVejen-StatisticsService"
@@ -504,10 +522,14 @@ services:
       - "--resources-path"
       - "/components"
     depends_on:
-      - VidensVejen-ImageService
-      - placement
-      - scheduler
-      - kafka-broker
+      VidensVejen-ImageService:
+          condition: service_healthy
+      placement:
+          condition: service_started
+      scheduler:
+          condition: service_started
+      kafka-broker:
+          condition: service_started
     volumes:
       - "./components:/components:ro"
     network_mode: "service:VidensVejen-ImageService"

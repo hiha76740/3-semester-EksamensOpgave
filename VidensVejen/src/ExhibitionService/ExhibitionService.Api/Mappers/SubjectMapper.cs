@@ -1,7 +1,7 @@
-using ExhibitionService.FacadeLib.Commands.DTOs;
-using ExhibitionService.FacadeLib.Queries.DTOs;
+using ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
+using ExhibitionService.FacadeLib.Queries.DTOs.Exhibitions;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
-using VidensVejen.ContractsLib.Responses.ExhibitionService;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 
 namespace ExhibitionService.Api.Mappers;
 
@@ -13,7 +13,12 @@ internal static class SubjectMapper
             dto.Id,
             dto.Slug,
             dto.Title,
+            dto.TitleEn,
             dto.Description,
+            dto.DescriptionEn,
+            dto.QuizId,
+            dto.ButtonColor,
+            dto.TextColor,
             dto.Topics
             .Select(
                 t => t.AsResponse())
@@ -23,32 +28,20 @@ internal static class SubjectMapper
         return output;
     }
 
-    internal static UpdateSubjectCommand AsUpdateCommand(this UpdateSubjectRequest request)
+    internal static PublishSubjectCommand AsPublishCommand(this PublishSubjectRequest request)
     {
-        var output = new UpdateSubjectCommand(
-            request.Id,
-            request.Title,
-            request.Description,
-            request.Topics
-            .Select(
-                t => t.AsUpdateCommand())
-            .ToList()
-            );
-
-        return output;
-    }
-
-    internal static CreateSubjectCommand AsCreateCommand(this CreateSubjectRequest request)
-    {
-        var output = new CreateSubjectCommand(
+        var output = new PublishSubjectCommand(
             request.Title,
             request.TitleEn,
             request.Slug,
             request.Description,
             request.DescriptionEn,
+            request.QuizId,
+            request.ButtonColor,
+            request.TextColor,
             request.Topics
             .Select(
-                t => t.AsCreateCommand())
+                t => t.AsPublishCommand())
             .ToList()
             );
 

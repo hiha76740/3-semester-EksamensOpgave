@@ -23,13 +23,28 @@ public sealed class ExhibitionInputModel
     public string ExhibitionNameEn { get; set; } = string.Empty;
 
     /// <summary>
-    /// Gets or sets the theme image selected in the browser, if any.
+    /// Gets or sets the mascot image selected in the browser, if any.
     /// </summary>
-    public IBrowserFile? ThemeFile { get; set; }
+    public IBrowserFile? MascotFile { get; set; }
+
+    /// <summary>
+    /// Gets or sets the frame image selected in the browser, if any.
+    /// </summary>
+    public IBrowserFile? FrameFile { get; set; }
+
+    /// <summary>
+    /// Gets or sets the font selected in the browser, if any.
+    /// </summary>
+    public string FontKey { get; set; } = "system";
 
     /// <summary>
     /// Gets the four subject slots in display order.
     /// </summary>
-    public IReadOnlyList<ExhibitionSubjectInputModel> Subjects { get; } =
+    public IReadOnlyList<ExhibitionSubjectInputModel> Subjects { get; init; } =
         [new(), new(), new(), new()];
+
+    /// <summary>
+    /// Gets or sets the optimistic concurrency value used to detect concurrent modifications.
+    /// </summary>
+    public byte[] RowVersion { get; set; } = [];
 }

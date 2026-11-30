@@ -1,5 +1,5 @@
-using GameService.FacadeLib.Commands.DTOs;
-using GameService.FacadeLib.Queries.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Sessions;
+using GameService.FacadeLib.Queries.DTOs.Sessions;
 
 namespace GameService.FacadeLib.Commands.Interfaces;
 

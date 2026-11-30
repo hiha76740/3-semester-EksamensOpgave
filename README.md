@@ -24,9 +24,9 @@ VidensVejen er vores eksamensprojekt på 3. semester. Løsningen er udviklet til
 
 5. Åbn [adminfrontenden](https://localhost:8091/login) og [kioskfrontenden](https://localhost:8191/). Ved kørsel på en anden maskine skal du bruge dens værtsnavn.
 
-AuthService, UserService, ExhibitionService, GameService og ImageService anvender automatisk deres manglende EF Core-migrationer ved opstart. Hver service skal kunne oprette forbindelse til sin SQL Server med en bruger, der har rettigheder til at anvende migrationerne. StatisticsService har endnu ingen EF Core-database eller migrationer.
+AuthService, UserService, ExhibitionService, GameService, ImageService og StatisticsService anvender deres manglende EF Core-migrationer ved opstart. Forbindelsen til hver SQL Server skal bruge en databasebruger med rettigheder til at anvende migrationerne.
 
-Tag backup før første opstart mod eksisterende databaser, hvis der ligger data, I skal bevare. Nogle af de eksisterende GameService-migrationer fjerner blandt andet de tidligere kolonner til quizfeedback.
+Brug `docker compose ps` til at se status. Frontendcontainerne har sundhedstjek over intern HTTP på port 80. YARP og API-containerne har sundhedstjek på `/health` på deres interne port 8080 i Compose-opsætningen.
 
 ### Lokal udvikling med Aspire
 
@@ -43,12 +43,18 @@ dotnet run --project VidensVejen/VidensVejen.AppHost --launch-profile https
 ## Prøv løsningen
 
 1. Log ind i adminfrontenden med den konfigurerede adminmail og startadgangskode.
-2. Åbn **Opret udstilling** på `/exhibition/create`. Giv udstillingen et navn, tilføj et temabillede, og udfyld indholdet.
-3. Åbn **Opret quiz** på `/games/create`. Vælg udstillingen, tilføj spørgsmål og svarmuligheder, og vælg **Kontrollér kladde**.
-4. Publicér en quizkladde via GameService med `POST /v1/games/quiz-drafts/{id}/publish`. Brug kladdens ID i ruten, og gem det quiz-ID, API’et returnerer.
-5. Start quizrunden via GameService. Send `POST /v1/games/sessions` med quizzens ID. Brug sessionens ID i `POST /v1/games/sessions/{id}/answers` for at afgive et svar og se den feedback, som GameService returnerer.
+2. Åbn **Udstillinger** på `/exhibitions`, og opret en kladde. Udfyld navn, tema og emner. Brug udstillingsoversigten til at åbne kladden igen.
+3. Åbn **Quizzer** på `/games`, og opret en quizkladde. Tilføj spørgsmål og svarmuligheder, og publicér quizzen fra adminfrontenden. Du kan også tilknytte en quiz fra udstillingseditoren.
+4. Publicér udstillingen fra adminfrontenden. For at opdatere en publiceret udstilling kan du oprette en revisionskladde og publicere ændringerne på den oprindelige udstilling.
 
-Kioskens forside er stadig en pladsholder i den aktuelle version. Quizrunden i demoen afprøves derfor via API’et.
+Kioskens forside er stadig en pladsholder. En quizrunde kan afprøves direkte via GameService, fx fra Scalar under lokal udvikling.
+
+| Handling | Endpoint på GameService |
+| --- | --- |
+| Publicér en quizkladde via API'et | `POST /v1/games/quizzes?quizDraftId={id}` |
+| Start en quizrunde med ID'et på den publicerede quiz | `POST /v1/games/sessions` |
+| Besvar et spørgsmål med det returnerede sessions-ID | `POST /v1/games/sessions/{id}/answers` |
+| Afslut runden | `POST /v1/games/sessions/{id}/finish` |
 
 ## Arkitektur
 
@@ -65,6 +71,36 @@ flowchart TD
 Diagrammet viser Docker Compose-opsætningen. YARP videresender API-kald til AuthService, UserService, ExhibitionService, GameService, ImageService og StatisticsService. Dapr bruger Kafka til de integrationsbeskeder, der sendes via pub/sub.
 
 AuthService og UserService bruger Outbox og Inbox til brugerhændelser. Outbox gemmer hændelsen sammen med databaseændringen, så den kan publiceres bagefter. Inbox registrerer event-ID’et, så samme hændelse kan genkendes ved genlevering. AuthService udsteder JWT’er, og adminrettigheder repræsenteres som permission-claims.
+
+## Permissions
+
+AuthService udsteder et JWT med brugerens permissions som claims. Adminfrontenden bruger dem til at styre adgang til sider og til at vise de handlinger, brugeren har adgang til. Standardadminkontoen får alle de permissions, som er registreret i AuthService.
+
+| Permission | Hvad bruges den til? |
+| --- | --- |
+| `User.Create` | Oprette en ny bruger fra brugeradministrationen. |
+| `User.Read` | Se brugerlisten og åbne andres brugerprofiler med læseadgang. |
+| `User.Edit` | Administrere andres profiler, ændre deres permissions og nulstille deres adgangskode. Giver også adgang til brugerlisten. |
+| `User.Delete` | Slette brugere fra brugerlisten. Giver også adgang til brugerlisten. |
+| `Exhibition.Read` | Se udstillingsoversigten med kladder og publicerede udstillinger. |
+| `Exhibition.Edit` | Oprette, redigere og slette udstillingskladder samt oprette en revisionskladde fra en publiceret udstilling. |
+| `Exhibition.Publish` | Åbne en kladde til publicering og publicere en ny udstilling eller en revision. Hvis udstillingen indeholder quizkladder, der skal publiceres samtidig, kræver editoren også `Game.Publish`. |
+| `Exhibition.Delete` | Slette publicerede udstillinger fra udstillingsoversigten. |
+| `Game.Read` | Se quizoversigten med kladder og publicerede quizzer. |
+| `Game.Edit` | Oprette, redigere og slette quizkladder samt kopiere en publiceret quiz til en ny kladde. |
+| `Game.Publish` | Åbne en quizkladde til publicering og publicere den som en quiz. |
+| `Game.Delete` | Slette publicerede quizzer fra quizoversigten. |
+| `Image.Read` | Se billederne i adminfrontendens billedbibliotek. |
+| `Image.Delete` | Åbne billedbiblioteket og slette billeder. |
+| `Image.Upload` | Registreret i AuthService til upload af billeder. Den aktuelle uploadhandling i ImageService har ingen tilknyttet permission-policy. |
+
+En bruger, der er logget ind, kan åbne **Min profil** og opdatere sine egne profiloplysninger uden `User.Edit`. Visning og redigering af andres permissions i adminfrontenden kræver `User.Edit`.
+
+### Håndhævelse i API'erne
+
+AuthService bruger permission-policies på brugeroprettelse, opslag af en brugers AuthService-oplysninger, ændring af permissions, nulstilling af adgangskode og sletning af brugere. De konkrete policies kan ses i [AuthServices brugercontroller](VidensVejen/src/AuthService/AuthService.Api/Controllers/UsersController.cs).
+
+I den aktuelle version har controllerhandlingerne i UserService, ExhibitionService, GameService og ImageService ingen permission-policies på de tilsvarende endpoints. Et skjult menupunkt eller en skjult knap i Blazor begrænser adgangen via brugerfladen. Serveren skal håndhæve den tilsvarende permission for at begrænse direkte API-kald.
 
 ## API-dokumentation og tests
 

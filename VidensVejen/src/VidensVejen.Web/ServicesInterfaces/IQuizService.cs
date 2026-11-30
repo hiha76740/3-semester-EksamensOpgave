@@ -1,7 +1,7 @@
-using VidensVejen.ContractsLib.Responses.GameService;
-using System.Net;
 using VidensVejen.ContractsLib.Requests.GameService.Drafts;
 using VidensVejen.ContractsLib.Requests.GameService.Quizzes;
+using VidensVejen.ContractsLib.Responses.GameService.Drafts;
+using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
 
 namespace VidensVejen.Web.ServicesInterfaces;
 
@@ -16,7 +16,7 @@ public interface IQuizService
     /// <param name="draftId">The draft to publish.</param>
     /// <param name="quiz"></param>
     /// <returns></returns>
-    Task<HttpStatusCode> PublishAsync(Guid draftId, CreateQuizRequest quiz);
+    Task<QuizIdResponse> PublishAsync(Guid draftId, PublishQuizRequest quiz);
 
     /// <summary>Creates an empty quiz draft and returns its identifier.</summary>
     Task<Guid> CreateDraftAsync();
@@ -37,8 +37,8 @@ public interface IQuizService
     Task<QuizResponse> GetPublishedAsync(Guid id);
 
     /// <summary>Deletes an unpublished draft.</summary>
-    Task DeleteDraftAsync(Guid id);
+    Task DeleteDraftAsync(Guid id, DeleteQuizDraftRequest request);
 
     /// <summary>Deletes a published quiz.</summary>
-    Task DeletePublishedAsync(Guid id);
+    Task DeletePublishedAsync(Guid id, DeleteQuizRequest request);
 }

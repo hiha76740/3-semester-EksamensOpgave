@@ -1,25 +1,29 @@
 namespace VidensVejen.ContractsLib.Responses.AuthService;
 
 /// <summary>
-/// 
+/// Returns the sign-in email and its account version.
 /// </summary>
-/// <param name="Email"></param>
-/// /// <param name="RowVersion"></param>
+/// <param name="Email">
+/// The email address.
+/// </param>
+/// <param name="RowVersion">
+/// The current version of the sign-in account, returned as Base64 in JSON for subsequent operations that check concurrency.
+/// </param>
 /// <example>
 /// {
-///     "email": "SueStorm@FantasticFour.test",
+///     "email": "sue.storm@example.com",
 ///     "rowVersion": "AAAAAAAAB9E="
 /// }
 /// </example>
 public record UserEmailResponse(string Email, byte[] RowVersion)
 {
     /// <summary>
-    /// The email of the user.
+    /// The email address.
     /// </summary>
     public string Email { get; init; } = Email;
 
     /// <summary>
-    /// The row version returned when the user was last retrieved.
+    /// The current version of the sign-in account, returned as Base64 in JSON for subsequent operations that check concurrency.
     /// </summary>
     public byte[] RowVersion { get; init; } = RowVersion;
 }

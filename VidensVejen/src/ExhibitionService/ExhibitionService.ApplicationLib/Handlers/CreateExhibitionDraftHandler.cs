@@ -1,6 +1,10 @@
 using ExhibitionService.ApplicationLib.Repositories;
-using ExhibitionService.DomainLib.Entities;
 using ExhibitionService.FacadeLib.Commands.Interfaces;
+using VidensVejen.SharedKernelLib.Exceptions;
+using ExhibitionService.ApplicationLib.Helpers;
+using ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
+using ExhibitionService.DomainLib.Entities.Drafts;
+using ExhibitionService.DomainLib.ValueObjects.Exhibitions;
 
 namespace ExhibitionService.ApplicationLib.Handlers;
 
@@ -8,13 +12,38 @@ namespace ExhibitionService.ApplicationLib.Handlers;
 /// 
 /// </summary>
 /// <param name="exhibitionDraftRepo"></param>
+/// <param name="exhibitionRepo"></param>
 public class CreateExhibitionDraftHandler(
-    IExhibitionDraftRepository exhibitionDraftRepo) : ICreateExhibitionDraftHandler
+    IExhibitionDraftRepository exhibitionDraftRepo,
+    IExhibitionRepository exhibitionRepo) : ICreateExhibitionDraftHandler
 {
-    async Task<Guid> ICreateExhibitionDraftHandler.HandleAsync()
+    Task<Guid> ICreateExhibitionDraftHandler.HandleAsync()
     {
-        var exhibitionDraft = ExhibitionDraft.Create();
+        return SaveAsync(ExhibitionDraft.Create());
+    }
 
+    async Task<(Guid Id, byte[] RowVersion)> ICreateExhibitionDraftHandler.CreateRevisionAsync(UpdateExhibitionDraftCommand command)
+    {
+        var id = new ExhibitionId(command.Id);
+
+        var exhibition = await exhibitionRepo.GetExhibitionById(id)
+            ?? throw new NotFoundException("Exhibition was not found.");
+
+        if (!exhibition.RowVersion.AsSpan().SequenceEqual(command.RowVersion))
+        {
+            throw new ConcurrencyConflictException("The published exhibition has changed.");
+        }
+
+        var draft = ExhibitionDraft.CreateRevision(exhibition.Id, exhibition.RowVersion);
+
+        HandlerHelper.Apply(draft, command);
+
+        var draftId = await SaveAsync(draft);
+        return (draftId, draft.RowVersion);
+    }
+
+    private async Task<Guid> SaveAsync(ExhibitionDraft exhibitionDraft)
+    {
         await exhibitionDraftRepo.AddAsync(exhibitionDraft);
         await exhibitionDraftRepo.SaveAsync();
 

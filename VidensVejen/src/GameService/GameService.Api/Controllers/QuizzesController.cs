@@ -5,7 +5,7 @@ using GameService.FacadeLib.Commands.Interfaces;
 using GameService.FacadeLib.Queries.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using VidensVejen.ContractsLib.Requests.GameService.Quizzes;
-using VidensVejen.ContractsLib.Responses.GameService;
+using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
 using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace GameService.Api.Controllers;
@@ -13,26 +13,28 @@ namespace GameService.Api.Controllers;
 [Route("/v1/games/quizzes")]
 [ApiController]
 public class QuizzesController(
-    ICreateQuizHandler publish,
+    IPublishQuizHandler publish,
     IDeleteQuizHandler delete,
     IQuizQueries queries
     ) : ControllerBase
 {
     [HttpPost]
-    [EndpointSummary("Creates a quiz.")]
-    [EndpointDescription("Creates a quiz from the request and deletes the quiz draft in the same transaction.")]
-    [ProducesResponseType(StatusCodes.Status201Created, Description = "Quiz created successfully.")]
-    [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "The quiz does not meet the rules for publishing.")]
+    [EndpointSummary("Publish a quiz.")]
+    [EndpointDescription("Publish a quiz from the request and deletes the quiz draft in the same transaction.")]
+    [ProducesResponseType(StatusCodes.Status200OK, Description = "Quiz published successfully.")]
+    [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to publish the quiz")]
     [ProducesResponseType(StatusCodes.Status404NotFound, Description = "Quiz draft was not found.")]
     public async Task<ActionResult> PublishQuiz(
-        [Required][FromQuery][Description("A unique identifier for the quiz draft that is published")] Guid quizDraftId,
-        [Required][Description("Object used to publish a quiz")] CreateQuizRequest request)
+        [Required][FromQuery][Description("A unique identifier for the quiz draft")] Guid quizDraftId,
+        [Required][Description("Object used to publish a quiz")] PublishQuizRequest request)
     {
         try
         {
-            await publish.HandleAsync(request.AsCreateCommand(quizDraftId));
+            var id = await publish.HandleAsync(request.AsPublishCommand(quizDraftId));
 
-            return Ok();
+            var response = new QuizIdResponse(id);
+
+            return Ok(response);
         }
         catch (NotFoundException ex)
         {
@@ -78,9 +80,16 @@ public class QuizzesController(
     {
         try
         {
-            var dtos = await queries.GetQuizzesByExhibitionAsync(exhibitionId);
+            var list = await queries.GetQuizzesByExhibitionAsync(exhibitionId);
 
-            return Ok(dtos.Select(d => d.AsResponse()).ToList());
+            var response = new List<QuizResponse>();
+
+            foreach (var dto in list)
+            {
+                response.Add(dto.AsResponse());
+            }
+
+            return Ok(response);
         }
         catch (Exception ex)
         {
@@ -120,11 +129,12 @@ public class QuizzesController(
     [ProducesResponseType(StatusCodes.Status204NoContent, Description = "Quiz was deleted successfully")]
     [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to delete the requested quiz")]
     public async Task<ActionResult> DeleteQuiz(
-        [Required][Description("A unique identifier for a quiz")] Guid id)
+        [Required][Description("A unique identifier for a quiz")] Guid id,
+        [Required][Description("The object used to delete a quiz draft")] DeleteQuizRequest request)
     {
         try
         {
-            await delete.HandleAsync(id);
+            await delete.HandleAsync(request.AsDeleteCommand(id));
 
             return NoContent();
         }

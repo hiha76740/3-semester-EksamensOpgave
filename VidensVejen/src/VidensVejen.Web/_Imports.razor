@@ -13,6 +13,7 @@
 @using Microsoft.AspNetCore.Components.Authorization
 @using Microsoft.JSInterop
 @using VidensVejen.Web
+@using VidensVejen.Web.Mappers
 @using VidensVejen.Web.Layout
 @using VidensVejen.Web.Authentication
 @using VidensVejen.Web.ServicesInterfaces
@@ -25,10 +26,12 @@
 @using VidensVejen.Web.Models.Users
 @using VidensVejen.ContractsLib.Authentication
 @using VidensVejen.ContractsLib.Responses.AuthService
-@using VidensVejen.ContractsLib.Responses.ExhibitionService
+@using VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts
+@using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions
+@using VidensVejen.ContractsLib.Responses.GameService.Drafts
+@using VidensVejen.ContractsLib.Responses.GameService.Quizzies
 @using VidensVejen.ContractsLib.Responses.ImageService
 @using VidensVejen.ContractsLib.Responses.UserService
-@using VidensVejen.ContractsLib.Responses.GameService
 @using VidensVejen.ContractsLib.Requests.AuthService
 @using VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions
 @using VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts
@@ -37,7 +40,6 @@
 @using VidensVejen.ContractsLib.Requests.GameService
 @using VidensVejen.ContractsLib.Requests.ImageService
 @using VidensVejen.ContractsLib.Requests.UserService
-
 
 
 

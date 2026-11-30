@@ -1,14 +1,18 @@
 namespace VidensVejen.ContractsLib.Responses.AuthService;
 
 /// <summary>
-/// 
+/// Identifies an assignable permission by its ID and name.
 /// </summary>
-/// <param name="Id"></param>
-/// <param name="Name"></param>
+/// <param name="Id">
+/// The identifier of the permission.
+/// </param>
+/// <param name="Name">
+/// The permission name used in authorization checks.
+/// </param>
 /// <example>
 /// {
-///     "id": "7693612e-45b7-430c-a182-318f1fc86442",
-///     "name": "game.read"
+///     "id": "123e4567-e89b-42d3-a456-426614174011",
+///     "name": "User.Read"
 /// }
 /// </example>
 public record PermissionResponse(
@@ -17,12 +21,12 @@ public record PermissionResponse(
     )
 {
     /// <summary>
-    /// A unique identifier for the permission.
+    /// The identifier of the permission.
     /// </summary>
     public Guid Id { get; init; } = Id;
 
     /// <summary>
-    /// The name of the permission.
+    /// The permission name used in authorization checks.
     /// </summary>
     public string Name { get; init; } = Name;
 }

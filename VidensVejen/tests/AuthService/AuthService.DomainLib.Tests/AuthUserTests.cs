@@ -84,15 +84,15 @@ public class AuthUserTests
     }
 
     [Fact]
-    public void SetRefreshToken_GivenRefreshExpiryIsTrue_SetsTokenAndSevenDayExpiry()
+    public void SetRefreshToken_GivenRefreshExpiryIsTrue_SetsTokenAnd8HoursExpiry()
     {
         // Arrange
         var user = CreateAuthUser();
-        var earliestExpiry = DateTime.UtcNow.AddDays(7);
+        var earliestExpiry = DateTime.UtcNow.AddHours(8);
 
         // Act
         user.SetRefreshToken("first-token", refreshExpiryTime: true);
-        var latestExpiry = DateTime.UtcNow.AddDays(7);
+        var latestExpiry = DateTime.UtcNow.AddHours(8);
 
         // Assert
         Assert.Equal("first-token", user.RefreshToken);

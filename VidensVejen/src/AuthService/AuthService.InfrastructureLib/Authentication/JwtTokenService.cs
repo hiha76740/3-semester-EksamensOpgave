@@ -38,7 +38,7 @@ public class JwtTokenService(IConfiguration configuration) : ITokenService
             issuer: configuration.GetValue<string>("Jwt:Issuer"),
             audience: configuration.GetValue<string>("Jwt:Audience"),
             claims: claims,
-            expires: DateTime.UtcNow.AddDays(1),
+            expires: DateTime.UtcNow.AddMinutes(30),
             signingCredentials: creds
             );
 

@@ -26,12 +26,15 @@ builder.Services.AddOpenApi(options =>
 var app = builder.Build();
 app.Services.ApplyDatabaseMigrations();
 
-app.MapDefaultEndpoints();
-
 if (app.Environment.IsDevelopment())
 {
+    app.MapDefaultEndpoints();
     app.MapOpenApi();
     app.AddCustomScalar(serviceName);
+}
+else
+{
+    app.MapHealthChecks("/health");
 }
 
 //app.UseHttpsRedirection();

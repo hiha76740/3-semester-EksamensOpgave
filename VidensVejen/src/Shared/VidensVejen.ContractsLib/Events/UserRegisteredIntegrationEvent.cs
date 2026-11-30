@@ -1,22 +1,34 @@
 namespace VidensVejen.ContractsLib.Events;
 
 /// <summary>
-/// 
+/// Informs UserService of a new registration and provides the details needed to create the user profile.
 /// </summary>
-/// <param name="EventId"></param>
-/// <param name="EventTopic"></param>
-/// <param name="UserId"></param>
-/// <param name="Firstname"></param>
-/// <param name="Surname"></param>
-/// <param name="Email"></param>
+/// <param name="EventId">
+/// The unique identifier of the event, used to recognize duplicate deliveries.
+/// </param>
+/// <param name="EventTopic">
+/// The topic used to publish this event. Its value is user-registered.
+/// </param>
+/// <param name="UserId">
+/// The identifier shared by the sign-in account and user profile.
+/// </param>
+/// <param name="Firstname">
+/// The user's first name.
+/// </param>
+/// <param name="Surname">
+/// The user's surname.
+/// </param>
+/// <param name="Email">
+/// The email address to store on the user profile.
+/// </param>
 /// <example>
 /// {
-///     "eventId": "5724e1de-00ce-4b6a-9d99-e820fbd5cc9d",
-///     "eventTopic": "User-Registered",
-///     "userId": "5724e1de-00ce-4b6a-9d99-e820fbd5cc9d",
-///     "firstname": "Sue",
-///     "surname": "Storm",
-///     "email": "SueStorm@FantasticFour.test"
+///     "EventId": "123e4567-e89b-42d3-a456-426614174105",
+///     "EventTopic": "user-registered",
+///     "UserId": "123e4567-e89b-42d3-a456-426614174012",
+///     "Firstname": "Sue",
+///     "Surname": "Storm",
+///     "Email": "sue.storm@example.com"
 /// }
 /// </example>
 public record UserRegisteredIntegrationEvent(
@@ -29,32 +41,32 @@ public record UserRegisteredIntegrationEvent(
     )
 {
     /// <summary>
-    /// A unique identifier for the event.
+    /// The unique identifier of the event, used to recognize duplicate deliveries.
     /// </summary>
     public Guid EventId { get; init; } = EventId;
 
     /// <summary>
-    /// A unique identifier for the user.
+    /// The identifier shared by the sign-in account and user profile.
     /// </summary>
     public Guid UserId { get; init; } = UserId;
 
     /// <summary>
-    /// The topic of the event
+    /// The topic used to publish this event. Its value is user-registered.
     /// </summary>
     public string EventTopic { get; init; } = EventTopic;
 
     /// <summary>
-    /// The firstname of the user.
+    /// The user's first name.
     /// </summary>
     public string Firstname { get; init; } = Firstname;
 
     /// <summary>
-    /// The surname of the user.
+    /// The user's surname.
     /// </summary>
     public string Surname { get; init; } = Surname;
 
     /// <summary>
-    /// The email of the user.
+    /// The email address to store on the user profile.
     /// </summary>
     public string Email { get; init; } = Email;
 }

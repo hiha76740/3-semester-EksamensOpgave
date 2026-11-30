@@ -20,8 +20,9 @@ builder.Services.AddEventPublisherDI();
 builder.Services.AddAuthenticationDI();
 builder.Services.AddInternalServicesDI();
 
-builder.Services.AddVidensVejenAuthentication(builder);
 
+builder.Services.AddVidensVejenAuthentication(builder);
+builder.Services.AddVidensVejenAuthorization();
 
 builder.Services.AddControllers();
 
@@ -33,12 +34,15 @@ builder.Services.AddOpenApi(options =>
 var app = builder.Build();
 app.Services.ApplyDatabaseMigrations();
 
-app.MapDefaultEndpoints();
-
 if (app.Environment.IsDevelopment())
 {
+    app.MapDefaultEndpoints();
     app.MapOpenApi();
     app.AddCustomScalar(serviceName);
+}
+else
+{
+    app.MapHealthChecks("/health");
 }
 
 //app.UseHttpsRedirection();

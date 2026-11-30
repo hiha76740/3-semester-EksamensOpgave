@@ -37,8 +37,9 @@ jobs:
           --configuration Release
           --no-restore
 
-      - name: Test Domain
-        run: dotnet test --project ${{ env.DOMAIN_PROJECT_PATH }}
+      - name: Test bUnit
+        run: >-
+          dotnet test --project ${{ env.TEST_PROJECT_PATH }}
           --configuration Release
           --no-restore
           --no-build

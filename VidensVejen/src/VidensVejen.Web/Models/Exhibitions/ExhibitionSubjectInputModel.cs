@@ -1,5 +1,3 @@
-using VidensVejen.Web.Models.Games;
-
 namespace VidensVejen.Web.Models.Exhibitions;
 
 /// <summary>
@@ -16,6 +14,11 @@ public sealed class ExhibitionSubjectInputModel
     /// Gets or sets the title in English.
     /// </summary>
     public string TitleEn { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the existing subject route.
+    /// </summary>
+    public string? Slug { get; set; }
 
     /// <summary>
     /// Gets or sets the description in Danish.
@@ -38,12 +41,22 @@ public sealed class ExhibitionSubjectInputModel
     public Guid? QuizId { get; set; }
 
     /// <summary>
-    /// Gets or sets the new quiz draft attached to the subject, if any.
+    /// Gets or sets the identifier of the linked quiz draft.
     /// </summary>
-    public QuizInputModel? NewQuiz { get; set; }
+    public Guid? QuizDraftId { get; set; }
 
     /// <summary>
-    /// Gets the topics shown when the subject is configured as content.
+    /// Gets or sets the color of the button.
+    /// </summary>
+    public string ButtonColor { get; set; } = "#005A54";
+
+    /// <summary>
+    /// Gets or sets the color of the text.
+    /// </summary>
+    public string TextColor { get; set; } = "#FFFFFF";
+
+    /// <summary>
+    /// Gets the topics shown for a content subject.
     /// </summary>
     public List<ExhibitionTopicInputModel> Topics { get; } = [];
 }

@@ -1,7 +1,7 @@
-using ExhibitionService.FacadeLib.Commands.DTOs;
-using ExhibitionService.FacadeLib.Queries.DTOs;
+using ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
+using ExhibitionService.FacadeLib.Queries.DTOs.Exhibitions;
 using VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
-using VidensVejen.ContractsLib.Responses.ExhibitionService;
+using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 
 namespace ExhibitionService.Api.Mappers;
 
@@ -11,34 +11,27 @@ internal static class TopicMapper
     {
         var output = new TopicResponse(
             dto.Title,
+            dto.TitleEn,
             dto.Description,
+            dto.DescriptionEn,
             dto.Body,
+            dto.BodyEn,
             dto.CalloutLabel,
+            dto.CalloutLabelEn,
             dto.CalloutText,
-            dto.Quote
+            dto.CalloutTextEn,
+            dto.Quote,
+            dto.QuoteEn,
+            dto.ButtonColor,
+            dto.TextColor
             );
 
         return output;
     }
 
-    internal static UpdateTopicCommand AsUpdateCommand(this UpdateTopicRequest request)
+    internal static PublishTopicCommand AsPublishCommand(this PublishTopicRequest request)
     {
-        var output = new UpdateTopicCommand(
-            request.Id,
-            request.Title,
-            request.Description,
-            request.Body,
-            request.CalloutLabel,
-            request.CalloutText,
-            request.Qoute
-            );
-
-        return output;
-    }
-
-    internal static CreateTopicCommand AsCreateCommand(this CreateTopicRequest request)
-    {
-        var output = new CreateTopicCommand(
+        var output = new PublishTopicCommand(
             request.Title,
             request.TitleEn,
             request.Description,
@@ -50,7 +43,9 @@ internal static class TopicMapper
             request.CalloutText,
             request.CalloutTextEn,
             request.Qoute,
-            request.QouteEn
+            request.QouteEn,
+            request.ButtonColor,
+            request.TextColor
             );
 
         return output;

@@ -1,5 +1,5 @@
 using GameService.DomainLib.ValueObjects.Drafts;
-using GameService.FacadeLib.Commands.DTOs;
+using GameService.FacadeLib.Commands.DTOs.Drafts;
 
 namespace GameService.ApplicationLib.Mappers;
 

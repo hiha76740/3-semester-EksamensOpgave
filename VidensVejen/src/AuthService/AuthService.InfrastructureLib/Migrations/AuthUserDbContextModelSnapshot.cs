@@ -74,7 +74,7 @@ namespace AuthService.InfrastructureLib.Migrations
                         new
                         {
                             Id = new Guid("f595c2a6-13b0-438c-bc63-c08fff41ddc4"),
-                            Name = "Exhibition.Create"
+                            Name = "Exhibition.Publish"
                         },
                         new
                         {
@@ -94,7 +94,7 @@ namespace AuthService.InfrastructureLib.Migrations
                         new
                         {
                             Id = new Guid("35ae0b5a-36cf-4242-a7f3-f10a616e6626"),
-                            Name = "Game.Create"
+                            Name = "Game.Publish"
                         },
                         new
                         {
@@ -120,6 +120,11 @@ namespace AuthService.InfrastructureLib.Migrations
                         {
                             Id = new Guid("f5ad63ca-85e0-40f8-9315-f6f7cd088408"),
                             Name = "Image.Delete"
+                        },
+                        new
+                        {
+                            Id = new Guid("a6ae8565-c1ee-4fc9-bcba-050dbb28e3b7"),
+                            Name = "Image.Read"
                         });
                 });
 

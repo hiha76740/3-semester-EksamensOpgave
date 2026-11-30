@@ -5,7 +5,7 @@ using GameService.FacadeLib.Commands.Interfaces;
 using GameService.FacadeLib.Queries.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using VidensVejen.ContractsLib.Requests.GameService.Drafts;
-using VidensVejen.ContractsLib.Responses.GameService;
+using VidensVejen.ContractsLib.Responses.GameService.Drafts;
 using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace GameService.Api.Controllers;
@@ -68,14 +68,21 @@ public class QuizDraftsController(
     [EndpointSummary("Get quiz drafts")]
     [EndpointDescription("Gets all quiz drafts")]
     [ProducesResponseType<List<QuizDraftResponse>>(StatusCodes.Status200OK, "Application/json", Description = "Returns all quiz drafts")]
-    [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to get the quiz drafts")]
+    [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to get all quiz drafts")]
     public async Task<ActionResult<List<QuizDraftResponse>>> GetQuizDrafts()
     {
         try
         {
-            var dtos = await queries.GetQuizDraftsAsync();
+            var list = await queries.GetQuizDraftsAsync();
 
-            return Ok(dtos.Select(d => d.AsResponse()).ToList());
+            var response = new List<QuizDraftResponse>();
+
+            foreach (var dto in list)
+            {
+                response.Add(dto.AsResponse());
+            }
+
+            return Ok(response);
         }
         catch (Exception ex)
         {

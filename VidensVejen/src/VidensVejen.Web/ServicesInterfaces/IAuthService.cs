@@ -18,4 +18,9 @@ public interface IAuthService
     /// </summary>
     /// <returns></returns>
     Task LogOut();
+
+    /// <summary>
+    /// Renews the authentication cookies through AuthService.
+    /// </summary>
+    Task RefreshAsync();
 }

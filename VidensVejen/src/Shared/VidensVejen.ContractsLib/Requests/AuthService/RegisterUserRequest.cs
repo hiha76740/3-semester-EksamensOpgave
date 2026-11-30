@@ -1,20 +1,35 @@
 namespace VidensVejen.ContractsLib.Requests.AuthService;
 
 /// <summary>
-/// 
+/// Supplies profile details, credentials and initial permissions for a new user.
 /// </summary>
-/// <param name="Firstname"></param>
-/// <param name="Surname"></param>
-/// <param name="Email"></param>
-/// <param name="Password"></param>
-/// <param name="PermissionsIds"></param>
+/// <param name="Firstname">
+/// The user's first name.
+/// </param>
+/// <param name="Surname">
+/// The user's surname.
+/// </param>
+/// <param name="Email">
+/// The email address.
+/// </param>
+/// <param name="Password">
+/// The new password for the account.
+/// </param>
+/// <param name="PermissionsIds">
+/// The IDs of the permissions to assign to the account.
+/// </param>
 /// <example>
 /// {
 ///     "firstname": "Sue",
 ///     "surname": "Storm",
-///     "email": "SueStorm@FantasticFour.test",
-///     "password": "MySecretPassword123",
-///     "permissionsIds": ["68A14B26-15D6-4831-A876-221B01260C6B", "A5D70BF0-67D1-4A14-BF0B-2857D3307E11"]
+///     "email": "sue.storm@example.com",
+///     "password": "ExamplePassword2026!",
+///     "permissionsIds": [
+///         "123e4567-e89b-42d3-a456-426614174011"
+///     ],
+///     "permissionIds": [
+///         "123e4567-e89b-42d3-a456-426614174011"
+///     ]
 /// }
 /// </example>
 public record RegisterUserRequest(
@@ -26,27 +41,27 @@ public record RegisterUserRequest(
     )
 {
     /// <summary>
-    /// The firstname of the user.
+    /// The user's first name.
     /// </summary>
     public string Firstname { get; init; } = Firstname;
 
     /// <summary>
-    /// The surname of the user.
+    /// The user's surname.
     /// </summary>
     public string Surname { get; init; } = Surname;
 
     /// <summary>
-    /// The email of the user.
+    /// The email address.
     /// </summary>
     public string Email { get; init; } = Email;
 
     /// <summary>
-    /// The password of the user.
+    /// The new password for the account.
     /// </summary>
     public string Password { get; init; } = Password;
 
     /// <summary>
-    /// List of guids required to find correct permission.
+    /// The IDs of the permissions to assign to the account.
     /// </summary>
     public List<Guid> PermissionIds { get; init; } = PermissionsIds;
 }

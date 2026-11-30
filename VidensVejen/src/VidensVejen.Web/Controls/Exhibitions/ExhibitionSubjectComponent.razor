@@ -1,4 +1,5 @@
 @inject DialogService Dialog
+@inject IQuizService QuizService
 
 <RadzenStack Gap="0.75rem">
     <RadzenFormField Text="Titel * (DA)">
@@ -13,20 +14,31 @@
     <RadzenFormField Text="Beskrivelse * (EN)">
         <RadzenTextArea @bind-Value="Model.DescriptionEn" Rows="3" />
     </RadzenFormField>
+    <RadzenStack Orientation="Orientation.Horizontal" Gap="1rem" Wrap="FlexWrap.Wrap">
+        <label>Knapfarve <input type="color" @bind="Model.ButtonColor" /></label>
+        <label>Tekstfarve <input type="color" @bind="Model.TextColor" /></label>
+    </RadzenStack>
     <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
-        <RadzenCheckBox TValue="bool" Name="@($"{Id}-quiz")" @bind-Value="Model.IsQuiz" />
+        <RadzenCheckBox TValue="bool" Name="@($"{Id}-quiz")" @bind-Value="Model.IsQuiz"
+                        @bind-Value:after="LoadQuizOptionsAsync" />
         <RadzenLabel Text="Dette subject er en quiz" Component="@($"{Id}-quiz")" />
     </RadzenStack>
     @if (Model.IsQuiz)
     {
+        @if (quizOptionsError)
+        {
+            <RadzenAlert AlertStyle="AlertStyle.Warning" AllowClose="false">Quizzerne kunne ikke hentes.</RadzenAlert>
+            <RadzenButton Text="Prøv igen" Click="LoadQuizOptionsAsync" />
+        }
         <RadzenFormField Text="Quiz *">
-            <RadzenDropDown TValue="string" @key="quizPickerVersion" Data="@QuizOptions"
+            <RadzenDropDown TValue="string" @key="quizPickerVersion" Data="@quizOptions"
                             TextProperty="@nameof(QuizOption.Title)" ValueProperty="@nameof(QuizOption.Value)"
                             Value="@SelectedQuiz" Change="SelectQuizAsync" Placeholder="Vælg en quiz" />
         </RadzenFormField>
-        @if (Model.NewQuiz != null)
+        @if (CanEditQuiz && Model.QuizDraftId.HasValue)
         {
-            <RadzenText Text="@($"Ny quizkladde: {Model.NewQuiz.Title}")" />
+            <RadzenButton Text="Redigér quizkladde" Icon="edit" ButtonType="ButtonType.Button"
+                          Variant="Variant.Outlined" Click="@(() => OpenQuizAsync(Model.QuizDraftId))" />
         }
     }
     else
@@ -60,18 +72,60 @@
     [Parameter, EditorRequired]
     public string ExhibitionName { get; set; } = string.Empty;
 
+    [Parameter]
+    public Guid ExhibitionId { get; set; }
+
+    [Parameter]
+    public EventCallback QuizChanged { get; set; }
+
+    [Parameter]
+    public bool CanEditQuiz { get; set; }
+
     private string Id { get; } = $"subject-{Guid.NewGuid():N}";
     private int quizPickerVersion;
 
     private const string CreateNew = "new";
 
-    // Example data for the prototype. Replace with the available quizzes from GameService.
-    private static readonly IReadOnlyList<QuizOption> QuizOptions =
-    [
-        new("d520d7f7-2455-4b06-b835-4df14a3a2088", "Affaldssortering (demo)"),
-        new("512cb527-4b08-4ea8-a3f1-5fcf7b9313ca", "Vand og hav (demo)"),
-        new(CreateNew, "Lav en ny quiz")
-    ];
+    private IReadOnlyList<QuizOption> quizOptions = [];
+    private bool quizOptionsLoaded;
+    private bool quizOptionsLoading;
+    private bool quizOptionsError;
+
+    protected override Task OnParametersSetAsync() => LoadQuizOptionsAsync();
+
+    private async Task LoadQuizOptionsAsync()
+    {
+        if (!Model.IsQuiz || quizOptionsLoaded || quizOptionsLoading)
+        {
+            return;
+        }
+
+        quizOptions = CanEditQuiz ? [new(CreateNew, "Lav en ny quiz")] : [];
+        quizOptionsLoading = true;
+        quizOptionsError = false;
+        try
+        {
+            var quizzes = await QuizService.GetPublishedAsync();
+            var options = quizzes.OrderBy(quiz => quiz.Title)
+                .Select(quiz => new QuizOption(quiz.Id.ToString(), quiz.Title)).ToList();
+            if (CanEditQuiz)
+            {
+                options.Add(new QuizOption(CreateNew, "Lav en ny quiz"));
+            }
+
+            quizOptions = options;
+            quizOptionsLoaded = true;
+        }
+        catch (Exception exception) when (exception is HttpRequestException or System.Text.Json.JsonException
+            or OperationCanceledException)
+        {
+            quizOptionsError = true;
+        }
+        finally
+        {
+            quizOptionsLoading = false;
+        }
+    }
 
     private string? SelectedQuiz => Model.QuizId?.ToString();
 
@@ -79,26 +133,37 @@
     {
         if (value is string option && option == CreateNew)
         {
-            object? result = await Dialog.OpenAsync<ExhibitionQuizDraftDialog>(
-                "Opret quiz",
-                new Dictionary<string, object?>
-                {
-                    [nameof(ExhibitionQuizDraftDialog.ExhibitionName)] = ExhibitionName
-                },
-                new DialogOptions { Width = "min(92vw, 900px)", CloseDialogOnOverlayClick = false });
-
-            if (result is QuizInputModel draft)
-            {
-                Model.NewQuiz = draft;
-                Model.QuizId = null;
-            }
-
+            await OpenQuizAsync(null);
             quizPickerVersion++;
         }
         else if (value is string quizId && Guid.TryParse(quizId, out var id))
         {
             Model.QuizId = id;
-            Model.NewQuiz = null;
+            Model.QuizDraftId = null;
+        }
+    }
+
+    private async Task OpenQuizAsync(Guid? quizDraftId)
+    {
+        object? result = await Dialog.OpenAsync<ExhibitionQuizDraftDialog>(
+            "Quizkladde",
+            new Dictionary<string, object?>
+            {
+                [nameof(ExhibitionQuizDraftDialog.ExhibitionName)] = ExhibitionName,
+                [nameof(ExhibitionQuizDraftDialog.ExhibitionId)] = ExhibitionId,
+                [nameof(ExhibitionQuizDraftDialog.QuizDraftId)] = quizDraftId
+            },
+            new DialogOptions { Width = "min(92vw, 900px)", CloseDialogOnOverlayClick = false });
+
+        if (result is Guid draftId)
+        {
+            Model.QuizDraftId = draftId;
+            Model.QuizId = null;
+            await QuizChanged.InvokeAsync();
+        }
+        else if (result is false)
+        {
+            Model.QuizDraftId = null;
         }
     }
 
