@@ -15,6 +15,7 @@ else if (_model != null)
     <ExhibitionFormComponent @key="_model" Model="_model" ExhibitionId="@(_sourceExhibitionId ?? _draftId.GetValueOrDefault())" CanEditQuiz="@(_canEditExhibition && _canEditQuiz)" SubmitCallback="Create" SubmitButtonText="Publicér"
                              SaveDraftCallback="SaveDraftAsync" CanSaveDraft="_canEditExhibition"
                              CanPublish="_canPublishExhibition" IsBusy="_isBusy" AutoSaveQuizChanges="@_draftId.HasValue"
+                             HasMascotImage="@_uploadedMascotId.HasValue" HasFrameImage="@_uploadedFrameId.HasValue"
                              Error="@_error" Message="@_message" />
 }
 else
@@ -141,7 +142,9 @@ else
                 Description = saved.Description,
                 DescriptionEn = saved.DescriptionEn ?? string.Empty,
                 IsQuiz = saved.QuizId.HasValue,
-                QuizId = saved.QuizId
+                QuizId = saved.QuizId,
+                ButtonColor = GetColor(saved.ButtonColor, "#005A54"),
+                TextColor = GetColor(saved.TextColor, "#FFFFFF")
             };
             subject.Topics.AddRange(saved.Topics.Select(topic => new ExhibitionTopicInputModel
             {
@@ -156,19 +159,22 @@ else
                 CalloutText = topic.CalloutText,
                 CalloutTextEn = topic.CalloutTextEn ?? string.Empty,
                 Quote = topic.Quote ?? string.Empty,
-                QuoteEn = topic.QuoteEn ?? string.Empty
+                QuoteEn = topic.QuoteEn ?? string.Empty,
+                ButtonColor = GetColor(topic.ButtonColor, "#005A54"),
+                TextColor = GetColor(topic.TextColor, "#FFFFFF")
             }));
             return subject;
         }).ToList();
 
         _sourceExhibitionId = exhibition.Id;
-        _uploadedMascotId = exhibition.MascotImageId;
-        _uploadedFrameId = exhibition.FrameImageId;
+        _uploadedMascotId = exhibition.MascotImageId == Guid.Empty ? null : exhibition.MascotImageId;
+        _uploadedFrameId = exhibition.FrameImageId == Guid.Empty ? null : exhibition.FrameImageId;
 
         _model = new ExhibitionInputModel
         {
             ExhibitionName = exhibition.Title,
             ExhibitionNameEn = exhibition.TitleEn ?? string.Empty,
+            FontKey = string.IsNullOrWhiteSpace(exhibition.FontKey) ? "system" : exhibition.FontKey,
             RowVersion = exhibition.RowVersion,
             Subjects = subjects
         };
@@ -211,7 +217,9 @@ else
                 DescriptionEn = saved.DescriptionEn ?? string.Empty,
                 IsQuiz = saved.IsQuiz,
                 QuizId = saved.QuizId,
-                QuizDraftId = saved.QuizDraftId
+                QuizDraftId = saved.QuizDraftId,
+                ButtonColor = GetColor(saved.ButtonColor, "#005A54"),
+                TextColor = GetColor(saved.TextColor, "#FFFFFF")
             };
 
             subject.Topics.AddRange(saved.TopicDrafts.Select(topic => new ExhibitionTopicInputModel
@@ -227,7 +235,9 @@ else
                 CalloutText = topic.CalloutText ?? string.Empty,
                 CalloutTextEn = topic.CalloutTextEn ?? string.Empty,
                 Quote = topic.Quote ?? string.Empty,
-                QuoteEn = topic.QuoteEn ?? string.Empty
+                QuoteEn = topic.QuoteEn ?? string.Empty,
+                ButtonColor = GetColor(topic.ButtonColor, "#005A54"),
+                TextColor = GetColor(topic.TextColor, "#FFFFFF")
             }));
 
             if (subject.IsQuiz && subject.QuizDraftId is Guid quizDraftId
@@ -244,8 +254,8 @@ else
             subjects.Add(new ExhibitionSubjectInputModel());
         }
 
-        _uploadedMascotId = draft.MascotImageId;
-        _uploadedFrameId = draft.FrameImageId;
+        _uploadedMascotId = draft.MascotImageId == Guid.Empty ? null : draft.MascotImageId;
+        _uploadedFrameId = draft.FrameImageId == Guid.Empty ? null : draft.FrameImageId;
         _draftId = id;
         _sourceExhibitionId = draft.SourceExhibitionId;
         _model = new ExhibitionInputModel
@@ -253,6 +263,7 @@ else
             ExhibitionName = draft.Name ?? string.Empty,
             ExhibitionNameEn = draft.NameEn ?? string.Empty,
             Subjects = subjects,
+            FontKey = string.IsNullOrWhiteSpace(draft.FontKey) ? "system" : draft.FontKey,
             RowVersion = draft.RowVersion
         };
     }, "Kladden kunne ikke hentes.");
@@ -425,7 +436,7 @@ else
         var image = await ImageService.UploadImage(file, ExhibitionInputModel.MaxThemeFileSize);
         _uploadedMascotFile = file;
         _uploadedMascotId = image.ImageId;
-        return _uploadedFrameId;
+        return _uploadedMascotId;
     }
 
     private async Task<Guid?> ResolveFrameIdAsync(IBrowserFile? file)
@@ -613,6 +624,16 @@ else
             )).ToList(),
             input.RowVersion
         );
+    }
+
+    private static string GetColor(string? color, string defaultColor)
+    {
+        if (color != null && color.Length == 7 && color[0] == '#' && color.Skip(1).All(char.IsAsciiHexDigit))
+        {
+            return color;
+        }
+
+        return defaultColor;
     }
 
     private string GetSubjectSlug(ExhibitionSubjectInputModel subject)

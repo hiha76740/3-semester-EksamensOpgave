@@ -21,7 +21,9 @@ internal static class TopicDraftMapper
             dto.CalloutText,
             dto.CalloutTextEn,
             dto.Quote,
-            dto.QuoteEn
+            dto.QuoteEn,
+            dto.ButtonColor,
+            dto.TextColor
             );
 
         return output;

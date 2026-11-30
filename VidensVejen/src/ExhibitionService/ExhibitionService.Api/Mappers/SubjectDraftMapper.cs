@@ -19,6 +19,8 @@ internal static class SubjectDraftMapper
             dto.QuizId,
             dto.QuizDraftId,
             dto.IsQuiz,
+            dto.ButtonColor,
+            dto.TextColor,
             dto.Topics
             .Select(
                 t => t.AsResponse())

@@ -35,7 +35,7 @@ public sealed class ExhibitionInputModel
     /// <summary>
     /// Gets or sets the font selected in the browser, if any.
     /// </summary>
-    public string FontKey { get; set; } = string.Empty;
+    public string FontKey { get; set; } = "system";
 
     /// <summary>
     /// Gets the four subject slots in display order.

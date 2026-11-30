@@ -42,6 +42,10 @@
         <RadzenFormField Text="Citat (EN)">
             <RadzenTextArea @bind-Value="Model.QuoteEn" Rows="2" />
         </RadzenFormField>
+        <RadzenStack Orientation="Orientation.Horizontal" Gap="1rem" Wrap="FlexWrap.Wrap">
+            <label>Knapfarve <input type="color" @bind="Model.ButtonColor" /></label>
+            <label>Tekstfarve <input type="color" @bind="Model.TextColor" /></label>
+        </RadzenStack>
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Wrap="FlexWrap.Wrap">
             <RadzenButton Text="Annullér" Variant="Variant.Outlined" Click="@(() => Dialog.Close())" />
             <RadzenButton ButtonType="ButtonType.Submit" Text="Gem emne" />

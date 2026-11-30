@@ -68,10 +68,10 @@ public sealed record ExhibitionTopicInputModel
     /// <summary>
     /// Gets or sets the color of the button.
     /// </summary>
-    public string ButtonColor { get; set; } = string.Empty;
+    public string ButtonColor { get; set; } = "#005A54";
 
     /// <summary>
     /// Gets or sets the color of the text.
     /// </summary>
-    public string TextColor { get; set; } = string.Empty;
+    public string TextColor { get; set; } = "#FFFFFF";
 }

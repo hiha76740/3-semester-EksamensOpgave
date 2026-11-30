@@ -31,6 +31,8 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
 /// <param name="IsQuiz">
 /// Whether the subject is configured as a quiz.
 /// </param>
+/// <param name="ButtonColor"></param>
+/// <param name="TextColor"></param>
 /// <param name="TopicDrafts">
 /// The topic drafts in display order.
 /// </param>
@@ -73,6 +75,8 @@ public record SubjectDraftResponse(
     Guid? QuizId,
     Guid? QuizDraftId,
     bool IsQuiz,
+    string ButtonColor,
+    string TextColor,
     List<TopicDraftResponse> TopicDrafts
     )
 {
@@ -121,6 +125,16 @@ public record SubjectDraftResponse(
     /// Whether the subject is configured as a quiz.
     /// </summary>
     public bool IsQuiz { get; init; } = IsQuiz;
+
+    /// <summary>
+    /// The color of the button.
+    /// </summary>
+    public string ButtonColor { get; init; } = ButtonColor;
+
+    /// <summary>
+    /// The color of the button.
+    /// </summary>
+    public string TextColor { get; init; } = TextColor;
 
     /// <summary>
     /// The topic drafts in display order.

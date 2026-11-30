@@ -17,14 +17,39 @@
                 <RadzenFormField Text="Udstillingsnavn (EN)">
                     <RadzenTextBox @bind-Value="Model.ExhibitionNameEn" />
                 </RadzenFormField>
-                <RadzenFieldset Text="Temabillede *">
+                <RadzenFieldset Text="Tema">
                     <RadzenStack Gap="0.5rem">
+                        <RadzenFormField Text="Skrifttype">
+                            <RadzenDropDown TValue="string" Data="@fontOptions"
+                                            TextProperty="@nameof(FontOption.Name)" ValueProperty="@nameof(FontOption.Key)"
+                                            @bind-Value="Model.FontKey" AllowFiltering="true"
+                                            FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive"
+                                            Placeholder="Vælg skrifttype" aria-label="Skrifttype" Style="width: 100%;">
+                                <Template Context="option">
+                                    @{
+                                        var font = (FontOption)option;
+                                    }
+                                    <span style="@($"font-family: {font.CssFamily}")">@font.Name</span>
+                                </Template>
+                            </RadzenDropDown>
+                            <RadzenText Style="@FontPreviewStyle" Text="Sådan ser skrifttypen ud – ÆØÅ 123" />
+                        </RadzenFormField>
+                        <RadzenText Text="Maskotbillede" />
                         <InputFile OnChange="SelectMascot" accept=".png,.jpg,.jpeg"
                                    aria-label="Vælg maskot billede" />
                         <RadzenText Text="PNG eller JPG, maks. 5 MB." />
+                        @if (HasMascotImage)
+                        {
+                            <RadzenText Text="Maskotbillede er allerede gemt." />
+                        }
+                        <RadzenText Text="Rammebillede" />
                         <InputFile OnChange="SelectFrame" accept=".png,.jpg,.jpeg"
                                    aria-label="Vælg ramme billede" />
                         <RadzenText Text="PNG eller JPG, maks. 5 MB." />
+                        @if (HasFrameImage)
+                        {
+                            <RadzenText Text="Rammebillede er allerede gemt." />
+                        }
                         @if (mascotError != null)
                         {
                             <RadzenAlert AlertStyle="AlertStyle.Warning" AllowClose="false">@mascotError</RadzenAlert>
@@ -54,12 +79,16 @@
             {
                 <RadzenText TextStyle="TextStyle.H2" Text="@Model.ExhibitionName" />
                 <RadzenText Text="@Model.ExhibitionNameEn" />
+                <RadzenText Text="@($"Skrifttype: {Model.FontKey}")" />
+                <RadzenText Text="@(HasMascotImage ? "Maskotbillede er gemt." : "Maskotbillede mangler.")" />
+                <RadzenText Text="@(HasFrameImage ? "Rammebillede er gemt." : "Rammebillede mangler.")" />
                 @foreach (var subject in Model.Subjects)
                 {
                     <RadzenFieldset Text="@subject.Title">
                         <RadzenText Text="@subject.TitleEn" />
                         <RadzenText Text="@subject.Description" />
                         <RadzenText Text="@subject.DescriptionEn" />
+                        <RadzenText Text="@($"Knapfarve: {subject.ButtonColor} · Tekstfarve: {subject.TextColor}")" />
                         @if (subject.IsQuiz)
                         {
                             <RadzenText Text="Quiz" />
@@ -69,6 +98,7 @@
                             @foreach (var topic in subject.Topics)
                             {
                                 <RadzenText Text="@topic.Title" />
+                                <RadzenText Text="@($"Knapfarve: {topic.ButtonColor} · Tekstfarve: {topic.TextColor}")" />
                             }
                         }
                     </RadzenFieldset>
@@ -126,6 +156,12 @@
     public bool CanPublish { get; set; }
 
     [Parameter]
+    public bool HasMascotImage { get; set; }
+
+    [Parameter]
+    public bool HasFrameImage { get; set; }
+
+    [Parameter]
     public bool AutoSaveQuizChanges { get; set; }
 
     private Task SaveQuizChangesAsync()
@@ -138,12 +174,43 @@
         return Task.CompletedTask;
     }
 
+    private sealed record FontOption(string Key, string Name, string CssFamily);
+
+    private readonly List<FontOption> fontOptions =
+    [
+        new("system", "Systemets skrifttype", "system-ui, sans-serif"),
+        new("Aptos", "Aptos", "Aptos, Calibri, sans-serif"),
+        new("Arial", "Arial", "Arial, sans-serif"),
+        new("Calibri", "Calibri", "Calibri, Arial, sans-serif"),
+        new("Cambria", "Cambria", "Cambria, Georgia, serif"),
+        new("Comic Sans MS", "Comic Sans MS", "'Comic Sans MS', cursive"),
+        new("Courier New", "Courier New", "'Courier New', monospace"),
+        new("Georgia", "Georgia", "Georgia, serif"),
+        new("Segoe UI", "Segoe UI", "'Segoe UI', system-ui, sans-serif"),
+        new("Tahoma", "Tahoma", "Tahoma, sans-serif"),
+        new("Times New Roman", "Times New Roman", "'Times New Roman', serif"),
+        new("Trebuchet MS", "Trebuchet MS", "'Trebuchet MS', sans-serif"),
+        new("Verdana", "Verdana", "Verdana, sans-serif")
+    ];
+
+    private string FontPreviewStyle =>
+        $"font-family: {fontOptions.Find(font => font.Key == Model.FontKey)?.CssFamily ?? "system-ui, sans-serif"}";
+
     private bool[] expandedSubjects = [];
     private string? mascotError;
     private string? frameError;
 
     protected override void OnInitialized()
     {
+        if (string.IsNullOrWhiteSpace(Model.FontKey))
+        {
+            Model.FontKey = "system";
+        }
+        else if (!fontOptions.Exists(font => font.Key == Model.FontKey))
+        {
+            fontOptions.Add(new FontOption(Model.FontKey, Model.FontKey, "system-ui, sans-serif"));
+        }
+
         expandedSubjects = new bool[Model.Subjects.Count];
         if (expandedSubjects.Length > 0)
         {
