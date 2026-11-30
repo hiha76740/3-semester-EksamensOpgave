@@ -1,31 +1,35 @@
-<RadzenStack class="hero">
-    <RadzenImage class="mascot"
-         Path="@(MascotUrl ?? "logo.png")"
-         AlternateText="Udstillingens maskot" />
+<RadzenRow AlignItems="AlignItems.Center" Gap="1.5rem">
+    <RadzenColumn Size="4">
+        <RadzenImage class="mascot"
+                     Path="@(MascotUrl ?? "logo.png")"
+                     AlternateText="Udstillingens maskot" />
+    </RadzenColumn>
 
-    <RadzenStack class="stack">
-        <RadzenCard class="panel">
-            <RadzenText TextStyle="TextStyle.H1">@Exhibition.Title</RadzenText>
-            <RadzenText>Vil du med på opdagelse?</RadzenText>
-        </RadzenCard>
+    <RadzenColumn Size="8">
+        <RadzenStack Gap="1rem">
+            <RadzenCard class="panel">
+                <RadzenText TextStyle="TextStyle.H1">@Exhibition.Title</RadzenText>
+                <RadzenText>Vil du med på opdagelse?</RadzenText>
+            </RadzenCard>
 
-        <nav class="grid">
-            @foreach (var item in Exhibition.Subjects)
-            {
-                <RadzenButton class="tile"
-                        Style="@($"background: {item.ButtonColor}; color: {item.TextColor}")"
-                        Click="() => OpenSubject.InvokeAsync(item)" Text="@item.Title" />
-            }
+            <nav class="grid">
+                @foreach (var item in Exhibition.Subjects)
+                {
+                    <RadzenButton class="tile"
+                                  Style="@($"background: {item.ButtonColor}; color: {item.TextColor}")"
+                                  Click="() => OpenSubject.InvokeAsync(item)" Text="@item.Title" />
+                }
 
-            @foreach (var quiz in Quizzes)
-            {
-                <RadzenButton class="tile"
-                        Style="background: #a84d13"
-                        Click="() => OpenQuiz.InvokeAsync(quiz)" Text="@quiz.Title" />
-            }
-        </nav>
-    </RadzenStack>
-</RadzenStack>
+                @foreach (var quiz in Quizzes)
+                {
+                    <RadzenButton class="tile"
+                                  Style="background: #a84d13"
+                                  Click="() => OpenQuiz.InvokeAsync(quiz)" Text="@quiz.Title" />
+                }
+            </nav>
+        </RadzenStack>
+    </RadzenColumn>
+</RadzenRow>
 
 @code {
     [Parameter]
