@@ -32,6 +32,20 @@ public class ImageService(HttpClient httpClient) : IImageService
         return (response.StatusCode, inUse);
     }
 
+    async Task<string> IImageService.GetUrlAsync(Guid id)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, $"{_baseUrl}/{id:D}");
+        request.SetBrowserRequestCredentials(BrowserRequestCredentials.Include);
+
+        using var response = await httpClient.SendAsync(request);
+        response.EnsureSuccessStatusCode();
+
+        var image = await response.Content.ReadFromJsonAsync<ImageUrlResponse>()
+            ?? throw new System.Text.Json.JsonException("The image response was empty.");
+
+        return new Uri(httpClient.BaseAddress!, image.Url).AbsoluteUri;
+    }
+
     async Task<IReadOnlyList<ImageResponse>> IImageService.GetAllAsync()
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, $"{_baseUrl}");

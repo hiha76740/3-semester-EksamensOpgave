@@ -6,13 +6,7 @@
 @inject IImageService Images
 @inject IStatisticsService Statistics
 
-<div class="kiosk @(frameUrl != null ? "kiosk-has-frame" : string.Empty)" style="@ExhibitionFontStyle">
-    @if (frameUrl != null)
-    {
-        <RadzenImage class="kiosk-frame" Path="@frameUrl" AlternateText="" aria-hidden="true" />
-    }
-
-    <main aria-live="polite" lang="@(english ? "en" : "da")">
+<KioskScreen FrameUrl="@frameUrl" FontKey="@exhibition?.FontKey" English="english">
 
         @if (Demo)
         {
@@ -70,18 +64,9 @@
         }
         @if (exhibition != null && view != "list")
         {
-            <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center"
-                         Gap="1rem" class="kiosk-navigation">
-                <RadzenButton Text="Dansk" Click="@(() => english = false)"
-                              Variant="@(english ? Variant.Outlined : Variant.Filled)" aria-pressed="@(!english ? "true" : "false")" />
-                <RadzenButton Text="English" Click="@(() => english = true)"
-                              Variant="@(english ? Variant.Filled : Variant.Outlined)" aria-pressed="@(english ? "true" : "false")" />
-            </RadzenStack>
+            <KioskLanguagePicker @bind-English="english" />
         }
-    </main>
-
-    <footer>VidensVejen · Økolariet</footer>
-</div>
+</KioskScreen>
 
 @code {
     [SupplyParameterFromQuery(Name = "demo")]
@@ -128,31 +113,6 @@
     }
     private string? mascotUrl;
     private string? frameUrl;
-
-    private string ExhibitionFontStyle
-    {
-        get
-        {
-            var fontFamily = exhibition?.FontKey?.Trim().ToLowerInvariant() switch
-            {
-                "aptos" => "Aptos, Calibri, sans-serif",
-                "arial" => "Arial, sans-serif",
-                "calibri" => "Calibri, Arial, sans-serif",
-                "cambria" => "Cambria, Georgia, serif",
-                "comic sans ms" => "'Comic Sans MS', cursive",
-                "courier new" => "'Courier New', monospace",
-                "georgia" => "Georgia, serif",
-                "segoe ui" => "'Segoe UI', system-ui, sans-serif",
-                "tahoma" => "Tahoma, sans-serif",
-                "times new roman" => "'Times New Roman', serif",
-                "trebuchet ms" => "'Trebuchet MS', sans-serif",
-                "verdana" => "Verdana, sans-serif",
-                _ => "system-ui, sans-serif"
-            };
-
-            return $"--kiosk-font-family: {fontFamily};";
-        }
-    }
 
     protected override Task OnInitializedAsync()
         => Run(Load);

@@ -35,6 +35,7 @@
 
 
     <ItemGroup>
+        <ProjectReference Include="..\..\src\Shared\VidensVejen.KioskUiLib\VidensVejen.KioskUiLib.csproj" />
         <ProjectReference Include="..\..\src\VidensVejen.Kiosk.Web\VidensVejen.Kiosk.Web.csproj" />
     </ItemGroup>
 

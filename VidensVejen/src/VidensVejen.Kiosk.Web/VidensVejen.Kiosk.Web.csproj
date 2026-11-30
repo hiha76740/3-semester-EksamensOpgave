@@ -20,7 +20,9 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\..\VidensVejen.KioskUiLib\VidensVejen.KioskUiLib.csproj" />
         <ProjectReference Include="..\Shared\VidensVejen.ContractsLib\VidensVejen.ContractsLib.csproj" />
+        <ProjectReference Include="..\Shared\VidensVejen.KioskUiLib\VidensVejen.KioskUiLib.csproj" />
     </ItemGroup>
 
     <ItemGroup>

@@ -37,6 +37,7 @@
   <Folder Name="/src/Shared/">
     <Project Path="src/Shared/VidensVejen.BuildingBlocksLib/VidensVejen.BuildingBlocksLib.csproj" />
     <Project Path="src/Shared/VidensVejen.ContractsLib/VidensVejen.ContractsLib.csproj" />
+    <Project Path="src/Shared/VidensVejen.KioskUiLib/VidensVejen.KioskUiLib.csproj" />
     <Project Path="src/Shared/VidensVejen.SharedKernelLib/VidensVejen.SharedKernelLib.csproj" />
   </Folder>
   <Folder Name="/src/StatisticsService/">

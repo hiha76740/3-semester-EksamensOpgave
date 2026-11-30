@@ -13,5 +13,4 @@ global using VidensVejen.ContractsLib.Responses.StatisticsService;
 global using VidensVejen.Kiosk.Web.Controls.Games;
 global using VidensVejen.Kiosk.Web.Controls.Exhibitions;
 global using VidensVejen.Kiosk.Web.ServicesInterfaces;
-global using VidensVejen.Kiosk.Web.Helpers;
 global using Home = VidensVejen.Kiosk.Web.Pages.Home;

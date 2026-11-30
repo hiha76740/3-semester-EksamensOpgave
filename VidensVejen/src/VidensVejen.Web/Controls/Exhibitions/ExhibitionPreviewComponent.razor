@@ -1,0 +1,105 @@
+@inject IImageService Images
+@inject IQuizService Quizzes
+
+@if (exhibition == null)
+{
+    <RadzenText role="status" Text="Indlæser forhåndsvisning …" />
+}
+else
+{
+    @if (previewIncomplete)
+    {
+        <RadzenAlert AlertStyle="AlertStyle.Warning" AllowClose="false">
+            Nogle billeder eller quizzer kunne ikke hentes til forhåndsvisningen.
+        </RadzenAlert>
+    }
+
+    <KioskScreen FrameUrl="@frameUrl" FontKey="@exhibition.FontKey" English="english" Preview="true">
+        <KioskExhibitionMenu Exhibition="exhibition" MascotUrl="@mascotUrl" Quizzes="quizzes" English="english" />
+        <KioskLanguagePicker @bind-English="english" />
+    </KioskScreen>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public ExhibitionInputModel Model { get; set; } = default!;
+
+    [Parameter]
+    public Guid ExhibitionId { get; set; }
+
+    [Parameter]
+    public Guid? MascotImageId { get; set; }
+
+    [Parameter]
+    public Guid? FrameImageId { get; set; }
+
+    private ExhibitionResponse? exhibition;
+    private IReadOnlyList<QuizResponse> quizzes = [];
+    private string? mascotUrl;
+    private string? frameUrl;
+    private bool english;
+    private bool previewIncomplete;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var subjects = Model.Subjects.Select(subject => new SubjectResponse(
+            Guid.Empty,
+            subject.Slug ?? string.Empty,
+            subject.Title,
+            subject.TitleEn,
+            subject.Description,
+            subject.DescriptionEn,
+            subject.QuizId,
+            subject.ButtonColor,
+            subject.TextColor,
+            [])).ToArray();
+
+        mascotUrl = await GetPreviewImageAsync(Model.MascotFile, MascotImageId);
+        frameUrl = await GetPreviewImageAsync(Model.FrameFile, FrameImageId);
+
+        if (ExhibitionId != Guid.Empty)
+        {
+            try
+            {
+                quizzes = await Quizzes.GetPublishedForExhibitionAsync(ExhibitionId);
+            }
+            catch (Exception exception) when (exception is HttpRequestException or JsonException or OperationCanceledException)
+            {
+                previewIncomplete = true;
+            }
+        }
+
+        exhibition = new ExhibitionResponse(ExhibitionId, Model.ExhibitionName, Model.ExhibitionNameEn,
+            MascotImageId.GetValueOrDefault(), FrameImageId.GetValueOrDefault(), Model.FontKey, subjects, []);
+    }
+
+    private async Task<string?> GetPreviewImageAsync(IBrowserFile? file, Guid? savedId)
+    {
+        try
+        {
+            if (file != null)
+            {
+                await using var stream = file.OpenReadStream(ExhibitionInputModel.MaxThemeFileSize);
+                using var buffer = new MemoryStream();
+                await stream.CopyToAsync(buffer);
+                var contentType = Path.GetExtension(file.Name).Equals(".png", StringComparison.OrdinalIgnoreCase)
+                    ? "image/png"
+                    : "image/jpeg";
+
+                return $"data:{contentType};base64,{Convert.ToBase64String(buffer.ToArray())}";
+            }
+
+            if (savedId is Guid id && id != Guid.Empty)
+            {
+                return await Images.GetUrlAsync(id);
+            }
+        }
+        catch (Exception exception) when (exception is HttpRequestException or IOException or JsonException
+            or InvalidOperationException or OperationCanceledException)
+        {
+            previewIncomplete = true;
+        }
+
+        return null;
+    }
+}

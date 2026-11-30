@@ -1,0 +1,53 @@
+<div class="exhibition-menu">
+    <div class="mascot-slot">
+        @if (!string.IsNullOrWhiteSpace(MascotUrl))
+        {
+            <RadzenImage class="mascot"
+                         Path="@(MascotUrl)"
+                         AlternateText="@KioskLanguage.Text(English, "Udstillingens maskot", "Exhibition mascot")" />
+        }
+    </div>
+
+    <RadzenStack class="exhibition-actions" Gap="1rem">
+        <RadzenCard class="panel">
+            <RadzenText TextStyle="TextStyle.H1">@KioskLanguage.Text(English, Exhibition.Title, Exhibition.TitleEn)</RadzenText>
+            <RadzenText>@KioskLanguage.Text(English, "Vil du med på opdagelse?", "Ready to explore?")</RadzenText>
+        </RadzenCard>
+
+        <nav class="grid">
+            @foreach (var item in Exhibition.Subjects)
+            {
+                <RadzenButton class="tile"
+                              Style="@($"background: {item.ButtonColor}; color: {item.TextColor}")"
+                              Click="() => OpenSubject.InvokeAsync(item)" Text="@KioskLanguage.Text(English, item.Title, item.TitleEn)" />
+            }
+
+            @foreach (var quiz in Quizzes)
+            {
+                <RadzenButton class="tile"
+                              Style="background: #a84d13"
+                              Click="() => OpenQuiz.InvokeAsync(quiz)" Text="@KioskLanguage.Text(English, quiz.Title, quiz.TitleEn)" />
+            }
+        </nav>
+    </RadzenStack>
+</div>
+
+@code {
+    [Parameter]
+    public bool English { get; set; }
+
+    [Parameter]
+    public ExhibitionResponse Exhibition { get; set; } = default!;
+
+    [Parameter]
+    public string? MascotUrl { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<QuizResponse> Quizzes { get; set; } = [];
+
+    [Parameter]
+    public EventCallback<SubjectResponse> OpenSubject { get; set; }
+
+    [Parameter]
+    public EventCallback<QuizResponse> OpenQuiz { get; set; }
+}

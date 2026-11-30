@@ -13,7 +13,7 @@
 else if (_model != null)
 {
     <ExhibitionFormComponent @key="_model" Model="_model" ExhibitionId="@(_sourceExhibitionId ?? _draftId.GetValueOrDefault())" CanEditQuiz="@(_canEditExhibition && _canEditQuiz)" SubmitCallback="Create" SubmitButtonText="Publicér"
-                             SaveDraftCallback="SaveDraftAsync" CanSaveDraft="_canEditExhibition"
+                             SaveDraftCallback="SaveDraftAsync" PreviewCallback="OpenPreviewAsync" CanSaveDraft="_canEditExhibition"
                              CanPublish="_canPublishExhibition" IsBusy="_isBusy" AutoSaveQuizChanges="@_draftId.HasValue"
                              HasMascotImage="@_uploadedMascotId.HasValue" HasFrameImage="@_uploadedFrameId.HasValue"
                              Error="@_error" Message="@_message" />
@@ -279,6 +279,19 @@ else
         {
             return null;
         }
+    }
+
+    private async Task OpenPreviewAsync(ExhibitionInputModel input)
+    {
+        await Dialog.OpenAsync<ExhibitionPreviewComponent>("Kiosk · forhåndsvisning",
+            new Dictionary<string, object?>
+            {
+                [nameof(ExhibitionPreviewComponent.Model)] = input,
+                [nameof(ExhibitionPreviewComponent.ExhibitionId)] = _sourceExhibitionId ?? _draftId ?? Guid.Empty,
+                [nameof(ExhibitionPreviewComponent.MascotImageId)] = _uploadedMascotId,
+                [nameof(ExhibitionPreviewComponent.FrameImageId)] = _uploadedFrameId
+            },
+            new DialogOptions { Width = "min(96vw, 1500px)" });
     }
 
     private async Task SaveDraftAsync(ExhibitionInputModel input)

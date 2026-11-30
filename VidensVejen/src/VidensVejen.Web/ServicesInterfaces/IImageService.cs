@@ -19,6 +19,9 @@ public interface IImageService
     Task<ImageIdResponse> UploadImage(IBrowserFile file, long maxFileSize);
 
 
+    /// <summary>Gets the display URL for a saved image.</summary>
+    Task<string> GetUrlAsync(Guid id);
+
     /// <summary>Gets the images available in the media library.</summary>
     /// <returns>The registered images and their display URLs.</returns>
     Task<IReadOnlyList<ImageResponse>> GetAllAsync();

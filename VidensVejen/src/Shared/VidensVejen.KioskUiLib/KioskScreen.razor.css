@@ -24,7 +24,7 @@
         pointer-events: none;
     }
 
-    .kiosk ::deep main {
+    .kiosk main {
         display: grid;
         align-content: safe center;
         flex: 1;
@@ -34,18 +34,12 @@
         padding: 40px 5%;
     }
 
-    .kiosk.kiosk-has-frame ::deep main {
+    .kiosk.kiosk-has-frame main {
         padding-top: clamp(64px, 16vh, 200px);
     }
 
     .kiosk ::deep .kiosk-navigation {
         margin-top: 1.5rem;
-    }
-
-    .kiosk ::deep .rz-text,
-    .kiosk ::deep .rz-button,
-    .kiosk ::deep .rz-button-text {
-        font-family: var(--kiosk-font-family, system-ui, sans-serif);
     }
 
     .kiosk ::deep h1 {
@@ -101,7 +95,7 @@
     }
 
 @media (min-width: 1100px) {
-    .kiosk ::deep .exhibition-menu > .mascot {
+    .kiosk ::deep .exhibition-menu > .mascot-slot .mascot {
         transform: scale(1.45);
         transform-origin: right center;
     }
@@ -147,7 +141,7 @@
     color: #71351e
 }
 
-.kiosk ::deep footer {
+.kiosk footer {
     text-align: center;
     padding: 20px;
     font-size: 14px
@@ -166,7 +160,17 @@
         max-height: 220px
     }
 
-    .kiosk ::deep main {
+    .kiosk main {
         padding: 20px
     }
+}
+
+.kiosk-preview {
+    min-height: 65vh;
+}
+
+.kiosk ::deep .rz-text,
+.kiosk ::deep .rz-button,
+.kiosk ::deep .rz-button-text {
+    font-family: var(--kiosk-font-family, system-ui, sans-serif);
 }

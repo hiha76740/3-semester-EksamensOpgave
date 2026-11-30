@@ -1,0 +1,55 @@
+<div class="kiosk @(FrameUrl != null ? "kiosk-has-frame" : string.Empty) @(Preview ? "kiosk-preview" : string.Empty)"
+     style="@FontStyle">
+    @if (FrameUrl != null)
+    {
+        <RadzenImage class="kiosk-frame" Path="@FrameUrl" AlternateText="" aria-hidden="true" />
+    }
+
+    <main aria-live="polite" lang="@(English ? "en" : "da")">
+        @ChildContent
+    </main>
+
+    <footer>VidensVejen · Økolariet</footer>
+</div>
+
+@code {
+    [Parameter]
+    public string? FrameUrl { get; set; }
+
+    [Parameter]
+    public string? FontKey { get; set; }
+
+    [Parameter]
+    public bool English { get; set; }
+
+    [Parameter]
+    public bool Preview { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    private string FontStyle
+    {
+        get
+        {
+            var font = FontKey?.Trim().ToLowerInvariant() switch
+            {
+                "aptos" => "Aptos, Calibri, sans-serif",
+                "arial" => "Arial, sans-serif",
+                "calibri" => "Calibri, Arial, sans-serif",
+                "cambria" => "Cambria, Georgia, serif",
+                "comic sans ms" => "'Comic Sans MS', cursive",
+                "courier new" => "'Courier New', monospace",
+                "georgia" => "Georgia, serif",
+                "segoe ui" => "'Segoe UI', system-ui, sans-serif",
+                "tahoma" => "Tahoma, sans-serif",
+                "times new roman" => "'Times New Roman', serif",
+                "trebuchet ms" => "'Trebuchet MS', sans-serif",
+                "verdana" => "Verdana, sans-serif",
+                _ => "system-ui, sans-serif"
+            };
+
+            return $"--kiosk-font-family: {font};";
+        }
+    }
+}
