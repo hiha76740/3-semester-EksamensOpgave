@@ -6,7 +6,7 @@ using VidensVejen.BuildingBlocksLib.Messaging.Publisher;
 using VidensVejen.BuildingBlocksLib.UnitOfWork;
 using VidensVejen.ContractsLib.Events;
 
-namespace ExhibitionService.ApplicationLib.Tests;
+namespace ExhibitionService.ApplicationLib.Tests.Exhibitions;
 
 public class PublishOutboxMessageTests
 {

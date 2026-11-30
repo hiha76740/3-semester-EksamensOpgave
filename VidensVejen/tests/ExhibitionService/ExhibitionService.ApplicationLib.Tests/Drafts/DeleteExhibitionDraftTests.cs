@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using VidensVejen.SharedKernelLib.Exceptions;
 
-namespace ExhibitionService.ApplicationLib.Tests;
+namespace ExhibitionService.ApplicationLib.Tests.Drafts;
 
 
 public class DeleteExhibitionDraftTests
