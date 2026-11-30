@@ -1,5 +1,3 @@
-using System.Net.Http;
-
 namespace VidensVejen.Web.Tests.Layout;
 
 public class InactivityDialogTests : BunitContext

@@ -1,6 +1,3 @@
-using VidensVejen.ContractsLib.Responses.AuthService;
-using VidensVejen.Web.Authentication;
-
 namespace VidensVejen.Web.Tests.Users;
 
 public class UserProfileComponentTests : BunitContext

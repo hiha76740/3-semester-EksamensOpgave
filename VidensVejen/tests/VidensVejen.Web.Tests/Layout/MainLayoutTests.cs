@@ -1,8 +1,3 @@
-using System.Net;
-using System.Net.Http;
-using VidensVejen.ContractsLib.Responses.AuthService;
-using VidensVejen.Web.Authentication;
-
 namespace VidensVejen.Web.Tests.Layout;
 
 public class MainLayoutTests : BunitContext
