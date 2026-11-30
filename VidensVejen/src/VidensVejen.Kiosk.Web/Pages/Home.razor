@@ -5,26 +5,12 @@
 @inject IGameService Games
 @inject IImageService Images
 @inject IStatisticsService Statistics
-@inject NavigationManager Nav
 
 <div class="kiosk">
-    <header>
-        <RadzenImage Path="@(Nav.ToAbsoluteUri("logo.png").AbsoluteUri)"
-             AlternateText="Økolariet" />
-
-        <nav>
-            @if (view != "list" && view != "home")
-            {
-                <RadzenButton Disabled="@busy" Click="Back" Text="← Tilbage" />
-                <RadzenButton Disabled="@busy" Click="ResetView" Text="Hjem" />
-            }
-
-            @if (view == "home" && !Demo)
-            {
-                <RadzenButton Click="Back" Text="Vælg udstilling" />
-            }
-        </nav>
-    </header>
+    @if (frameUrl != null)
+    {
+        <RadzenImage class="kiosk-frame" Path="@frameUrl" AlternateText="" aria-hidden="true" />
+    }
 
     <main aria-live="polite">
 
@@ -74,6 +60,14 @@
                                  Busy="busy" Retry="StartQuizAsync" GoHome="ResetView" />
         }
 
+        @if (view != "list" && view != "home")
+        {
+            <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center"
+                         Wrap="FlexWrap.Wrap" Gap="1rem" class="kiosk-navigation">
+                <RadzenButton Disabled="@busy" Click="Back" Text="← Tilbage" />
+                <RadzenButton Disabled="@busy" Click="ResetView" Text="Hjem" />
+            </RadzenStack>
+        }
     </main>
 
     <footer>VidensVejen · Økolariet</footer>
@@ -103,6 +97,7 @@
     private int selected = -1;
     private string averageText = "";
     private string? mascotUrl;
+    private string? frameUrl;
 
     protected override Task OnInitializedAsync()
         => Run(Load);
@@ -141,6 +136,7 @@
             var data = await Exhibitions.GetDemoAsync();
             exhibition = data.Exhibition;
             mascotUrl = null;
+            frameUrl = null;
             quizzes = [data.Quiz];
             ResetView();
         }
@@ -155,23 +151,30 @@
     {
         var loadedExhibition = await Exhibitions.GetAsync(id);
         var loadedQuizzes = await Games.GetQuizzesAsync(id);
-        mascotUrl = null;
-        if (loadedExhibition.MascotImageId != Guid.Empty)
-        {
-            try
-            {
-                mascotUrl = await Images.GetUrlAsync(loadedExhibition.MascotImageId);
-            }
-            catch (Exception exception) when (exception is HttpRequestException or System.Text.Json.JsonException
-                or OperationCanceledException)
-            {
-                // The exhibition is still available if its mascot cannot be loaded.
-            }
-        }
+        mascotUrl = await GetImageUrlAsync(loadedExhibition.MascotImageId);
+        frameUrl = await GetImageUrlAsync(loadedExhibition.FrameImageId);
 
         exhibition = loadedExhibition;
         quizzes = loadedQuizzes;
         ResetView();
+    }
+
+    private async Task<string?> GetImageUrlAsync(Guid imageId)
+    {
+        if (imageId == Guid.Empty)
+        {
+            return null;
+        }
+
+        try
+        {
+            return await Images.GetUrlAsync(imageId);
+        }
+        catch (Exception exception) when (exception is HttpRequestException or System.Text.Json.JsonException
+            or OperationCanceledException)
+        {
+            return null;
+        }
     }
 
     private void ResetView()
@@ -189,7 +192,6 @@
             "topic" => "subject",
             "question" => "intro",
             "result" => "intro",
-            "home" => Demo ? "home" : "list",
             _ => "home"
         };
     }
