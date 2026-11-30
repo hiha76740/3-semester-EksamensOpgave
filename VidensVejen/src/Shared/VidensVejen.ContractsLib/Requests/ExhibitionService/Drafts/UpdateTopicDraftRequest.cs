@@ -39,8 +39,12 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts;
 /// <param name="QuoteEn">
 /// The mascot quote in English. This can be null.
 /// </param>
-/// <param name="ButtonColor"></param>
-/// <param name="TextColor"></param>
+/// <param name="ButtonColor">
+/// The color of the button.
+/// </param>
+/// <param name="TextColor">
+/// The color of the text.
+/// </param>
 /// <example>
 /// {
 ///     "title": "Forebyggelse",
@@ -134,12 +138,12 @@ public record UpdateTopicDraftRequest(
     public string? QuoteEn { get; init; } = QuoteEn;
 
     /// <summary>
-    /// 
+    /// The color of the button.
     /// </summary>
     public string ButtonColor { get; init; } = ButtonColor;
 
     /// <summary>
-    /// 
+    /// The color of the text.
     /// </summary>
     public string TextColor { get; init; } = TextColor;
 
