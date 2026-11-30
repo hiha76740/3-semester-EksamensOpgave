@@ -1,46 +1,51 @@
-@{ var questions = Quiz.Questions; }
+@{
+    var questions = Quiz.Questions;
+}
 
 @if (questions.Count == 0)
 {
-    <RadzenText>Quizzen har ingen spørgsmål.</RadzenText>
+    <RadzenText>@KioskLanguage.Text(English, "Quizzen har ingen spørgsmål.", "This quiz has no questions.")</RadzenText>
 }
 else
 {
     var question = questions[Index];
 
-    <RadzenText TextStyle="TextStyle.H1">@Quiz.Title</RadzenText>
+    <RadzenText TextStyle="TextStyle.H1">@KioskLanguage.Text(English, Quiz.Title, Quiz.TitleEn)</RadzenText>
 
-    <RadzenText>Spørgsmål @(Index + 1) af @questions.Count</RadzenText>
+    <RadzenText>@KioskLanguage.Text(English, $"Spørgsmål {Index + 1} af {questions.Count}", $"Question {Index + 1} of {questions.Count}")</RadzenText>
 
-    <RadzenProgressBar Max="@questions.Count" Value="@(Index + (Answer != null ? 1 : 0))" ShowValue="false" aria-label="Quizfremskridt" />
+    <RadzenProgressBar Max="@questions.Count" Value="@(Index + (Answer != null ? 1 : 0))" ShowValue="false" aria-label="@KioskLanguage.Text(English, "Quizfremskridt", "Quiz progress")" />
 
     <RadzenCard class="panel stack">
-        <RadzenText TextStyle="TextStyle.H2">@question.Text</RadzenText>
+        <RadzenText TextStyle="TextStyle.H2">@KioskLanguage.Text(English, question.Text, question.TextEn)</RadzenText>
 
         @foreach (var choice in question.Choices)
         {
             <RadzenButton class="@ChoiceClass(choice)"
-                    Disabled="@(Busy || Answer != null)"
-                    Click="() => Submit.InvokeAsync(new AnswerQuestionRequest(question.Id, choice.Index))" Text="@choice.Text" />
+                          Disabled="@(Busy || Answer != null)"
+                          Click="() => Submit.InvokeAsync(new AnswerQuestionRequest(question.Id, choice.Index))" Text="@KioskLanguage.Text(English, choice.Text, choice.TextEn)" />
         }
 
         @if (Answer != null)
         {
-            <RadzenText TextStyle="TextStyle.H2">@(Answer.IsCorrect ? "Rigtigt!" : "Ikke helt!")</RadzenText>
-            <RadzenText>@Answer.Feedback</RadzenText>
+            <RadzenText TextStyle="TextStyle.H2">@(Answer.IsCorrect ? KioskLanguage.Text(English, "Rigtigt!", "Correct!") : KioskLanguage.Text(English, "Ikke helt!", "Not quite!"))</RadzenText>
+            <RadzenText>@KioskLanguage.Text(English, Answer.Feedback, Answer.FeedbackEn)</RadzenText>
 
             @if (!Answer.IsCorrect)
             {
-                <RadzenText>Rigtigt svar: @Answer.CorrectAnswer</RadzenText>
+                <RadzenText>@KioskLanguage.Text(English, "Rigtigt svar:", "Correct answer:") @KioskLanguage.Text(English, Answer.CorrectAnswer, Answer.CorrectAnswerEn)</RadzenText>
             }
 
             <RadzenButton Disabled="@Busy"
-                    Click="() => Next.InvokeAsync()" Text="@(Index + 1 == questions.Count ? "Se resultat" : "Næste spørgsmål")" />
+                          Click="() => Next.InvokeAsync()" Text="@(Index + 1 == questions.Count ? KioskLanguage.Text(English, "Se resultat", "See result") : KioskLanguage.Text(English, "Næste spørgsmål", "Next question"))" />
         }
     </RadzenCard>
 }
 
 @code {
+    [Parameter]
+    public bool English { get; set; }
+
     [Parameter]
     public PlayQuizResponse Quiz { get; set; } = default!;
 

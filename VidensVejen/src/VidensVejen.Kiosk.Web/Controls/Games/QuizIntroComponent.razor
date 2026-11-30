@@ -1,12 +1,15 @@
 <RadzenCard class="panel stack">
-    <RadzenText TextStyle="TextStyle.H1">@Quiz.Title</RadzenText>
-    <RadzenText>@Quiz.Instruction</RadzenText>
+    <RadzenText TextStyle="TextStyle.H1">@KioskLanguage.Text(English, Quiz.Title, Quiz.TitleEn)</RadzenText>
+    <RadzenText>@KioskLanguage.Text(English, Quiz.Instruction, Quiz.InstructionEn)</RadzenText>
 
     <RadzenButton Disabled="@Busy"
-            Click="() => Start.InvokeAsync()" Text="Start quiz" />
+                  Click="() => Start.InvokeAsync()" Text="Start quiz" />
 </RadzenCard>
 
 @code {
+    [Parameter]
+    public bool English { get; set; }
+
     [Parameter]
     public QuizResponse Quiz { get; set; } = default!;
 

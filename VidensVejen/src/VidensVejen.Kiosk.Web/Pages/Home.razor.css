@@ -34,6 +34,10 @@
         padding: 40px 5%;
     }
 
+    .kiosk.kiosk-has-frame ::deep main {
+        padding-top: clamp(64px, 16vh, 200px);
+    }
+
     .kiosk ::deep .kiosk-navigation {
         margin-top: 1.5rem;
     }

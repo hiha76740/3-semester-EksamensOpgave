@@ -6,27 +6,27 @@
 @inject IImageService Images
 @inject IStatisticsService Statistics
 
-<div class="kiosk">
+<div class="kiosk @(frameUrl != null ? "kiosk-has-frame" : string.Empty)">
     @if (frameUrl != null)
     {
         <RadzenImage class="kiosk-frame" Path="@frameUrl" AlternateText="" aria-hidden="true" />
     }
 
-    <main aria-live="polite">
+    <main aria-live="polite" lang="@(english ? "en" : "da")">
 
         @if (Demo)
         {
-            <RadzenText>Demotilstand – lokale eksempeldata</RadzenText>
+            <RadzenText>@KioskLanguage.Text(english, "Demotilstand – lokale eksempeldata", "Demo mode – local sample data")</RadzenText>
         }
 
         @if (busy)
         {
-            <RadzenText role="status" Text="Indlæser..." />
+            <RadzenText role="status" Text="@KioskLanguage.Text(english, "Indlæser ...", "Loading ...")" />
         }
 
         @if (!string.IsNullOrEmpty(error))
         {
-            <RadzenAlert AlertStyle="AlertStyle.Danger" AllowClose="false">@error</RadzenAlert>
+            <RadzenAlert AlertStyle="AlertStyle.Danger" AllowClose="false">@KioskLanguage.Text(english, error, "The action failed. Check the connection and try again.")</RadzenAlert>
         }
 
         @if (view == "list")
@@ -35,28 +35,28 @@
         }
         else if (view == "home" && exhibition != null)
         {
-            <ExhibitionMenuComponent Exhibition="exhibition" MascotUrl="@mascotUrl" Quizzes="quizzes" OpenSubject="OpenSubject" OpenQuiz="OpenQuiz" />
+            <ExhibitionMenuComponent English="english" Exhibition="exhibition" MascotUrl="@mascotUrl" Quizzes="quizzes" OpenSubject="OpenSubject" OpenQuiz="OpenQuiz" />
         }
         else if (view == "subject" && subject != null)
         {
-            <SubjectComponent Subject="subject" OpenTopic="OpenTopic" />
+            <SubjectComponent English="english" Subject="subject" OpenTopic="OpenTopic" />
         }
         else if (view == "topic" && topic != null)
         {
-            <TopicComponent Topic="topic" />
+            <TopicComponent English="english" Topic="topic" />
         }
         else if (view == "intro" && currentQuiz != null)
         {
-            <QuizIntroComponent Quiz="currentQuiz" Busy="busy" Start="StartQuizAsync" />
+            <QuizIntroComponent English="english" Quiz="currentQuiz" Busy="busy" Start="StartQuizAsync" />
         }
         else if (view == "question" && session != null)
         {
-            <QuizQuestionComponent Quiz="session.Quiz" Index="index" Selected="selected" Busy="busy"
+            <QuizQuestionComponent English="english" Quiz="session.Quiz" Index="index" Selected="selected" Busy="busy"
                                    Answer="answer" Submit="SubmitAsync" Next="NextAsync" />
         }
         else if (view == "result" && result != null)
         {
-            <QuizResultComponent Result="result" EndMessage="@(session?.Quiz.EndMessage)" AverageText="@averageText"
+            <QuizResultComponent English="english" Result="result" EndMessage="@(session?.Quiz.EndMessage)" EndMessageEn="@(session?.Quiz.EndMessageEn)" AverageText="@AverageText"
                                  Busy="busy" Retry="StartQuizAsync" GoHome="ResetView" />
         }
 
@@ -64,8 +64,18 @@
         {
             <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center"
                          Wrap="FlexWrap.Wrap" Gap="1rem" class="kiosk-navigation">
-                <RadzenButton Disabled="@busy" Click="Back" Text="← Tilbage" />
-                <RadzenButton Disabled="@busy" Click="ResetView" Text="Hjem" />
+                <RadzenButton Disabled="@busy" Click="Back" Text="@KioskLanguage.Text(english, "← Tilbage", "← Back")" />
+                <RadzenButton Disabled="@busy" Click="ResetView" Text="@KioskLanguage.Text(english, "Hjem", "Home")" />
+            </RadzenStack>
+        }
+        @if (exhibition != null && view != "list")
+        {
+            <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center"
+                         Gap="1rem" class="kiosk-navigation">
+                <RadzenButton Text="Dansk" Click="@(() => english = false)"
+                              Variant="@(english ? Variant.Outlined : Variant.Filled)" aria-pressed="@(!english ? "true" : "false")" />
+                <RadzenButton Text="English" Click="@(() => english = true)"
+                              Variant="@(english ? Variant.Filled : Variant.Outlined)" aria-pressed="@(english ? "true" : "false")" />
             </RadzenStack>
         }
     </main>
@@ -95,7 +105,27 @@
     private int index;
     private int score;
     private int selected = -1;
-    private string averageText = "";
+    private bool english;
+    private int? averagePercentage;
+    private bool averageFailed;
+
+    private string AverageText
+    {
+        get
+        {
+            if (averagePercentage is int percentage)
+            {
+                return KioskLanguage.Text(english, $"Gennemsnit i dag: {percentage} %", $"Today's average: {percentage}%");
+            }
+
+            if (averageFailed)
+            {
+                return KioskLanguage.Text(english, "Gæstegennemsnittet er ikke tilgængeligt.", "The visitor average is unavailable.");
+            }
+
+            return KioskLanguage.Text(english, "Intet gæstegennemsnit tilgængeligt.", "No visitor average yet.");
+        }
+    }
     private string? mascotUrl;
     private string? frameUrl;
 
@@ -293,7 +323,8 @@
             ? new SessionScoreResponse(score, total, total == 0 ? 0 : (int)Math.Round(100m * score / total))
             : await Games.FinishAsync(session.SessionId);
 
-        averageText = "Intet gæstegennemsnit tilgængeligt.";
+        averagePercentage = null;
+        averageFailed = false;
 
         if (!Demo)
         {
@@ -302,11 +333,11 @@
                 var average = await Statistics.GetAverageAsync(currentQuiz.Id);
 
                 if (average.GameCount > 0)
-                    averageText = $"Gennemsnit i dag: {average.AveragePercentage} %";
+                    averagePercentage = average.AveragePercentage;
             }
             catch
             {
-                averageText = "Gæstegennemsnittet er ikke tilgængeligt.";
+                averageFailed = true;
             }
         }
 

@@ -1,16 +1,19 @@
-<RadzenText TextStyle="TextStyle.H1">@Subject.Title</RadzenText>
-<RadzenText>@Subject.Description</RadzenText>
+<RadzenText TextStyle="TextStyle.H1">@KioskLanguage.Text(English, Subject.Title, Subject.TitleEn)</RadzenText>
+<RadzenText>@KioskLanguage.Text(English, Subject.Description, Subject.DescriptionEn)</RadzenText>
 
 <RadzenStack class="grid">
     @foreach (var item in Subject.Topics)
     {
         <RadzenButton class="tile"
-                Style="@($"background: {item.ButtonColor}; color: {item.TextColor}")"
-                Click="() => OpenTopic.InvokeAsync(item)" Text="@item.Title" />
+                      Style="@($"background: {item.ButtonColor}; color: {item.TextColor}")"
+                      Click="() => OpenTopic.InvokeAsync(item)" Text="@KioskLanguage.Text(English, item.Title, item.TitleEn)" />
     }
 </RadzenStack>
 
 @code {
+    [Parameter]
+    public bool English { get; set; }
+
     [Parameter]
     public SubjectResponse Subject { get; set; } = default!;
 

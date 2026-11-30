@@ -2,14 +2,14 @@
     <RadzenColumn Size="4">
         <RadzenImage class="mascot"
                      Path="@(MascotUrl ?? "logo.png")"
-                     AlternateText="Udstillingens maskot" />
+                     AlternateText="@KioskLanguage.Text(English, "Udstillingens maskot", "Exhibition mascot")" />
     </RadzenColumn>
 
     <RadzenColumn Size="8">
         <RadzenStack Gap="1rem">
             <RadzenCard class="panel">
-                <RadzenText TextStyle="TextStyle.H1">@Exhibition.Title</RadzenText>
-                <RadzenText>Vil du med på opdagelse?</RadzenText>
+                <RadzenText TextStyle="TextStyle.H1">@KioskLanguage.Text(English, Exhibition.Title, Exhibition.TitleEn)</RadzenText>
+                <RadzenText>@KioskLanguage.Text(English, "Vil du med på opdagelse?", "Ready to explore?")</RadzenText>
             </RadzenCard>
 
             <nav class="grid">
@@ -17,14 +17,14 @@
                 {
                     <RadzenButton class="tile"
                                   Style="@($"background: {item.ButtonColor}; color: {item.TextColor}")"
-                                  Click="() => OpenSubject.InvokeAsync(item)" Text="@item.Title" />
+                                  Click="() => OpenSubject.InvokeAsync(item)" Text="@KioskLanguage.Text(English, item.Title, item.TitleEn)" />
                 }
 
                 @foreach (var quiz in Quizzes)
                 {
                     <RadzenButton class="tile"
                                   Style="background: #a84d13"
-                                  Click="() => OpenQuiz.InvokeAsync(quiz)" Text="@quiz.Title" />
+                                  Click="() => OpenQuiz.InvokeAsync(quiz)" Text="@KioskLanguage.Text(English, quiz.Title, quiz.TitleEn)" />
                 }
             </nav>
         </RadzenStack>
@@ -32,6 +32,9 @@
 </RadzenRow>
 
 @code {
+    [Parameter]
+    public bool English { get; set; }
+
     [Parameter]
     public ExhibitionResponse Exhibition { get; set; } = default!;
 

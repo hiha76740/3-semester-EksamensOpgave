@@ -1,26 +1,32 @@
 <RadzenCard class="panel center stack">
-    <RadzenText TextStyle="TextStyle.H1">@(EndMessage ?? "Godt klaret!")</RadzenText>
+    <RadzenText TextStyle="TextStyle.H1">@KioskLanguage.Text(English, EndMessage ?? "Godt klaret!", EndMessageEn ?? (EndMessage == null ? "Well done!" : null))</RadzenText>
 
     <RadzenText>
-        Du fik @Result.CorrectCount ud af
-        @Result.TotalCount rigtige!
+        @KioskLanguage.Text(English, $"Du fik {Result.CorrectCount} ud af {Result.TotalCount} rigtige!",
+            $"You got {Result.CorrectCount} out of {Result.TotalCount} correct!")
     </RadzenText>
 
     <RadzenText class="score">@Result.Percentage %</RadzenText>
     <RadzenText>@AverageText</RadzenText>
 
     <RadzenButton Disabled="@Busy"
-            Click="() => Retry.InvokeAsync()" Text="Prøv igen" />
+                  Click="() => Retry.InvokeAsync()" Text="@KioskLanguage.Text(English, "Prøv igen", "Try again")" />
 
-    <RadzenButton Click="() => GoHome.InvokeAsync()" Text="Til forsiden" />
+    <RadzenButton Click="() => GoHome.InvokeAsync()" Text="@KioskLanguage.Text(English, "Til forsiden", "Back to the exhibition")" />
 </RadzenCard>
 
 @code {
+    [Parameter]
+    public bool English { get; set; }
+
     [Parameter]
     public SessionScoreResponse Result { get; set; } = default!;
 
     [Parameter]
     public string? EndMessage { get; set; }
+
+    [Parameter]
+    public string? EndMessageEn { get; set; }
 
     [Parameter]
     public string AverageText { get; set; } = string.Empty;
