@@ -410,10 +410,14 @@ else
         {
             await ExhibitionService.PublishRevisionAsync(id, request);
         }
-        else if (await ExhibitionService.PublishAsync(request) != HttpStatusCode.Created)
+        else
         {
-            _error = "Udstillingen kunne ikke publiceres.";
-            return;
+            var status = await ExhibitionService.PublishAsync(request);
+            if ((int)status < 200 || (int)status >= 300)
+            {
+                _error = $"Udstillingen kunne ikke publiceres (HTTP {(int)status}).";
+                return;
+            }
         }
 
         await Dialog.Alert("Udstillingen er publiceret.", "Publicér udstilling");
