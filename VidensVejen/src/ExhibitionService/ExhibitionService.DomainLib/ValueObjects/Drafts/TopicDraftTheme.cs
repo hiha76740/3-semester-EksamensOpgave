@@ -27,6 +27,12 @@ public record TopicDraftTheme
     /// <exception cref="DomainException"></exception>
     public TopicDraftTheme(string buttonColor, string textColor)
     {
+        if (string.IsNullOrWhiteSpace(buttonColor))
+            throw new DomainException("Topic must have a button color");
+
+        if (string.IsNullOrWhiteSpace(textColor))
+            throw new DomainException("Topic must have a text color");
+
         var normalizedButtonColor = buttonColor.Trim();
         var normalizedTextColor = textColor.Trim();
 
