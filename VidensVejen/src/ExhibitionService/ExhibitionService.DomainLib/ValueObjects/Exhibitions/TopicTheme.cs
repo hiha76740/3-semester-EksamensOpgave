@@ -27,14 +27,15 @@ public record TopicTheme
     /// <exception cref="DomainException">Thrown when a color is missing or not in the expected seven-character hexadecimal format.</exception>
     public TopicTheme(string buttonColor, string textColor)
     {
-        var normalizedButtonColor = buttonColor.Trim();
-        var normalizedTextColor = textColor.Trim();
 
-        if (string.IsNullOrWhiteSpace(normalizedButtonColor))
+        if (string.IsNullOrWhiteSpace(buttonColor))
             throw new DomainException("Topic must have a button color");
 
-        if (string.IsNullOrWhiteSpace(normalizedTextColor))
+        if (string.IsNullOrWhiteSpace(textColor))
             throw new DomainException("Topic must have a text color");
+
+        var normalizedButtonColor = buttonColor.Trim();
+        var normalizedTextColor = textColor.Trim();
 
         if (normalizedButtonColor.Length != 7 ||
             normalizedButtonColor.StartsWith('#') == false ||
