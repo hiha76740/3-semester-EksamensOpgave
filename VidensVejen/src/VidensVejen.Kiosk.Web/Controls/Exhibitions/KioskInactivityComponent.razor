@@ -1,0 +1,60 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<dialog @ref="dialog" aria-labelledby="kiosk-idle-title" aria-describedby="kiosk-idle-description">
+    <RadzenStack Gap="1rem">
+        <RadzenText id="kiosk-idle-title" TextStyle="TextStyle.H2"
+                    Text="@KioskLanguage.Text(English, "Er du der stadig?", "Are you still there?")" />
+        <RadzenText id="kiosk-idle-description"
+                    Text="@KioskLanguage.Text(English, "Skærmen vender snart tilbage til forsiden.", "The screen will return to the home page shortly.")" />
+        <RadzenButton Text="@KioskLanguage.Text(English, "Ja, fortsæt", "Yes, continue")"
+                      data-kiosk-continue="true" />
+    </RadzenStack>
+</dialog>
+
+@code {
+    [Parameter]
+    public bool English { get; set; }
+
+    [Parameter]
+    public EventCallback ReturnHome { get; set; }
+
+    private ElementReference dialog;
+    private IJSObjectReference? module;
+    private DotNetObjectReference<KioskInactivityComponent>? reference;
+    private bool disposed;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        var loadedModule = await JS.InvokeAsync<IJSObjectReference>("import", "./js/kiosk-inactivity.js");
+        if (disposed)
+        {
+            await loadedModule.DisposeAsync();
+            return;
+        }
+
+        module = loadedModule;
+        reference = DotNetObjectReference.Create(this);
+        await module.InvokeVoidAsync("start", dialog, reference);
+    }
+
+    [JSInvokable]
+    public Task ReturnHomeAsync() => ReturnHome.InvokeAsync();
+
+    public async ValueTask DisposeAsync()
+    {
+        disposed = true;
+        if (module != null)
+        {
+            await module.InvokeVoidAsync("stop", dialog);
+            await module.DisposeAsync();
+        }
+
+        reference?.Dispose();
+    }
+}

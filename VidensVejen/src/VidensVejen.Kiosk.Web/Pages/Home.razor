@@ -8,65 +8,71 @@
 
 <KioskScreen FrameUrl="@frameUrl" FontKey="@exhibition?.FontKey" English="english">
 
-    @if (busy)
-    {
-        <RadzenText role="status" Text="@KioskLanguage.Text(english, "Indlæser ...", "Loading ...")" />
-    }
+        @if (busy)
+        {
+            <RadzenText role="status" Text="@KioskLanguage.Text(english, "Indlæser ...", "Loading ...")" />
+        }
 
-    @if (!string.IsNullOrEmpty(error))
-    {
-        <RadzenAlert AlertStyle="AlertStyle.Danger" AllowClose="false">@KioskLanguage.Text(english, error, "The action failed. Check the connection and try again.")</RadzenAlert>
-    }
+        @if (!string.IsNullOrEmpty(error))
+        {
+            <RadzenAlert AlertStyle="AlertStyle.Danger" AllowClose="false">@KioskLanguage.Text(english, error, "The action failed. Check the connection and try again.")</RadzenAlert>
+        }
 
-    @if (view == "list")
-    {
-        <ExhibitionListComponent Items="exhibitions" Busy="busy" Open="OpenExhibitionAsync" Reload="ReloadAsync" />
-    }
-    else if (view == "home" && exhibition != null)
-    {
-        <ExhibitionMenuComponent English="english" Exhibition="exhibition" MascotUrl="@mascotUrl" Quizzes="quizzes" OpenSubject="OpenSubject" OpenQuiz="OpenQuiz" />
-    }
-    else if (view == "subject" && subject != null)
-    {
-        <SubjectComponent English="english" Subject="subject" OpenTopic="OpenTopic" />
-    }
-    else if (view == "topic" && topic != null)
-    {
-        <TopicComponent English="english" Topic="topic" />
-    }
-    else if (view == "intro" && currentQuiz != null)
-    {
-        <QuizIntroComponent English="english" Quiz="currentQuiz" Busy="busy" Start="StartQuizAsync" />
-    }
-    else if (view == "question" && session != null)
-    {
-        <QuizQuestionComponent English="english" Quiz="session.Quiz" Index="index" Selected="selected" Busy="busy"
-                               Answer="answer" Submit="SubmitAsync" Next="NextAsync" />
-    }
-    else if (view == "result" && result != null)
-    {
-        <QuizResultComponent English="english" Result="result" EndMessage="@(session?.Quiz.EndMessage)" EndMessageEn="@(session?.Quiz.EndMessageEn)" AverageText="@AverageText"
-                             Busy="busy" Retry="StartQuizAsync" GoHome="ResetView" />
-    }
+        @if (view == "list")
+        {
+            <ExhibitionListComponent Items="exhibitions" Busy="busy" Open="OpenExhibitionAsync" Reload="ReloadAsync" />
+        }
+        else if (view == "home" && exhibition != null)
+        {
+            <ExhibitionMenuComponent English="english" Exhibition="exhibition" MascotUrl="@mascotUrl" Quizzes="quizzes" OpenSubject="OpenSubject" OpenQuiz="OpenQuiz" />
+        }
+        else if (view == "subject" && subject != null)
+        {
+            <SubjectComponent English="english" Subject="subject" OpenTopic="OpenTopic" />
+        }
+        else if (view == "topic" && topic != null)
+        {
+            <TopicComponent English="english" Topic="topic" />
+        }
+        else if (view == "intro" && currentQuiz != null)
+        {
+            <QuizIntroComponent English="english" Quiz="currentQuiz" Busy="busy" Start="StartQuizAsync" />
+        }
+        else if (view == "question" && session != null)
+        {
+            <QuizQuestionComponent English="english" Quiz="session.Quiz" Index="index" Selected="selected" Busy="busy"
+                                   Answer="answer" Submit="SubmitAsync" Next="NextAsync" />
+        }
+        else if (view == "result" && result != null)
+        {
+            <QuizResultComponent English="english" Result="result" EndMessage="@(session?.Quiz.EndMessage)" EndMessageEn="@(session?.Quiz.EndMessageEn)" AverageText="@AverageText"
+                                 Busy="busy" Retry="StartQuizAsync" GoHome="ResetView" />
+        }
 
-    @if (view != "list" && view != "home")
-    {
-        <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center"
-                     Wrap="FlexWrap.Wrap" Gap="1rem" class="kiosk-navigation">
-            <RadzenButton Disabled="@busy" Click="Back" Text="@KioskLanguage.Text(english, "← Tilbage", "← Back")" />
-            <RadzenButton Disabled="@busy" Click="ResetView" Text="@KioskLanguage.Text(english, "Hjem", "Home")" />
-        </RadzenStack>
-    }
-    @if (exhibition != null && view != "list")
-    {
-        <KioskLanguagePicker @bind-English="english" />
-    }
+        @if (view != "list" && view != "home")
+        {
+            <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center"
+                         Wrap="FlexWrap.Wrap" Gap="1rem" class="kiosk-navigation">
+                <RadzenButton Disabled="@busy" Click="Back" Text="@KioskLanguage.Text(english, "← Tilbage", "← Back")" />
+                <RadzenButton Disabled="@busy" Click="ResetView" Text="@KioskLanguage.Text(english, "Hjem", "Home")" />
+            </RadzenStack>
+        }
+        @if (exhibition != null && view != "list")
+        {
+            <KioskLanguagePicker @bind-English="english" />
+        }
 </KioskScreen>
+
+@if (exhibition != null)
+{
+    <KioskInactivityComponent English="english" ReturnHome="ReturnHomeAfterInactivity" />
+}
 
 @code {
     private string view = "list";
     private string? error;
     private bool busy;
+    private bool resetAfterAction;
 
     private ExhibitionResponse? exhibition;
     private SubjectResponse? subject;
@@ -132,6 +138,10 @@
         finally
         {
             busy = false;
+            if (resetAfterAction)
+            {
+                ReturnHomeAfterInactivity();
+            }
         }
     }
 
@@ -169,6 +179,18 @@
         {
             return null;
         }
+    }
+
+    private void ReturnHomeAfterInactivity()
+    {
+        resetAfterAction = busy;
+        subject = null;
+        topic = null;
+        currentQuiz = null;
+        session = null;
+        answer = null;
+        result = null;
+        ResetView();
     }
 
     private void ResetView()
