@@ -47,5 +47,5 @@ public interface IExhibitionService
     Task<ExhibitionDraftResponse> GetDraftAsync(Guid draftId);
 
     /// <summary>Replaces all saved fields of the specified draft.</summary>
-    Task<byte[]> SaveDraftAsync(Guid draftId, UpdateExhibitionDraftRequest draft);
+    Task<UpdateExhibitionDraftResponse> SaveDraftAsync(Guid draftId, UpdateExhibitionDraftRequest draft);
 }

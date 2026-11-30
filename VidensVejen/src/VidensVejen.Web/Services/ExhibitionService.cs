@@ -149,7 +149,7 @@ public class ExhibitionService(HttpClient httpClient) : IExhibitionService
             ?? throw new JsonException("The exhibition draft response was empty.");
     }
 
-    async Task<byte[]> IExhibitionService.SaveDraftAsync(Guid draftId, UpdateExhibitionDraftRequest draft)
+    async Task<UpdateExhibitionDraftResponse> IExhibitionService.SaveDraftAsync(Guid draftId, UpdateExhibitionDraftRequest draft)
     {
         using var request = new HttpRequestMessage(HttpMethod.Put, $"{DraftBaseUrl}/{draftId}")
         {
@@ -158,7 +158,7 @@ public class ExhibitionService(HttpClient httpClient) : IExhibitionService
         request.SetBrowserRequestCredentials(BrowserRequestCredentials.Include);
         using var response = await httpClient.SendAsync(request);
         response.EnsureSuccessStatusCode();
-        return await response.Content.ReadFromJsonAsync<byte[]>()
+        return await response.Content.ReadFromJsonAsync<UpdateExhibitionDraftResponse>()
             ?? throw new JsonException("The draft version was empty.");
     }
 }

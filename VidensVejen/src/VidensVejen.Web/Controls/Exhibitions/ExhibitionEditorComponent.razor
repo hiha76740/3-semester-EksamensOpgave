@@ -310,7 +310,10 @@ else
         var request = BuildDraftRequest(input, mascotImageId, frameImageId);
         if (_draftId is Guid id)
         {
-            input.RowVersion = await ExhibitionService.SaveDraftAsync(id, request);
+            var response = await ExhibitionService.SaveDraftAsync(id, request);
+
+            input.RowVersion = response.RowVersion;
+
             return id;
         }
 
@@ -400,7 +403,9 @@ else
             subject.QuizDraftId = null;
             if (_canEditExhibition)
             {
-                input.RowVersion = await ExhibitionService.SaveDraftAsync(id, BuildDraftRequest(input, mascotId, frameId));
+                var updateResponse = await ExhibitionService.SaveDraftAsync(id, BuildDraftRequest(input, mascotId, frameId));
+
+                input.RowVersion = updateResponse.RowVersion;
             }
         }
 
