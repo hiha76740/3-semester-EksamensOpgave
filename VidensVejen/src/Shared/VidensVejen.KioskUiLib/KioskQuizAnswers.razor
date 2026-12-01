@@ -1,4 +1,4 @@
-<div class="quiz-answers @(IsHorizontal ? "quiz-answers-horizontal" : string.Empty)">
+<div class="quiz-answers @(IsHorizontal ? "quiz-answers-horizontal" : string.Empty) @(IsSplit ? "quiz-answers-split" : string.Empty)">
     @ChildContent
 </div>
 
@@ -8,6 +8,8 @@
 
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
+
+    private bool IsSplit => string.Equals(Layout, KioskQuizQuestionLayout.SplitLayout, StringComparison.OrdinalIgnoreCase);
 
     private bool IsHorizontal =>
         string.Equals(Layout?.Trim(), "Horisontalt", StringComparison.OrdinalIgnoreCase);

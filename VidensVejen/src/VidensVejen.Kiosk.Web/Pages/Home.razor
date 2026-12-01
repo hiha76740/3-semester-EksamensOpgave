@@ -40,7 +40,7 @@
     }
     else if (view == "question" && session != null)
     {
-        <QuizQuestionComponent English="english" Quiz="session.Quiz" Index="index" Selected="selected" Busy="busy"
+        <QuizQuestionComponent Instruction="@KioskLanguage.Text(english, currentQuiz?.Instruction, currentQuiz?.InstructionEn)" English="english" Quiz="session.Quiz" Index="index" Selected="selected" Busy="busy"
                                Answer="answer" Submit="SubmitAsync" Next="NextAsync" />
     }
     else if (view == "result" && result != null)

@@ -16,8 +16,8 @@ else
 
     <RadzenProgressBar Max="@questions.Count" Value="@(Index + (Answer != null ? 1 : 0))" ShowValue="false" aria-label="@KioskLanguage.Text(English, "Quizfremskridt", "Quiz progress")" />
 
-    <RadzenCard class="panel stack">
-        <RadzenText TextStyle="TextStyle.H2">@KioskLanguage.Text(English, question.Text, question.TextEn)</RadzenText>
+    <KioskQuizQuestionLayout Layout="@Quiz.QuizLayout" Question="@KioskLanguage.Text(English, question.Text, question.TextEn)"
+                             Instruction="@Instruction">
 
         <KioskQuizAnswers Layout="@Quiz.QuizLayout">
             @foreach (var choice in question.Choices)
@@ -41,12 +41,15 @@ else
             <RadzenButton Disabled="@Busy"
                           Click="() => Next.InvokeAsync()" Text="@(Index + 1 == questions.Count ? KioskLanguage.Text(English, "Se resultat", "See result") : KioskLanguage.Text(English, "Næste spørgsmål", "Next question"))" />
         }
-    </RadzenCard>
+    </KioskQuizQuestionLayout>
 }
 
 @code {
     [Parameter]
     public bool English { get; set; }
+
+    [Parameter]
+    public string? Instruction { get; set; }
 
     [Parameter]
     public PlayQuizResponse Quiz { get; set; } = default!;

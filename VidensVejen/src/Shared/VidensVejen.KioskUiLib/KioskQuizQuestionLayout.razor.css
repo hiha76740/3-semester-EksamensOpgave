@@ -1,0 +1,23 @@
+.quiz-split {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(1rem, 3vw, 3rem);
+}
+
+.quiz-split ::deep .quiz-prompt {
+    display: grid;
+    align-content: center;
+    text-align: center;
+    min-height: 16rem;
+}
+
+.quiz-split ::deep .quiz-options {
+    align-content: start;
+    min-width: 0;
+}
+
+@media (max-width: 760px) {
+    .quiz-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -16,3 +16,23 @@
 .quiz-answers ::deep .rz-button-text {
     overflow-wrap: anywhere;
 }
+
+.quiz-answers-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.quiz-answers-split ::deep .rz-button {
+    min-height: clamp(6rem, 16vh, 13rem);
+    border-radius: 1rem;
+    color: #fff;
+    background: var(--choice-color, #19703f);
+}
+
+.quiz-answers-split ::deep .rz-button:nth-child(5n + 2) { --choice-color: #34763e; }
+.quiz-answers-split ::deep .rz-button:nth-child(5n + 3) { --choice-color: #527b28; }
+.quiz-answers-split ::deep .rz-button:nth-child(5n + 4) { --choice-color: #92610b; }
+.quiz-answers-split ::deep .rz-button:nth-child(5n + 5) { --choice-color: #96542e; }
+.quiz-answers-split ::deep .rz-button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.quiz-answers-split ::deep .rz-button.correct { background: #dcebcf; color: #284519; opacity: 1; }
+.quiz-answers-split ::deep .rz-button.wrong { background: #f8dfd4; color: #71351e; opacity: 1; }

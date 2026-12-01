@@ -58,7 +58,12 @@
     [Parameter]
     public string? LockedExhibitionName { get; set; }
 
-    private static readonly string[] Layouts = ["Vertikalt", "Horisontalt"];
+    private static readonly string[] Layouts =
+    [
+        "Vertikalt",
+        "Horisontalt",
+        KioskQuizQuestionLayout.SplitLayout
+    ];
 
     private Task NotifyChanged() => Changed.InvokeAsync();
 }

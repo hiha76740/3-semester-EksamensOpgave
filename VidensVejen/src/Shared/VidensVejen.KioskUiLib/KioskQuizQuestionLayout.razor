@@ -1,0 +1,28 @@
+<div class="@(Split ? "quiz-split" : "panel stack")">
+    @if (Split)
+    {
+        <RadzenCard class="panel quiz-prompt">
+            <RadzenText TextStyle="TextStyle.H2" Text="@Question" />
+            <RadzenText Text="@Instruction" />
+        </RadzenCard>
+        <RadzenCard class="panel stack quiz-options">
+            @ChildContent
+        </RadzenCard>
+    }
+    else
+    {
+        <RadzenText TextStyle="TextStyle.H2" Text="@Question" />
+        @ChildContent
+    }
+</div>
+
+@code {
+    public const string SplitLayout = "Spørgsmål og svar side om side";
+
+    [Parameter] public string? Layout { get; set; }
+    [Parameter] public string? Question { get; set; }
+    [Parameter] public string? Instruction { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private bool Split => string.Equals(Layout, SplitLayout, StringComparison.OrdinalIgnoreCase);
+}
