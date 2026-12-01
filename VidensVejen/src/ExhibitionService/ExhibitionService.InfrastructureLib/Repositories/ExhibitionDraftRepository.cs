@@ -8,9 +8,9 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace ExhibitionService.InfrastructureLib.Repositories;
 
 /// <summary>
-/// 
+/// Provides persistence operations for exhibition drafts.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">The database context used to access and update exhibition drafts.</param>
 public class ExhibitionDraftRepository(ExhibitionDbContext db) : IExhibitionDraftRepository
 {
     async Task IExhibitionDraftRepository.AddAsync(ExhibitionDraft exhibitionDraft)
