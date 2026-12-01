@@ -120,7 +120,6 @@ AuthService udsteder et JWT med brugerens permissions som claims. Adminfrontende
 | `Game.Delete` | Slette publicerede quizzer fra quizoversigten. |
 | `Image.Read` | Se billederne i adminfrontendens billedbibliotek. |
 | `Image.Delete` | Åbne billedbiblioteket og slette billeder. |
-| `Image.Upload` | Registreret i AuthService. Billedupload kræver i den aktuelle kode `Exhibition.Edit`, både i YARP og i ImageService. |
 
 En bruger, der er logget ind, kan åbne **Min profil** og opdatere sine egne profiloplysninger uden `User.Edit`. Visning og redigering af andres permissions i adminfrontenden kræver `User.Edit`.
 
