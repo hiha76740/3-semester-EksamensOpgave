@@ -36,6 +36,9 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
 /// <param name="TopicDrafts">
 /// The topic drafts in display order.
 /// </param>
+/// <param name="Layout">
+/// The layout used to display the subject topics.
+/// </param>
 /// <example>
 /// {
 ///     "id": "123e4567-e89b-42d3-a456-426614174008",
@@ -77,7 +80,8 @@ public record SubjectDraftResponse(
     bool IsQuiz,
     string ButtonColor,
     string TextColor,
-    List<TopicDraftResponse> TopicDrafts
+    List<TopicDraftResponse> TopicDrafts,
+    string Layout = "buttons"
     )
 {
 
@@ -140,4 +144,9 @@ public record SubjectDraftResponse(
     /// The topic drafts in display order.
     /// </summary>
     public List<TopicDraftResponse> TopicDrafts { get; init; } = TopicDrafts;
+
+    /// <summary>
+    /// The layout used to display the subject topics.
+    /// </summary>
+    public string Layout { get; set; } = Layout;
 }

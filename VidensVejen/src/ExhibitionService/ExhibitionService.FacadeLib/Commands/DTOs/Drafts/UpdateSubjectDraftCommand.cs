@@ -15,6 +15,7 @@ namespace ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
 /// <param name="ButtonColor"></param>
 /// <param name="TextColor"></param>
 /// <param name="TopicDrafts"></param>
+/// <param name="Layout">The layout used to display the subject topics.</param>
 public record UpdateSubjectDraftCommand(
     Guid Id,
     string? Title,
@@ -27,5 +28,6 @@ public record UpdateSubjectDraftCommand(
     bool IsQuiz,
     string ButtonColor,
     string TextColor,
-    List<UpdateTopicDraftCommand> TopicDrafts
+    List<UpdateTopicDraftCommand> TopicDrafts,
+    string Layout = "buttons"
     );

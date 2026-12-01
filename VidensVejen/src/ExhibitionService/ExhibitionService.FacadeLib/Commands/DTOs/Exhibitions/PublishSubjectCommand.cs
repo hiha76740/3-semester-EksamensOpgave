@@ -12,6 +12,7 @@ namespace ExhibitionService.FacadeLib.Commands.DTOs.Exhibitions;
 /// <param name="ButtonColor"></param>
 /// <param name="TextColor"></param>
 /// <param name="Topics"></param>
+/// <param name="Layout">The layout used to display the subject topics.</param>
 public record PublishSubjectCommand(
     string Title,
     string TitleEn,
@@ -21,5 +22,6 @@ public record PublishSubjectCommand(
     Guid? QuizId,
     string ButtonColor,
     string TextColor,
-    List<PublishTopicCommand> Topics
+    List<PublishTopicCommand> Topics,
+    string Layout = "buttons"
     );

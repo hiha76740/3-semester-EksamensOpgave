@@ -15,6 +15,7 @@ namespace ExhibitionService.FacadeLib.Queries.DTOs.Drafts;
 /// <param name="ButtonColor"></param>
 /// <param name="TextColor"></param>
 /// <param name="Topics"></param>
+/// <param name="Layout">The layout used to display the subject topics.</param>
 public record SubjectDraftDto(
     Guid Id,
     string? Title,
@@ -27,4 +28,6 @@ public record SubjectDraftDto(
     bool IsQuiz,
     string ButtonColor,
     string TextColor,
-    List<TopicDraftDto> Topics);
+    List<TopicDraftDto> Topics,
+    string Layout = "buttons"
+    );

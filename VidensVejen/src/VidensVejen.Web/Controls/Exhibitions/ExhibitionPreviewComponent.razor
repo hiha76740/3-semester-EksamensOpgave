@@ -52,7 +52,7 @@ else
             subject.IsQuiz ? subject.QuizId : null,
             subject.ButtonColor,
             subject.TextColor,
-            [])).ToArray();
+            [], subject.Layout)).ToArray();
 
         mascotUrl = await GetPreviewImageAsync(Model.MascotFile, MascotImageId);
         frameUrl = await GetPreviewImageAsync(Model.FrameFile, FrameImageId);

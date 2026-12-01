@@ -124,6 +124,14 @@ namespace ExhibitionService.InfrastructureLib.Migrations
                                 .IsUnicode(false)
                                 .HasColumnType("varchar(7)");
 
+                            b1.Property<string>("Layout")
+                                .IsRequired()
+                                .ValueGeneratedOnAdd()
+                                .HasMaxLength(16)
+                                .IsUnicode(false)
+                                .HasColumnType("varchar(16)")
+                                .HasDefaultValue("buttons");
+
                             b1.Property<string>("TextColor")
                                 .IsRequired()
                                 .HasMaxLength(7)
@@ -230,6 +238,14 @@ namespace ExhibitionService.InfrastructureLib.Migrations
                                 .HasMaxLength(7)
                                 .IsUnicode(false)
                                 .HasColumnType("varchar(7)");
+
+                            b1.Property<string>("Layout")
+                                .IsRequired()
+                                .ValueGeneratedOnAdd()
+                                .HasMaxLength(16)
+                                .IsUnicode(false)
+                                .HasColumnType("varchar(16)")
+                                .HasDefaultValue("buttons");
 
                             b1.Property<string>("TextColor")
                                 .IsRequired()

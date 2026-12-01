@@ -94,7 +94,7 @@ public class PublishExhibitionHandler(
 
             foreach (var subjectCommand in command.Subjects)
             {
-                var subjectTheme = new SubjectTheme(subjectCommand.ButtonColor, subjectCommand.TextColor);
+                var subjectTheme = new SubjectTheme(subjectCommand.ButtonColor, subjectCommand.TextColor, subjectCommand.Layout);
 
                 var topics = new List<NewTopic>();
 

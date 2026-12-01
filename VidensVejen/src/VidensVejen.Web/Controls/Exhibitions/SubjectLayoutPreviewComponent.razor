@@ -1,0 +1,38 @@
+<KioskScreen English="english" Preview="true">
+    @if (selected == null)
+    {
+        <KioskSubjectLayout Title="@Model.Title" TitleEn="@Model.TitleEn"
+                            Description="@Model.Description" DescriptionEn="@Model.DescriptionEn"
+                            Layout="@Model.Layout" Topics="topics" English="english" OpenTopic="OpenTopic" />
+    }
+    else
+    {
+        <KioskTopicDetails Topic="selected" English="english" />
+        <RadzenButton Text="@KioskLanguage.Text(english, "Tilbage", "Back")"
+                      Click="@(() => selected = null)" />
+    }
+    <KioskLanguagePicker @bind-English="english" />
+</KioskScreen>
+
+@code {
+    [Parameter, EditorRequired]
+    public ExhibitionSubjectInputModel Model { get; set; } = default!;
+
+    private IReadOnlyList<TopicResponse> topics = [];
+    private TopicResponse? selected;
+    private bool english;
+
+    protected override void OnInitialized()
+    {
+        topics = Model.Topics.Select(topic => new TopicResponse(
+            topic.Title, topic.TitleEn, topic.Description, topic.DescriptionEn,
+            topic.Body, topic.BodyEn, topic.CalloutLabel, topic.CalloutLabelEn,
+            topic.CalloutText, topic.CalloutTextEn, topic.Quote, topic.QuoteEn,
+            topic.ButtonColor, topic.TextColor)).ToArray();
+    }
+
+    private void OpenTopic(TopicResponse topic)
+    {
+        selected = topic;
+    }
+}

@@ -1,0 +1,76 @@
+<RadzenStack Gap="1rem">
+    <RadzenText TextStyle="TextStyle.H1" Text="@Translate(Title, TitleEn)" />
+    @if (Layout != "hierarchy" && Layout != "cards")
+    {
+        <RadzenCard class="panel">
+            <RadzenText Text="@Translate(Description, DescriptionEn)" />
+        </RadzenCard>
+    }
+    else
+    {
+        <RadzenText Text="@Translate(Description, DescriptionEn)" />
+    }
+
+    <div class="@(Layout == "hierarchy" ? "subject-hierarchy" : Layout == "cards" ? "subject-grid subject-cards" : "subject-grid")">
+        @if (Layout == "hierarchy")
+        {
+            <RadzenStack Gap="0.75rem">
+                @for (var index = 0; index < Topics.Count; index++)
+                {
+                    var topic = Topics[index];
+                    var width = 72 + 28 * index / Math.Max(1, Topics.Count - 1);
+                    <RadzenButton class="subject-step" Text="@($"{index + 1}. {Translate(topic.Title, topic.TitleEn)}")"
+                                  Style="@($"width: {width}%; background: {topic.ButtonColor}; color: {topic.TextColor}")"
+                                  aria-pressed="@(selected == topic ? "true" : "false")"
+                                  Click="@(() => selected = topic)" />
+                }
+            </RadzenStack>
+
+            @if (selected == null)
+            {
+                <RadzenCard class="panel">
+                    <RadzenText TextStyle="TextStyle.H2" Text="@Translate("Vælg et trin", "Choose a step")" />
+                </RadzenCard>
+            }
+            else
+            {
+                <KioskTopicDetails Topic="selected" English="English" />
+            }
+        }
+        else
+        {
+            @foreach (var topic in Topics)
+            {
+                if (Layout == "cards")
+                {
+                    <RadzenCard class="subject-card">
+                        <RadzenText TextStyle="TextStyle.H3" Text="@Translate(topic.Title, topic.TitleEn)" />
+                        <RadzenText Text="@Translate(topic.Description, topic.DescriptionEn)" />
+                        <RadzenButton Text="@Translate("Læs mere", "Read more")" Click="@(() => OpenTopic.InvokeAsync(topic))" />
+                    </RadzenCard>
+                }
+                else
+                {
+                    <RadzenButton class="subject-tile tile" Text="@Translate(topic.Title, topic.TitleEn)"
+                                  Style="@($"background: {topic.ButtonColor}; color: {topic.TextColor}")"
+                                  Click="@(() => OpenTopic.InvokeAsync(topic))" />
+                }
+            }
+        }
+    </div>
+</RadzenStack>
+
+@code {
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? TitleEn { get; set; }
+    [Parameter] public string? Description { get; set; }
+    [Parameter] public string? DescriptionEn { get; set; }
+    [Parameter] public string? Layout { get; set; }
+    [Parameter] public bool English { get; set; }
+    [Parameter] public IReadOnlyList<TopicResponse> Topics { get; set; } = [];
+    [Parameter] public EventCallback<TopicResponse> OpenTopic { get; set; }
+
+    private TopicResponse? selected;
+
+    private string Translate(string? danish, string? english) => KioskLanguage.Text(English, danish, english);
+}

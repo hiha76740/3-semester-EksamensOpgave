@@ -29,7 +29,7 @@ internal static class HandlerHelper
 
         foreach (var subjectCommand in command.SubjectDrafts ?? [])
         {
-            var subjectTheme = new SubjectDraftTheme(subjectCommand.ButtonColor, subjectCommand.TextColor);
+            var subjectTheme = new SubjectDraftTheme(subjectCommand.ButtonColor, subjectCommand.TextColor, subjectCommand.Layout);
 
             var topicDrafts = new List<NewTopicDraft>();
 

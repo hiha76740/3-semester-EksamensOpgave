@@ -145,7 +145,8 @@ else
                 IsQuiz = saved.QuizId.HasValue,
                 QuizId = saved.QuizId,
                 ButtonColor = GetColor(saved.ButtonColor, "#005A54"),
-                TextColor = GetColor(saved.TextColor, "#FFFFFF")
+                TextColor = GetColor(saved.TextColor, "#FFFFFF"),
+                Layout = saved.Layout
             };
             subject.Topics.AddRange(saved.Topics.Select(topic => new ExhibitionTopicInputModel
             {
@@ -220,7 +221,8 @@ else
                 QuizId = saved.QuizId,
                 QuizDraftId = saved.QuizDraftId,
                 ButtonColor = GetColor(saved.ButtonColor, "#005A54"),
-                TextColor = GetColor(saved.TextColor, "#FFFFFF")
+                TextColor = GetColor(saved.TextColor, "#FFFFFF"),
+                Layout = saved.Layout
             };
 
             subject.Topics.AddRange(saved.TopicDrafts.Select(topic => new ExhibitionTopicInputModel
@@ -611,7 +613,8 @@ else
                     topic.QuoteEn,
                     topic.ButtonColor,
                     topic.TextColor
-                )).ToList()
+                )).ToList(),
+                subject.Layout
             )).ToList(),
             input.RowVersion
         );
@@ -651,7 +654,8 @@ else
                     t.QuoteEn,
                     t.ButtonColor,
                     t.TextColor
-                )).ToList()
+                )).ToList(),
+                s.Layout
             )).ToList(),
             input.RowVersion
         );

@@ -81,7 +81,8 @@ public class ExhibitionQueryHandlerIMPL(ExhibitionDbContext db) : IExhibitionQue
                         t.Theme.ButtonColor,
                         t.Theme.TextColor
                         ))
-                    .ToList()))
+                    .ToList(),
+                    s.Theme.Layout))
                 .ToList(),
                 e.Theme.MascotImage.Value,
                 e.Theme.FrameImage.Value,

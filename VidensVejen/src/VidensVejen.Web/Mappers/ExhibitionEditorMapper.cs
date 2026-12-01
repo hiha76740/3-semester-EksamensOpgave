@@ -42,7 +42,8 @@ internal static class ExhibitionEditorMapper
                     topic.QuoteEn,
                     topic.ButtonColor,
                     topic.TextColor
-                )).ToList()
+                )).ToList(),
+                subject.Layout
             )).ToList(),
             input.RowVersion
         );
@@ -82,7 +83,8 @@ internal static class ExhibitionEditorMapper
                     t.QuoteEn,
                     t.ButtonColor,
                     t.TextColor
-                )).ToList()
+                )).ToList(),
+                s.Layout
             )).ToList(),
             input.RowVersion
         );

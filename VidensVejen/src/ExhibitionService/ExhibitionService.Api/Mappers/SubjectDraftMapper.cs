@@ -24,7 +24,8 @@ internal static class SubjectDraftMapper
             dto.Topics
             .Select(
                 t => t.AsResponse())
-            .ToList()
+            .ToList(),
+            dto.Layout
             );
 
         return output;
@@ -47,7 +48,8 @@ internal static class SubjectDraftMapper
             request.TopicDrafts
             .Select(
                 td => td.AsUpdateDraftCommand())
-            .ToList()
+            .ToList(),
+            request.Layout
             );
 
         return output;

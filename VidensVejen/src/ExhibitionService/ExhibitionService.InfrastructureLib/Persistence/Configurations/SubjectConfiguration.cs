@@ -51,6 +51,12 @@ internal sealed class SubjectConfiguration : IEntityTypeConfiguration<Subject>
                 .IsUnicode(false)
                 .IsRequired();
 
+            theme.Property(t => t.Layout)
+                .HasMaxLength(16)
+                .IsUnicode(false)
+                .HasDefaultValue("buttons")
+                .IsRequired();
+
             theme.Property(t => t.TextColor)
                 .HasMaxLength(7)
                 .IsUnicode(false)

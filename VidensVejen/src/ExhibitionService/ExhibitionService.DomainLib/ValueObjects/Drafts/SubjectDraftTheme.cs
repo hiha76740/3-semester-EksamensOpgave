@@ -18,14 +18,18 @@ public record SubjectDraftTheme
     /// </summary>
     public string TextColor { get; init; }
 
+    /// <summary>Gets the layout used to display this subject's topics.</summary>
+    public string Layout { get; init; }
+
 
     /// <summary>
     /// 
     /// </summary>
     /// <param name="buttonColor"></param>
     /// <param name="textColor"></param>
+    /// <param name="layout">The layout used for the subject topics.</param>
     /// <exception cref="DomainException"></exception>
-    public SubjectDraftTheme(string buttonColor, string textColor)
+    public SubjectDraftTheme(string buttonColor, string textColor, string layout = "buttons")
     {
         if (string.IsNullOrWhiteSpace(buttonColor))
             throw new DomainException("Subject must have a button color");
@@ -52,5 +56,11 @@ public record SubjectDraftTheme
 
         ButtonColor = normalizedButtonColor;
         TextColor = normalizedTextColor;
+        Layout = layout switch
+        {
+            "hierarchy" => "hierarchy",
+            "cards" => "cards",
+            _ => "buttons"
+        };
     }
 }

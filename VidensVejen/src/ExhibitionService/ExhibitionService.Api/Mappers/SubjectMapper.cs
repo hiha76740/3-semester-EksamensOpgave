@@ -22,7 +22,8 @@ internal static class SubjectMapper
             dto.Topics
             .Select(
                 t => t.AsResponse())
-            .ToList()
+            .ToList(),
+            dto.Layout
             );
 
         return output;
@@ -42,7 +43,8 @@ internal static class SubjectMapper
             request.Topics
             .Select(
                 t => t.AsPublishCommand())
-            .ToList()
+            .ToList(),
+            request.Layout
             );
 
         return output;

@@ -26,6 +26,9 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
 /// <param name="Topics">
 /// The topics in display order.
 /// </param>
+/// <param name="Layout">
+/// The layout used to display the subject topics.
+/// </param>
 /// <example>
 /// {
 ///     "title": "Affaldshierarkiet",
@@ -61,7 +64,8 @@ public record PublishSubjectRequest(
     string ButtonColor,
     string TextColor,
     Guid? QuizId,
-    List<PublishTopicRequest> Topics
+    List<PublishTopicRequest> Topics,
+    string Layout = "buttons"
     )
 {
     /// <summary>
@@ -108,4 +112,10 @@ public record PublishSubjectRequest(
     /// The topics in display order in hex format.
     /// </summary>
     public List<PublishTopicRequest> Topics { get; init; } = Topics;
+
+    /// <summary>
+    /// The layout used to display the subject topics.
+    /// </summary>
+    public string Layout { get; set; } = Layout;
+
 }

@@ -13,6 +13,7 @@ namespace ExhibitionService.FacadeLib.Queries.DTOs.Exhibitions;
 /// <param name="ButtonColor"></param>
 /// <param name="TextColor"></param>
 /// <param name="Topics"></param>
+/// <param name="Layout">The layout used to display the subject topics.</param>
 public record SubjectDto(
     Guid Id,
     string Slug,
@@ -23,5 +24,6 @@ public record SubjectDto(
     Guid? QuizId,
     string ButtonColor,
     string TextColor,
-    IReadOnlyList<TopicDto> Topics
+    IReadOnlyList<TopicDto> Topics,
+    string Layout = "buttons"
     );

@@ -1,0 +1,16 @@
+<RadzenCard class="panel">
+    <RadzenText TextStyle="TextStyle.H1">@KioskLanguage.Text(English, Topic.Title, Topic.TitleEn)</RadzenText>
+    <RadzenText>@KioskLanguage.Text(English, Topic.Description, Topic.DescriptionEn)</RadzenText>
+    <RadzenText>@KioskLanguage.Text(English, Topic.Body, Topic.BodyEn)</RadzenText>
+    <RadzenText TextStyle="TextStyle.H2">@KioskLanguage.Text(English, Topic.CalloutLabel, Topic.CalloutLabelEn)</RadzenText>
+    <RadzenText>@KioskLanguage.Text(English, Topic.CalloutText, Topic.CalloutTextEn)</RadzenText>
+    <RadzenText>@KioskLanguage.Text(English, Topic.Quote, Topic.QuoteEn)</RadzenText>
+</RadzenCard>
+
+@code {
+    [Parameter]
+    public bool English { get; set; }
+
+    [Parameter]
+    public TopicResponse Topic { get; set; } = default!;
+}

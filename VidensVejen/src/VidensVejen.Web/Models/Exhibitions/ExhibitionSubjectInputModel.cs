@@ -55,6 +55,9 @@ public sealed class ExhibitionSubjectInputModel
     /// </summary>
     public string TextColor { get; set; } = "#FFFFFF";
 
+    /// <summary>Gets or sets the kiosk layout for the subject topics.</summary>
+    public string Layout { get; set; } = "buttons";
+
     /// <summary>
     /// Gets the topics shown for a content subject.
     /// </summary>

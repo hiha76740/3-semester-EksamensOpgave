@@ -56,10 +56,10 @@ public class ExhibitionDraftQueryHandlerIMPL(ExhibitionDbContext db) : IExhibiti
                                     td.QuoteEn,
                                     td.Theme.ButtonColor,
                                     td.Theme.TextColor
-                                    )).ToList()
+                                    )).ToList(),
+                            sd.Theme.Layout
                             )).ToList()
-                        ))
-                .ToListAsync();
+                        )).ToListAsync();
     }
 
     async Task<ExhibitionDraftDto?> IExhibitionDraftQueries.GetExhibitionDraftByIdAsync(Guid id)
@@ -109,9 +109,9 @@ public class ExhibitionDraftQueryHandlerIMPL(ExhibitionDbContext db) : IExhibiti
                                     td.QuoteEn,
                                     td.Theme.ButtonColor,
                                     td.Theme.TextColor))
-                                .ToList()
+                                .ToList(),
+                            sd.Theme.Layout
                             )).ToList()
-                        ))
-                .FirstOrDefaultAsync();
+                        )).FirstOrDefaultAsync();
     }
 }

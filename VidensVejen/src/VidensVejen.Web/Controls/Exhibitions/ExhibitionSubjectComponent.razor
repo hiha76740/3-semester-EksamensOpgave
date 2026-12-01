@@ -48,6 +48,13 @@
     }
     else
     {
+        <RadzenFormField Text="Layout">
+            <RadzenDropDown TValue="string" Data="@Layouts" TextProperty="@nameof(LayoutOption.Name)"
+                            ValueProperty="@nameof(LayoutOption.Value)" @bind-Value="Model.Layout" />
+        </RadzenFormField>
+        <RadzenButton Text="Vis layout" Icon="visibility" Variant="Variant.Outlined"
+                      ButtonType="ButtonType.Button" Click="OpenLayoutPreviewAsync" />
+
         <RadzenText TextStyle="TextStyle.Subtitle1" Text="Emner" />
         @for (var index = 0; index < Model.Topics.Count; index++)
         {
@@ -72,6 +79,22 @@
 </RadzenStack>
 
 @code {
+    private sealed record LayoutOption(string Value, string Name);
+
+    private static readonly LayoutOption[] Layouts =
+    [
+        new("hierarchy", "Trin med detaljepanel"),
+        new("cards", "Kort med beskrivelse"),
+        new("buttons", "Store knapper")
+    ];
+
+    private async Task OpenLayoutPreviewAsync()
+    {
+        await Dialog.OpenAsync<SubjectLayoutPreviewComponent>("Kiosk · subjectlayout",
+            new Dictionary<string, object?> { [nameof(SubjectLayoutPreviewComponent.Model)] = Model },
+            new DialogOptions { Width = "min(96vw, 1500px)" });
+    }
+
     [Parameter, EditorRequired]
     public ExhibitionSubjectInputModel Model { get; set; } = default!;
 

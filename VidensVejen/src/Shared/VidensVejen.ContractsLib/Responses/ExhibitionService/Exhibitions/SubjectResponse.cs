@@ -29,6 +29,9 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 /// <param name="Topics">
 /// The topics in display order.
 /// </param>
+/// <param name="Layout">
+/// The layout used to display the subject topics.
+/// </param>
 /// <example>
 /// {
 ///     "id": "123e4567-e89b-42d3-a456-426614174009",
@@ -66,7 +69,8 @@ public record SubjectResponse(
     Guid? QuizId,
     string ButtonColor,
     string TextColor,
-    IReadOnlyList<TopicResponse> Topics
+    IReadOnlyList<TopicResponse> Topics,
+    string Layout = "buttons"
     )
 {
 
@@ -109,4 +113,9 @@ public record SubjectResponse(
     /// The topics in display order.
     /// </summary>
     public IReadOnlyList<TopicResponse> Topics { get; init; } = Topics;
+
+    /// <summary>
+    /// The layout used to display the subject topics.
+    /// </summary>
+    public string Layout { get; set; } = Layout;
 }
