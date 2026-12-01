@@ -117,12 +117,14 @@ services:
       retries: 3
       start_period: 60s
   
+  # -------- UserService Dapr --------
+  
   VidensVejen-UserService-dapr:
     image: daprio/daprd:1.18.0
     command:
       - "./daprd"
       - "--app-id"
-      - "userservice"
+      - "userservice-api"
       - "--app-port"
       - "8080"
       - "--app-protocol"
@@ -202,7 +204,7 @@ services:
     command:
       - "./daprd"
       - "--app-id"
-      - "authservice"
+      - "authservice-api"
       - "--app-port"
       - "8080"
       - "--app-protocol"
@@ -273,12 +275,14 @@ services:
       retries: 3
       start_period: 60s
   
+  # -------- ExhibitionService Dapr --------
+  
   VidensVejen-ExhibitionService-dapr:
     image: daprio/daprd:1.18.0
     command:
       - "./daprd"
       - "--app-id"
-      - "exhibitionservice"
+      - "exhibitionservice-api"
       - "--app-port"
       - "8080"
       - "--app-protocol"
@@ -349,12 +353,14 @@ services:
       retries: 3
       start_period: 60s
   
+  # -------- GameService Dapr --------
+  
   VidensVejen-GameService-dapr:
     image: daprio/daprd:1.18.0
     command:
       - "./daprd"
       - "--app-id"
-      - "gameservice"
+      - "gameservice-api"
       - "--app-port"
       - "8080"
       - "--app-protocol"
@@ -425,12 +431,14 @@ services:
       retries: 3
       start_period: 60s
   
+  # -------- StatisticsService Dapr --------
+  
   VidensVejen-StatisticsService-dapr:
     image: daprio/daprd:1.18.0
     command:
       - "./daprd"
       - "--app-id"
-      - "statisticsservice"
+      - "statisticsservice-api"
       - "--app-port"
       - "8080"
       - "--app-protocol"
@@ -505,12 +513,14 @@ services:
       retries: 3
       start_period: 60s
   
+  # -------- ImageService Dapr --------
+  
   VidensVejen-ImageService-dapr:
     image: daprio/daprd:1.18.0
     command:
       - "./daprd"
       - "--app-id"
-      - "imageservice"
+      - "imageservice-api"
       - "--app-port"
       - "8080"
       - "--app-protocol"
