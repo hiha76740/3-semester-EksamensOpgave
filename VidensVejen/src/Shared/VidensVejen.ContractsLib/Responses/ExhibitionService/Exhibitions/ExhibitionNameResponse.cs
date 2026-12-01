@@ -19,7 +19,11 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 ///     "rowVersion": "AAAAAAAAB9E="
 /// }
 /// </example>
-public record ExhibitionNameResponse(Guid Id, string Name, byte[] RowVersion)
+public record ExhibitionNameResponse(
+    Guid Id,
+    string Name,
+    byte[] RowVersion
+    )
 {
     /// <summary>
     /// The identifier of the published exhibition.
