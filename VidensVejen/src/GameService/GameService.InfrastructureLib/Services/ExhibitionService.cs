@@ -2,6 +2,7 @@ using System.Net.Http.Json;
 using Dapr.Client;
 using GameService.ApplicationLib.Services;
 using GameService.DomainLib.Entities.Quizzes;
+using Microsoft.Extensions.Logging;
 
 namespace GameService.InfrastructureLib.Services;
 
@@ -9,7 +10,10 @@ namespace GameService.InfrastructureLib.Services;
 /// 
 /// </summary>
 /// <param name="daprClient"></param>
-public class ExhibitionService(DaprClient daprClient) : IExhibitionService
+/// <param name="logger"></param>
+public class ExhibitionService(
+    DaprClient daprClient,
+    ILogger<ExhibitionService> logger) : IExhibitionService
 {
     private readonly HttpClient _client = daprClient.CreateInvokableHttpClient("exhibitionservice-api");
 
@@ -17,12 +21,41 @@ public class ExhibitionService(DaprClient daprClient) : IExhibitionService
 
     async Task<bool> IExhibitionService.QuizInUseAsync(QuizId quizId)
     {
-        using var response = await _client.GetAsync($"{_baseUrl}/quiz/inuse?id={quizId.Value}");
+        try
+        {
+            if (logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("Starting check for quiz in use with id: {QuizId}", quizId.Value);
 
-        response.EnsureSuccessStatusCode();
+            using var response = await _client.GetAsync($"{_baseUrl}/quiz/inuse?id={quizId.Value}");
 
-        var exists = await response.Content.ReadFromJsonAsync<bool>();
+            if (logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("Quiz {Id} came back with status code: {StatusCode}", quizId.Value, response.StatusCode);
 
-        return exists;
+            var responseError = await response.Content.ReadAsStringAsync();
+
+            if (logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("Quiz {Id} came back with response as string: {Response}", quizId.Value, responseError);
+
+            response.EnsureSuccessStatusCode();
+
+            var result = await response.Content.ReadFromJsonAsync<bool>();
+
+            if (logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("Quiz {Id} result is: {Result}", quizId.Value, result);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            if (logger.IsEnabled(LogLevel.Error))
+            {
+                logger.LogError("Error {ErrorMessage}", ex.Message);
+
+                if (ex.InnerException != null)
+                    logger.LogError("InnerException Error {Error}", ex.InnerException.Message);
+            }
+
+            throw;
+        }
     }
 }
