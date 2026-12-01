@@ -28,11 +28,15 @@ public class SubjectTests
     public void Create_GivenMultipleSubjects_AssignsPositionsInInputOrder()
     {
         //Arrange
-        var quizId = Guid.NewGuid();
+        List<NewTopic> topics =
+        [
+            new NewTopic("First", "FirstEn","Description","Description EN", "Body", "Body En", "CalloutLabel", "CalloutLabel EN", "CalloutText", "CalloutText EN",null,null,new TopicTheme("#123456", "#FFFFFF"))
+        ];
+
         List<NewSubject> subjects =
         [
-            new NewSubject("First", "First EN", "first", "Description", "Description EN", quizId, new SubjectTheme("#123456", "#FFFFFF"), []),
-            new NewSubject("Second", "Second EN", "second", "Description", "Description EN", quizId, new SubjectTheme("#123456", "#FFFFFF"), [])
+            new NewSubject("First", "First EN", "first", "Description", "Description EN", null, new SubjectTheme("#123456", "#FFFFFF"), topics),
+            new NewSubject("Second", "Second EN", "second", "Description", "Description EN", null, new SubjectTheme("#123456", "#FFFFFF"), topics)
         ];
 
         //Act
