@@ -21,21 +21,42 @@ public class ImageService(
 
     async Task<bool> IImageService.ExistsAsync(ImageId imageId)
     {
-        if (logger.IsEnabled(LogLevel.Information))
-            logger.LogInformation("Starting check for image exists with id: {ImageId}", imageId.Value);
+        try
+        {
+            if (logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("Starting check for image exists with id: {ImageId}", imageId.Value);
 
-        using var response = await _client.GetAsync($"{_baseUrl}/exists?id={imageId.Value}");
+            using var response = await _client.GetAsync($"{_baseUrl}/exists?id={imageId.Value}");
 
-        if (logger.IsEnabled(LogLevel.Information))
-            logger.LogInformation("Image {Id} came back with status code: {StatusCode}", imageId.Value, response.StatusCode);
+            if (logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("Image {Id} came back with status code: {StatusCode}", imageId.Value, response.StatusCode);
 
-        response.EnsureSuccessStatusCode();
+            var responseError = await response.Content.ReadAsStringAsync();
 
-        var result = await response.Content.ReadFromJsonAsync<bool>();
+            if (logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("Image {Id} came back with response as string: {Response}", imageId.Value, responseError);
 
-        if (logger.IsEnabled(LogLevel.Information))
-            logger.LogInformation("Image {Id} result is: {Result}", imageId.Value, result);
 
-        return result;
+            response.EnsureSuccessStatusCode();
+
+            var result = await response.Content.ReadFromJsonAsync<bool>();
+
+            if (logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("Image {Id} result is: {Result}", imageId.Value, result);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            if (logger.IsEnabled(LogLevel.Error))
+            {
+                logger.LogError("Error {ErrorMessage}", ex.Message);
+
+                if (ex.InnerException != null)
+                    logger.LogError("InnerException Error {Error}", ex.InnerException.Message);
+            }
+
+            throw;
+        }
     }
 }
