@@ -16,6 +16,9 @@ builder.Services.AddEventPublisherDI();
 builder.Services.AddBackgroundWorkerDI();
 builder.Services.AddUnitOfWorkDI();
 
+builder.Services.AddVidensVejenAuthentication(builder);
+builder.Services.AddVidensVejenAuthorization();
+
 builder.Services.AddControllers();
 
 var serviceName = builder.Environment.ApplicationName[..^4];

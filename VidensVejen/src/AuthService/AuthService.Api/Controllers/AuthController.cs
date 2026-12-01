@@ -18,6 +18,7 @@ public class AuthController(
 {
 
     [HttpPost("login")]
+    [AllowAnonymous]
     [EndpointSummary("This endpoint will log in a user")]
     [EndpointDescription("Logs in a user when username and password is correct")]
     [ProducesResponseType(StatusCodes.Status200OK, Description = "User was logged in succesfully")]

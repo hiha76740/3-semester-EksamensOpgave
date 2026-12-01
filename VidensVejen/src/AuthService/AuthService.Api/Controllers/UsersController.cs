@@ -136,6 +136,17 @@ public class UsersController(
     {
         try
         {
+            var userId = UserHelper.GetCurrentUserId(HttpContext.User);
+
+            if (userId == null)
+                return Unauthorized("Incorrect permission");
+
+            if (userId != id &&
+                UserHelper.IsValidPermission(HttpContext.User, "User.Edit") == false)
+            {
+                return Forbid();
+            }
+
             var email = await updateUserEmail.HandleAsync(request.AsEmailCommand(id));
 
             return Ok(email.AsEmailResponse());
@@ -163,6 +174,17 @@ public class UsersController(
     {
         try
         {
+            var userId = UserHelper.GetCurrentUserId(HttpContext.User);
+
+            if (userId == null)
+                return Unauthorized("Incorrect permission");
+
+            if (userId != id &&
+                UserHelper.IsValidPermission(HttpContext.User, "User.Edit") == false)
+            {
+                return Forbid();
+            }
+
             await updateUserPassword.HandleAsync(request.AsPasswordCommand(id));
 
             return Ok();

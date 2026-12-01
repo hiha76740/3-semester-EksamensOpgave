@@ -16,8 +16,10 @@ builder.Services.AddRepositoryDI();
 builder.Services.AddQueryDI();
 builder.Services.AddStorageDI(themeImageDirectory);
 builder.Services.AddInternalServicesDI();
-
 builder.Services.AddSingleton(builder.Configuration);
+
+builder.Services.AddVidensVejenAuthentication(builder);
+builder.Services.AddVidensVejenAuthorization();
 
 builder.Services.AddControllers();
 

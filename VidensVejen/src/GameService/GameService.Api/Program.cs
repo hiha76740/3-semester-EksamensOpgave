@@ -18,6 +18,9 @@ builder.Services.AddEventPublisherDI();
 builder.Services.AddInternalServicesDI();
 builder.Services.AddDaprClient();
 
+builder.Services.AddVidensVejenAuthentication(builder);
+builder.Services.AddVidensVejenAuthorization();
+
 builder.Services.AddControllers();
 
 var serviceName = builder.Environment.ApplicationName[..^4];

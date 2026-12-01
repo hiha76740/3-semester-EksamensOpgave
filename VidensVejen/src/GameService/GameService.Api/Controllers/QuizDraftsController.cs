@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using GameService.Api.Mappers.Quizzes;
 using GameService.FacadeLib.Commands.Interfaces;
 using GameService.FacadeLib.Queries.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using VidensVejen.ContractsLib.Requests.GameService.Drafts;
 using VidensVejen.ContractsLib.Responses.GameService.Drafts;
@@ -20,6 +21,7 @@ public class QuizDraftsController(
     ) : ControllerBase
 {
     [HttpPost]
+    [Authorize(Policy = "Game.Edit")]
     [EndpointSummary("Create a quiz draft")]
     [EndpointDescription("Creates a new quiz draft. Every field may be empty until the draft is published")]
     [ProducesResponseType<QuizDraftIdResponse>(StatusCodes.Status200OK, "Application/json", Description = "Returns the id of the created quiz draft")]
@@ -41,6 +43,7 @@ public class QuizDraftsController(
     }
 
     [HttpGet("{id:guid}")]
+    [Authorize("Games.Editor")]
     [EndpointSummary("Get a quiz draft")]
     [EndpointDescription("Gets a single quiz draft so it can be opened and edited again")]
     [ProducesResponseType<QuizDraftResponse>(StatusCodes.Status200OK, "Application/json", Description = "Returns the requested quiz draft")]
@@ -65,6 +68,7 @@ public class QuizDraftsController(
     }
 
     [HttpGet]
+    [Authorize("Games.Access")]
     [EndpointSummary("Get quiz drafts")]
     [EndpointDescription("Gets all quiz drafts")]
     [ProducesResponseType<List<QuizDraftResponse>>(StatusCodes.Status200OK, "Application/json", Description = "Returns all quiz drafts")]
@@ -91,6 +95,7 @@ public class QuizDraftsController(
     }
 
     [HttpPut("{id:guid}")]
+    [Authorize(Policy = "Game.Edit")]
     [EndpointSummary("Update a quiz draft")]
     [EndpointDescription("Saves the quiz draft. Every field may be empty until the draft is published")]
     [ProducesResponseType(StatusCodes.Status200OK, Description = "Quiz draft was saved successfully")]
@@ -117,6 +122,7 @@ public class QuizDraftsController(
     }
 
     [HttpDelete("{id:guid}")]
+    [Authorize(Policy = "Game.Edit")]
     [EndpointSummary("Delete a quiz draft")]
     [EndpointDescription("Delete a single quiz draft so it can be opened and edited again")]
     [ProducesResponseType(StatusCodes.Status204NoContent, Description = "Draft was deleted successfully")]

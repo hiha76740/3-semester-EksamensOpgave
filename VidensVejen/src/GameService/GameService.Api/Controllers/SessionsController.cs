@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using GameService.Api.Mappers.Sessions;
 using GameService.FacadeLib.Commands.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using VidensVejen.ContractsLib.Requests.GameService.Sessions;
 using VidensVejen.ContractsLib.Responses.GameService.Sessions;
@@ -18,6 +19,7 @@ public class SessionsController(
     ) : ControllerBase
 {
     [HttpPost]
+    [AllowAnonymous]
     [EndpointSummary("Start a session")]
     [EndpointDescription("Starts a new game session on a published quiz. Returns the quiz without the correct answers")]
     [ProducesResponseType<StartSessionResponse>(StatusCodes.Status201Created, "Application/json", Description = "Returns the session id and the quiz to play")]
@@ -45,6 +47,7 @@ public class SessionsController(
     }
 
     [HttpPost("{id:guid}/answers")]
+    [AllowAnonymous]
     [EndpointSummary("Answer a question")]
     [EndpointDescription("Answers a question in the session. The answer is validated in GameService and is final")]
     [ProducesResponseType<AnswerResultResponse>(StatusCodes.Status200OK, "Application/json", Description = "Returns whether the answer was correct, the feedback and the correct answer")]
@@ -71,6 +74,7 @@ public class SessionsController(
     }
 
     [HttpPost("{id:guid}/finish")]
+    [AllowAnonymous]
     [EndpointSummary("Finish a session")]
     [EndpointDescription("Finishes the session when every question is answered and returns the score")]
     [ProducesResponseType<SessionScoreResponse>(StatusCodes.Status200OK, "Application/json", Description = "Returns the number of correct answers out of all questions and the percentage")]

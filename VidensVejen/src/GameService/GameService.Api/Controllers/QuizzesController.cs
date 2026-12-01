@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using GameService.Api.Mappers.Quizzes;
 using GameService.FacadeLib.Commands.Interfaces;
 using GameService.FacadeLib.Queries.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using VidensVejen.ContractsLib.Requests.GameService.Quizzes;
 using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
@@ -19,6 +20,7 @@ public class QuizzesController(
     ) : ControllerBase
 {
     [HttpPost]
+    [Authorize(Policy = "Game.Publish")]
     [EndpointSummary("Publish a quiz.")]
     [EndpointDescription("Publish a quiz from the request and deletes the quiz draft in the same transaction.")]
     [ProducesResponseType(StatusCodes.Status200OK, Description = "Quiz published successfully.")]
@@ -47,6 +49,7 @@ public class QuizzesController(
     }
 
     [HttpGet("{id:guid}")]
+    [AllowAnonymous]
     [EndpointSummary("Get a quiz")]
     [EndpointDescription("Gets a single instance of quiz")]
     [ProducesResponseType<QuizResponse>(StatusCodes.Status200OK, "Application/json", Description = "Returns a single instance of the requested quiz")]
@@ -71,6 +74,7 @@ public class QuizzesController(
     }
 
     [HttpGet]
+    [AllowAnonymous]
     [EndpointSummary("Get quizzes for an exhibition")]
     [EndpointDescription("Gets all quizzes for an exhibition. Every quiz can be played, drafts are not included")]
     [ProducesResponseType<List<QuizResponse>>(StatusCodes.Status200OK, "Application/json", Description = "Returns the quizzes for the exhibition")]
@@ -98,6 +102,7 @@ public class QuizzesController(
     }
 
     [HttpGet("admin")]
+    [Authorize(Policy = "Games.Access")]
     [EndpointSummary("Get quizzes")]
     [EndpointDescription("Gets all instances of published quizzes.")]
     [ProducesResponseType<List<QuizResponse>>(StatusCodes.Status200OK, "Application/json", Description = "Returns all published quizzes")]
@@ -124,6 +129,7 @@ public class QuizzesController(
     }
 
     [HttpDelete("{id:guid}")]
+    [Authorize(Policy = "Game.Delete")]
     [EndpointSummary("Delete a quiz")]
     [EndpointDescription("Deletes a single instance of a quiz")]
     [ProducesResponseType(StatusCodes.Status204NoContent, Description = "Quiz was deleted successfully")]

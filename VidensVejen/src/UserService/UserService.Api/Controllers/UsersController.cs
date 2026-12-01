@@ -1,9 +1,11 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using UserService.Api.Mappers;
 using UserService.FacadeLib.Commands.Interfaces;
 using UserService.FacadeLib.Queries.Interfaces;
+using VidensVejen.BuildingBlocksLib.Helpers;
 using VidensVejen.ContractsLib.Requests.UserService;
 using VidensVejen.ContractsLib.Responses.UserService;
 using VidensVejen.SharedKernelLib.Exceptions;
@@ -19,6 +21,7 @@ public class UsersController(
     ) : ControllerBase
 {
     [HttpGet]
+    [Authorize(Policy = "Users.Access")]
     [EndpointSummary("Get all users")]
     [EndpointDescription("Gets the details of all instances of user")]
     [ProducesResponseType<IReadOnlyList<UserResponse>>(StatusCodes.Status200OK, "Application/json", Description = "Returns a list of all users")]
@@ -46,6 +49,7 @@ public class UsersController(
 
 
     [HttpGet("{id:guid}")]
+    [Authorize(Policy = "Users.Profile")]
     [EndpointSummary("Get a user")]
     [EndpointDescription("Gets the details of a single instance of a user")]
     [ProducesResponseType<UserResponse>(StatusCodes.Status200OK, "Application/json", Description = "Returns a single user")]
@@ -70,10 +74,14 @@ public class UsersController(
     }
 
     [HttpPut("{id:guid}")]
+    [Authorize]
     [EndpointSummary("Update a user")]
     [EndpointDescription("Updates the details of a single instance of a user")]
     [ProducesResponseType<UserResponse>(StatusCodes.Status200OK, "Application/json", Description = "Returns the updated user")]
     [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to update the requested user")]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized, Description = "User needs to be logged in")]
+    [ProducesResponseType(StatusCodes.Status403Forbidden, Description = "User do not have correct permissions")]
+
     [ProducesResponseType(StatusCodes.Status404NotFound, Description = "User was not found")]
     public async Task<ActionResult<UserResponse>> UpdateUser(
         [Required][Description("A unique identifier for a user")] Guid id,
@@ -81,6 +89,17 @@ public class UsersController(
     {
         try
         {
+            var userId = UserHelper.GetCurrentUserId(HttpContext.User);
+
+            if (userId == null)
+                return Unauthorized("Incorrect permission");
+
+            if (userId != id &&
+                UserHelper.IsValidPermission(HttpContext.User, "User.Edit") == false)
+            {
+                return Forbid();
+            }
+
             var dto = await updateUser.HandleAsync(request.AsUpdateCommand(id));
 
             return Ok(dto.AsResponse());

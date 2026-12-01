@@ -80,10 +80,22 @@ public static class AuthenticationDI
                 });
             }
 
+            options.AddPolicy("Images.Access", policy => policy.RequireAuthenticatedUser()
+                .RequireClaim(CustomClaimTypes.Permission, "Image.Read", "Image.Delete"));
             options.AddPolicy("Users.Access", policy => policy.RequireAuthenticatedUser()
                 .RequireClaim(CustomClaimTypes.Permission, "User.Read", "User.Create", "User.Edit", "User.Delete"));
+            options.AddPolicy("Users.Profile", policy => policy.RequireAuthenticatedUser()
+                .RequireClaim(CustomClaimTypes.Permission, "User.Read", "User.Edit"));
             options.AddPolicy("Users.List", policy => policy.RequireAuthenticatedUser()
                 .RequireClaim(CustomClaimTypes.Permission, "User.Read", "User.Edit", "User.Delete"));
+            options.AddPolicy("Exhibitions.Access", policy => policy.RequireAuthenticatedUser()
+                .RequireClaim(CustomClaimTypes.Permission, "Exhibition.Read", "Exhibition.Edit", "Exhibition.Publish", "Exhibition.Delete"));
+            options.AddPolicy("Exhibitions.Editor", policy => policy.RequireAuthenticatedUser()
+                .RequireClaim(CustomClaimTypes.Permission, "Exhibition.Edit", "Exhibition.Publish"));
+            options.AddPolicy("Games.Access", policy => policy.RequireAuthenticatedUser()
+                .RequireClaim(CustomClaimTypes.Permission, "Game.Read", "Game.Edit", "Game.Publish", "Game.Delete"));
+            options.AddPolicy("Games.Editor", policy => policy.RequireAuthenticatedUser()
+                .RequireClaim(CustomClaimTypes.Permission, "Game.Edit", "Game.Publish"));
         });
 
         return services;

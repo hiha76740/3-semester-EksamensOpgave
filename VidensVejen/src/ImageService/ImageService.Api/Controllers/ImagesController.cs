@@ -4,6 +4,7 @@ using ImageService.Api.Mappers;
 using ImageService.FacadeLib.Commands.DTOs;
 using ImageService.FacadeLib.Commands.Interfaces;
 using ImageService.FacadeLib.Queries.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using VidensVejen.ContractsLib.Requests.ImageService;
 using VidensVejen.ContractsLib.Responses.ImageService;
@@ -21,6 +22,7 @@ public class ImagesController(
     ) : ControllerBase
 {
     [HttpGet("{id:guid}")]
+    [AllowAnonymous]
     [EndpointSummary("Get url for image")]
     [EndpointDescription("Gets the url for the requested image")]
     [ProducesResponseType<ImageUrlResponse>(StatusCodes.Status200OK, "Application/json", Description = "Returns the url for the requested image")]
@@ -52,6 +54,7 @@ public class ImagesController(
     }
 
     [HttpDelete("{id:guid}")]
+    [Authorize(Policy = "Image.Delete")]
     [EndpointSummary("Delete a image")]
     [EndpointDescription("Deletes the requested image")]
     [ProducesResponseType(StatusCodes.Status204NoContent, Description = "Deletion of requested image completed successfully")]
@@ -84,6 +87,7 @@ public class ImagesController(
     }
 
     [HttpPost]
+    [AllowAnonymous]
     [RequestSizeLimit(6 * 1024 * 1024)]
     [EndpointSummary("Upload and save a image")]
     [EndpointDescription("Uploads and saves a single image")]
@@ -123,6 +127,7 @@ public class ImagesController(
     }
 
     [HttpGet("exists")]
+    [AllowAnonymous]
     [EndpointSummary("Check image exists")]
     [EndpointDescription("Checks if the requested image exists")]
     [ProducesResponseType<bool>(StatusCodes.Status200OK, "application/json", Description = "Returns true if image exists")]
@@ -144,6 +149,7 @@ public class ImagesController(
     }
 
     [HttpGet]
+    [Authorize(Policy = "Images.Access")]
     [EndpointSummary("Get all images")]
     [EndpointDescription("Gets all instances of a image")]
     [ProducesResponseType<IReadOnlyList<ImageResponse>>(StatusCodes.Status200OK, "Application/json", Description = "Returns a list of all images")]
