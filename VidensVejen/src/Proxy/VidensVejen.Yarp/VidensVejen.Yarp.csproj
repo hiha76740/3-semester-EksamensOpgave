@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\VidensVejen.ServiceDefaults\VidensVejen.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\Shared\VidensVejen.BuildingBlocksLib\VidensVejen.BuildingBlocksLib.csproj" />
   </ItemGroup>
 
 </Project>

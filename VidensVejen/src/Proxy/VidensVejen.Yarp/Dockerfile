@@ -19,6 +19,8 @@ ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["src/Proxy/VidensVejen.Yarp/VidensVejen.Yarp.csproj", "src/Proxy/VidensVejen.Yarp/"]
 COPY ["VidensVejen.ServiceDefaults/VidensVejen.ServiceDefaults.csproj", "VidensVejen.ServiceDefaults/"]
+COPY ["src/Shared/VidensVejen.BuildingBlocksLib/VidensVejen.BuildingBlocksLib.csproj", "src/Shared/VidensVejen.BuildingBlocksLib/"]
+COPY ["src/Shared/VidensVejen.ContractsLib/VidensVejen.ContractsLib.csproj", "src/Shared/VidensVejen.ContractsLib/"]
 RUN dotnet restore "./src/Proxy/VidensVejen.Yarp/VidensVejen.Yarp.csproj"
 COPY . .
 WORKDIR "/src/src/Proxy/VidensVejen.Yarp"

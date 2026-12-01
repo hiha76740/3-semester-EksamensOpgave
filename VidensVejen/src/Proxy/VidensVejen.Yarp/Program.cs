@@ -1,3 +1,4 @@
+using VidensVejen.BuildingBlocksLib.DependencyInjection;
 using VidensVejen.Yarp.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,7 +11,8 @@ builder.Services.AddVidensVejenCors(corsPolicyName);
 builder.Services.AddReverseProxy()
     .LoadFromConfig(builder.Configuration.GetSection("YARP"));
 
-// call AddVidensVejenAuthentication
+builder.Services.AddVidensVejenAuthentication(builder);
+builder.Services.AddVidensVejenAuthorization();
 
 var app = builder.Build();
 
@@ -25,8 +27,8 @@ else
 
 app.UseCors(corsPolicyName);
 
-// Call UseAuthentication
-// Call UseAuthorization
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapReverseProxy();
 
