@@ -113,11 +113,6 @@ namespace AuthService.InfrastructureLib.Migrations
                         },
                         new
                         {
-                            Id = new Guid("e48eb056-2c92-4642-90a9-dd685edb7222"),
-                            Name = "Image.Upload"
-                        },
-                        new
-                        {
                             Id = new Guid("f5ad63ca-85e0-40f8-9315-f6f7cd088408"),
                             Name = "Image.Delete"
                         },
