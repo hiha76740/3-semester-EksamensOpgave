@@ -12,7 +12,6 @@ public class ExhibitionPreviewComponentTests : BunitContext
         Services.AddSingleton(_images.Object);
         Services.AddSingleton(_quizzes.Object);
         _images.Setup(s => s.GetUrlAsync(It.IsAny<Guid>())).ReturnsAsync("/image.png");
-        _quizzes.Setup(s => s.GetPublishedForExhibitionAsync(It.IsAny<Guid>())).ReturnsAsync([]);
     }
 
     [Fact]
@@ -48,7 +47,7 @@ public class ExhibitionPreviewComponentTests : BunitContext
         Assert.Equal("#ABCDEF", menu.Exhibition.Subjects[0].TextColor);
         _images.Verify(s => s.GetUrlAsync(mascotId), Times.Once);
         _images.Verify(s => s.GetUrlAsync(frameId), Times.Once);
-        _quizzes.Verify(s => s.GetPublishedForExhibitionAsync(id), Times.Once);
+        _quizzes.VerifyNoOtherCalls();
     }
 
     [Fact]
@@ -96,8 +95,13 @@ public class ExhibitionPreviewComponentTests : BunitContext
     {
         // Arrange
         _images.Setup(s => s.GetUrlAsync(It.IsAny<Guid>())).ThrowsAsync(new HttpRequestException("Unavailable"));
-        _quizzes.Setup(s => s.GetPublishedForExhibitionAsync(It.IsAny<Guid>())).ThrowsAsync(new HttpRequestException("Unavailable"));
-        var model = new ExhibitionInputModel { Subjects = [], ExhibitionName = "Affald" };
+        var quizId = Guid.NewGuid();
+        _quizzes.Setup(s => s.GetPublishedAsync(quizId)).ThrowsAsync(new HttpRequestException("Unavailable"));
+        var model = new ExhibitionInputModel
+        {
+            Subjects = [new ExhibitionSubjectInputModel { IsQuiz = true, QuizId = quizId }],
+            ExhibitionName = "Affald"
+        };
 
         // Act
         var cut = Render<ExhibitionPreviewComponent>(p => p.Add(c => c.Model, model)

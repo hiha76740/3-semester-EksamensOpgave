@@ -6,7 +6,7 @@ public class HomeTests : BunitContext
     private readonly Mock<IGameService> _games = new();
     private readonly Mock<IImageService> _images = new();
     private readonly Mock<IStatisticsService> _statistics = new();
-    private readonly ExhibitionResponse _exhibition = KioskTestData.Exhibition();
+    private readonly ExhibitionResponse _exhibition;
     private readonly QuizResponse _quiz;
     private readonly StartSessionResponse _session;
 
@@ -18,12 +18,14 @@ public class HomeTests : BunitContext
         Services.AddSingleton(_games.Object);
         Services.AddSingleton(_images.Object);
         Services.AddSingleton(_statistics.Object);
-        _quiz = KioskTestData.Quiz(_exhibition.Id);
+        var exhibition = KioskTestData.Exhibition();
+        _quiz = KioskTestData.Quiz(exhibition.Id);
+        _exhibition = exhibition with { Subjects = [.. exhibition.Subjects, exhibition.Subjects[0] with { QuizId = _quiz.Id }] };
         _session = KioskTestData.Session(_quiz);
         _exhibitions.Setup(s => s.GetNamesAsync()).ReturnsAsync(
             [new ExhibitionNameResponse(_exhibition.Id, _exhibition.Title, [])]);
         _exhibitions.Setup(s => s.GetAsync(_exhibition.Id)).ReturnsAsync(_exhibition);
-        _games.Setup(s => s.GetQuizzesAsync(_exhibition.Id)).ReturnsAsync([_quiz]);
+        _games.Setup(s => s.GetQuizAsync(_quiz.Id)).ReturnsAsync(_quiz);
         _games.Setup(s => s.StartAsync(_quiz.Id)).ReturnsAsync(_session);
         _games.Setup(s => s.AnswerAsync(_session.SessionId, It.IsAny<AnswerQuestionRequest>()))
             .ReturnsAsync(new AnswerResultResponse(true, "Ja", "Yes", "Glas", "Glass"));
@@ -46,7 +48,8 @@ public class HomeTests : BunitContext
         Assert.Equal(_exhibition, cut.FindComponent<ExhibitionMenuComponent>().Instance.Exhibition);
         Assert.Equal("/mascot.png", cut.FindComponent<ExhibitionMenuComponent>().Instance.MascotUrl);
         Assert.Equal("/frame.png", cut.Find("img.kiosk-frame").GetAttribute("src"));
-        _games.Verify(s => s.GetQuizzesAsync(_exhibition.Id), Times.Once);
+        _games.Verify(s => s.GetQuizAsync(_quiz.Id), Times.Once);
+        _games.Verify(s => s.GetQuizzesAsync(It.IsAny<Guid>()), Times.Never);
     }
 
     [Fact]

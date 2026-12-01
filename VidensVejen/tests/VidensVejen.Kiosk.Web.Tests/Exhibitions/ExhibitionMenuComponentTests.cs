@@ -28,15 +28,17 @@ public class ExhibitionMenuComponentTests : BunitContext
     }
 
     [Fact]
-    public void Click_GivenSubjectOrQuiz_ReturnsSelectedObject()
+    public void Click_GivenLinkedAndOldQuiz_ShowsOnlyLinkedQuizInSubjectOrder()
     {
         // Arrange
         var exhibition = KioskTestData.Exhibition();
         var quiz = KioskTestData.Quiz(exhibition.Id);
+        var oldQuiz = quiz with { Id = Guid.NewGuid() };
+        exhibition = exhibition with { Subjects = [.. exhibition.Subjects, exhibition.Subjects[0] with { QuizId = quiz.Id }] };
         SubjectResponse? selectedSubject = null;
         QuizResponse? selectedQuiz = null;
         var cut = Render<ExhibitionMenuComponent>(p => p
-            .Add(c => c.Exhibition, exhibition).Add(c => c.Quizzes, [quiz])
+            .Add(c => c.Exhibition, exhibition).Add(c => c.Quizzes, [oldQuiz, quiz])
             .Add(c => c.OpenSubject, value => selectedSubject = value)
             .Add(c => c.OpenQuiz, value => selectedQuiz = value));
 
@@ -45,6 +47,7 @@ public class ExhibitionMenuComponentTests : BunitContext
         cut.FindAll("button")[1].Click();
 
         // Assert
+        Assert.Equal(2, cut.FindAll("button").Count);
         Assert.Same(exhibition.Subjects[0], selectedSubject);
         Assert.Same(quiz, selectedQuiz);
         Assert.Equal("logo.png", cut.Find("img").GetAttribute("src"));

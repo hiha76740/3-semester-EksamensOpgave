@@ -27,13 +27,6 @@
                               Disabled="@(item.QuizId.HasValue && linkedQuiz == null)"
                               Click="() => OpenItemAsync(item, linkedQuiz)" Text="@title" />
             }
-
-            @foreach (var quiz in Quizzes.Where(quiz => Exhibition.Subjects.Any(item => item.QuizId == quiz.Id) == false))
-            {
-                <RadzenButton class="tile"
-                              Style="background: #a84d13"
-                              Click="() => OpenQuiz.InvokeAsync(quiz)" Text="@KioskLanguage.Text(English, quiz.Title, quiz.TitleEn)" />
-            }
         </nav>
     </RadzenStack>
 </div>

@@ -140,8 +140,15 @@
 
 .kiosk ::deep .rz-progressbar {
     width: 100%;
-    height: 24px
+    height: 24px;
+    margin-bottom: 1rem;
+    border-radius: 999px;
+    overflow: hidden;
 }
+
+    .kiosk ::deep .rz-progressbar .rz-progressbar-value {
+        border-radius: inherit;
+    }
 
 .kiosk ::deep .rz-button.correct {
     background: #dcebcf;

@@ -154,16 +154,11 @@
     private async Task OpenExhibition(Guid id)
     {
         var loadedExhibition = await Exhibitions.GetAsync(id);
-        var loadedQuizzes = (await Games.GetQuizzesAsync(id)).ToList();
+        var loadedQuizzes = new List<QuizResponse>();
         var linkedQuizIds = loadedExhibition.Subjects
             .Select(item => item.QuizId).OfType<Guid>().Distinct();
         foreach (var quizId in linkedQuizIds)
         {
-            if (loadedQuizzes.Any(quiz => quiz.Id == quizId))
-            {
-                continue;
-            }
-
             try
             {
                 loadedQuizzes.Add(await Games.GetQuizAsync(quizId));

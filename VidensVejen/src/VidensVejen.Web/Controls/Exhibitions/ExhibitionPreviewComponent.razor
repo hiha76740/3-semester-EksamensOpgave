@@ -57,26 +57,9 @@ else
         mascotUrl = await GetPreviewImageAsync(Model.MascotFile, MascotImageId);
         frameUrl = await GetPreviewImageAsync(Model.FrameFile, FrameImageId);
 
-        if (ExhibitionId != Guid.Empty)
-        {
-            try
-            {
-                quizzes = await Quizzes.GetPublishedForExhibitionAsync(ExhibitionId);
-            }
-            catch (Exception exception) when (exception is HttpRequestException or JsonException or OperationCanceledException)
-            {
-                previewIncomplete = true;
-            }
-        }
-
-        var previewQuizzes = quizzes.ToList();
+        var previewQuizzes = new List<QuizResponse>();
         foreach (var id in subjects.Select(subject => subject.QuizId).OfType<Guid>().Distinct())
         {
-            if (previewQuizzes.Any(quiz => quiz.Id == id))
-            {
-                continue;
-            }
-
             try
             {
                 previewQuizzes.Add(await Quizzes.GetPublishedAsync(id));
