@@ -45,7 +45,7 @@ public class UsersController(
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = "Users.List")]
+    [Authorize(Policy = "Users.Profile")]
     [EndpointSummary("Get a user")]
     [EndpointDescription("Gets the details of a single instance of a user")]
     [ProducesResponseType<AuthUserResponse>(StatusCodes.Status200OK, "application/json", Description = "Returns a single user")]

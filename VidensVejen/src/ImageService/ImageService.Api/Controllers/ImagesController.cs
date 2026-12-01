@@ -87,7 +87,7 @@ public class ImagesController(
     }
 
     [HttpPost]
-    [AllowAnonymous]
+    [Authorize(Policy = "Exhibition.Edit")]
     [RequestSizeLimit(6 * 1024 * 1024)]
     [EndpointSummary("Upload and save a image")]
     [EndpointDescription("Uploads and saves a single image")]

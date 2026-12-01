@@ -21,7 +21,7 @@ public class UsersController(
     ) : ControllerBase
 {
     [HttpGet]
-    [Authorize(Policy = "Users.Access")]
+    [Authorize(Policy = "Users.List")]
     [EndpointSummary("Get all users")]
     [EndpointDescription("Gets the details of all instances of user")]
     [ProducesResponseType<IReadOnlyList<UserResponse>>(StatusCodes.Status200OK, "Application/json", Description = "Returns a list of all users")]
@@ -49,17 +49,34 @@ public class UsersController(
 
 
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = "Users.Profile")]
+    [Authorize]
     [EndpointSummary("Get a user")]
     [EndpointDescription("Gets the details of a single instance of a user")]
     [ProducesResponseType<UserResponse>(StatusCodes.Status200OK, "Application/json", Description = "Returns a single user")]
     [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to get the requested user")]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized, Description = "User needs to be logged in")]
+    [ProducesResponseType(StatusCodes.Status403Forbidden, Description = "User do not have correct permissions")]
     [ProducesResponseType(StatusCodes.Status404NotFound, Description = "User was not found")]
     public async Task<ActionResult<UserResponse>> GetUser(
         [Required][Description("A unique identifier for a user")] Guid id)
     {
         try
         {
+            var user = HttpContext.User;
+            var userId = UserHelper.GetCurrentUserId(user);
+
+            if (userId == null)
+            {
+                return Unauthorized();
+            }
+
+            if (userId.Value != id &&
+                UserHelper.IsValidPermission(user, "User.Read") == false &&
+                UserHelper.IsValidPermission(user, "User.Edit") == false)
+            {
+                return Forbid();
+            }
+
             var dto = await queries.GetUserByIdAsync(id);
 
             if (dto == null)

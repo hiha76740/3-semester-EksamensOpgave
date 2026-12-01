@@ -67,7 +67,7 @@ public class ExhibitionDraftController(
     }
 
     [HttpPost]
-    [Authorize(Policy = "Exhibitions.Edit")]
+    [Authorize(Policy = "Exhibition.Edit")]
     [EndpointSummary("Create an exhibition draft")]
     [EndpointDescription("Creates a new instance of ExhibitionDraft")]
     [ProducesResponseType(StatusCodes.Status200OK, Description = "Exhibition draft created successfully")]
@@ -87,7 +87,7 @@ public class ExhibitionDraftController(
     }
 
     [HttpPost("from-exhibition/{exhibitionId:guid}")]
-    [Authorize(Policy = "Exhibitions.Edit")]
+    [Authorize(Policy = "Exhibition.Edit")]
     [EndpointSummary("Create an edit draft for a published exhibition")]
     [ProducesResponseType<CreatedExhibitionRevisionResponse>(StatusCodes.Status200OK, Description = "Returns the revision draft identifier and row version")]
     [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to create edit draft")]
@@ -115,7 +115,7 @@ public class ExhibitionDraftController(
     }
 
     [HttpPut("{id:guid}")]
-    [Authorize(Policy = "Exhibitions.Edit")]
+    [Authorize(Policy = "Exhibition.Edit")]
     [EndpointSummary("Update exhibition draft")]
     [EndpointDescription("Saves the exhibition draft. Every field may be empty until the draft is published")]
     [ProducesResponseType<ActionResult<UpdateExhibitionDraftResponse>>(StatusCodes.Status200OK, "application/json", Description = "Returns the saved draft row version")]
@@ -144,7 +144,7 @@ public class ExhibitionDraftController(
     }
 
     [HttpDelete("{id:guid}")]
-    [Authorize(Policy = "Exhibitions.Edit")]
+    [Authorize(Policy = "Exhibition.Edit")]
     [EndpointSummary("Delete an exhibition draft")]
     [EndpointDescription("Delete a single exhibition draft")]
     [ProducesResponseType(StatusCodes.Status204NoContent, Description = "Exhibition draft was successfully deleted")]
