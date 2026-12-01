@@ -4,6 +4,7 @@ public class ExhibitionEditorComponentTests : BunitContext
 {
     private ClaimsPrincipal _currentUser = new(new ClaimsIdentity());
     private readonly Mock<IExhibitionService> _exhibitions = new();
+    private readonly Mock<IExhibitionDraftService> _exhibitionsDraft = new();
     private readonly Mock<IQuizService> _quizzes = new();
     private readonly Mock<IImageService> _images = new();
 
@@ -20,6 +21,7 @@ public class ExhibitionEditorComponentTests : BunitContext
             .Returns(() => Task.FromResult(new AuthenticationState(_currentUser)));
         Services.AddSingleton(authentication.Object);
         Services.AddSingleton(_exhibitions.Object);
+        Services.AddSingleton(_exhibitionsDraft.Object);
         Services.AddSingleton(_quizzes.Object);
         Services.AddSingleton(_images.Object);
         _quizzes.Setup(s => s.GetPublishedAsync()).ReturnsAsync([]);
@@ -39,7 +41,7 @@ public class ExhibitionEditorComponentTests : BunitContext
 
         // Assert
         cut.WaitForAssertion(() => Assert.Contains("Du har ikke adgang", cut.Markup));
-        _exhibitions.Verify(s => s.CreateDraftAsync(), Times.Never);
+        _exhibitionsDraft.Verify(s => s.CreateDraftAsync(), Times.Never);
     }
 
     [Fact]
@@ -49,7 +51,7 @@ public class ExhibitionEditorComponentTests : BunitContext
         _currentUser = new ClaimsPrincipal(new ClaimsIdentity(
             [new Claim(CustomClaimTypes.Permission, "Exhibition.Edit")], "Test"));
         var id = Guid.NewGuid();
-        _exhibitions.Setup(s => s.CreateDraftAsync()).ReturnsAsync(id);
+        _exhibitionsDraft.Setup(s => s.CreateDraftAsync()).ReturnsAsync(id);
 
         // Act
         var cut = Render<CascadingAuthenticationState>(parameter => parameter.AddChildContent<CreateExhibition>());
@@ -57,7 +59,7 @@ public class ExhibitionEditorComponentTests : BunitContext
         // Assert
         cut.WaitForAssertion(() =>
         {
-            _exhibitions.Verify(s => s.CreateDraftAsync(), Times.Once);
+            _exhibitionsDraft.Verify(s => s.CreateDraftAsync(), Times.Once);
             Assert.EndsWith($"exhibition/drafts/{id:D}", Services.GetRequiredService<NavigationManager>().Uri);
         });
     }
@@ -72,9 +74,9 @@ public class ExhibitionEditorComponentTests : BunitContext
         var draft = new ExhibitionDraftResponse(id, "Draft", "Draft EN", Guid.NewGuid(), Guid.NewGuid(), "georgia", Guid.NewGuid(), [1],
             [new SubjectDraftResponse(Guid.NewGuid(), "Emne", "Subject", "emne", null, null,
                 null, null, false, "#123456", "#ABCDEF", [])]);
-        _exhibitions.Setup(s => s.GetDraftAsync(id)).ReturnsAsync(draft);
+        _exhibitionsDraft.Setup(s => s.GetDraftAsync(id)).ReturnsAsync(draft);
         UpdateExhibitionDraftRequest? request = null;
-        _exhibitions.Setup(s => s.SaveDraftAsync(id, It.IsAny<UpdateExhibitionDraftRequest>()))
+        _exhibitionsDraft.Setup(s => s.SaveDraftAsync(id, It.IsAny<UpdateExhibitionDraftRequest>()))
             .Callback<Guid, UpdateExhibitionDraftRequest>((_, value) => request = value).ReturnsAsync(new UpdateExhibitionDraftResponse([2]));
         var cut = Render<CascadingAuthenticationState>(parameter => parameter.AddChildContent<ExhibitionEditorComponent>(c => c.Add(x => x.ExistingDraftId,
              id)));
@@ -104,8 +106,8 @@ public class ExhibitionEditorComponentTests : BunitContext
         Assert.Equal("#654321", topic.ButtonColor);
         Assert.Equal("#FEDCBA", topic.TextColor);
         Assert.Equal(new byte[] { 2 }, form.Model.RowVersion);
-        _exhibitions.Verify(s => s.CreateDraftAsync(), Times.Never);
-        _exhibitions.Verify(s => s.SaveDraftAsync(id, It.IsAny<UpdateExhibitionDraftRequest>()), Times.Once);
+        _exhibitionsDraft.Verify(s => s.CreateDraftAsync(), Times.Never);
+        _exhibitionsDraft.Verify(s => s.SaveDraftAsync(id, It.IsAny<UpdateExhibitionDraftRequest>()), Times.Once);
     }
 
     [Fact]
@@ -115,7 +117,7 @@ public class ExhibitionEditorComponentTests : BunitContext
         _currentUser = new ClaimsPrincipal(new ClaimsIdentity(
             [new Claim(CustomClaimTypes.Permission, "Exhibition.Edit")], "Test"));
         var id = Guid.NewGuid();
-        _exhibitions.Setup(s => s.GetDraftAsync(id)).ThrowsAsync(new HttpRequestException("Unavailable"));
+        _exhibitionsDraft.Setup(s => s.GetDraftAsync(id)).ThrowsAsync(new HttpRequestException("Unavailable"));
 
         // Act
         var cut = Render<CascadingAuthenticationState>(parameter => parameter.AddChildContent<ExhibitionEditorComponent>(c => c.Add(x => x.ExistingDraftId,
@@ -142,8 +144,8 @@ public class ExhibitionEditorComponentTests : BunitContext
         var subject = new SubjectDraftResponse(Guid.NewGuid(), "Quiz", "Quiz EN", "quiz", "Beskrivelse",
              "Description", quizId, null, true, "#123456", "#FFFFFF", []);
         var draft = new ExhibitionDraftResponse(id, "Udstilling", "Exhibition", themeId, Guid.NewGuid(), "georgia", sourceId, [1], [subject]);
-        _exhibitions.Setup(s => s.GetDraftAsync(id)).ReturnsAsync(draft);
-        _exhibitions.Setup(s => s.SaveDraftAsync(id, It.IsAny<UpdateExhibitionDraftRequest>())).ReturnsAsync(new UpdateExhibitionDraftResponse([2]));
+        _exhibitionsDraft.Setup(s => s.GetDraftAsync(id)).ReturnsAsync(draft);
+        _exhibitionsDraft.Setup(s => s.SaveDraftAsync(id, It.IsAny<UpdateExhibitionDraftRequest>())).ReturnsAsync(new UpdateExhibitionDraftResponse([2]));
         PublishExhibitionRequest? request = null;
         _exhibitions.Setup(s => s.PublishRevisionAsync(id, It.IsAny<PublishExhibitionRequest>()))
             .Callback<Guid, PublishExhibitionRequest>((_, value) => request = value).Returns(Task.CompletedTask);
@@ -185,8 +187,8 @@ public class ExhibitionEditorComponentTests : BunitContext
         var subject = new SubjectDraftResponse(Guid.NewGuid(), "Quiz", "Quiz EN", "quiz", "Beskrivelse",
              "Description", quizId, null, true, "#123456", "#FFFFFF", []);
         var draft = new ExhibitionDraftResponse(id, "Udstilling", "Exhibition", themeId, Guid.NewGuid(), "georgia", sourceId, [1], [subject]);
-        _exhibitions.Setup(s => s.GetDraftAsync(id)).ReturnsAsync(draft);
-        _exhibitions.Setup(s => s.SaveDraftAsync(id, It.IsAny<UpdateExhibitionDraftRequest>()))
+        _exhibitionsDraft.Setup(s => s.GetDraftAsync(id)).ReturnsAsync(draft);
+        _exhibitionsDraft.Setup(s => s.SaveDraftAsync(id, It.IsAny<UpdateExhibitionDraftRequest>()))
             .ThrowsAsync(new HttpRequestException("Conflict", null, HttpStatusCode.Conflict));
         var cut = Render<CascadingAuthenticationState>(parameter => parameter.AddChildContent<ExhibitionEditorComponent>(c => c.Add(x => x.ExistingDraftId,
              id)));
@@ -213,7 +215,7 @@ public class ExhibitionEditorComponentTests : BunitContext
         var sourceId = Guid.NewGuid();
         var mascotId = Guid.NewGuid();
         var frameId = Guid.NewGuid();
-        _exhibitions.Setup(s => s.GetDraftAsync(draftId)).ReturnsAsync(
+        _exhibitionsDraft.Setup(s => s.GetDraftAsync(draftId)).ReturnsAsync(
             new ExhibitionDraftResponse(draftId, "Draft", "Draft EN", mascotId, frameId, "Georgia", sourceId, [1], []));
         var cut = Render<CascadingAuthenticationState>(p => p.AddChildContent<ExhibitionEditorComponent>(
             c => c.Add(x => x.ExistingDraftId, draftId)));
@@ -233,7 +235,7 @@ public class ExhibitionEditorComponentTests : BunitContext
         Assert.Equal(sourceId, values[nameof(ExhibitionPreviewComponent.ExhibitionId)]);
         Assert.Equal(mascotId, values[nameof(ExhibitionPreviewComponent.MascotImageId)]);
         Assert.Equal(frameId, values[nameof(ExhibitionPreviewComponent.FrameImageId)]);
-        _exhibitions.Verify(s => s.SaveDraftAsync(It.IsAny<Guid>(), It.IsAny<UpdateExhibitionDraftRequest>()), Times.Never);
+        _exhibitionsDraft.Verify(s => s.SaveDraftAsync(It.IsAny<Guid>(), It.IsAny<UpdateExhibitionDraftRequest>()), Times.Never);
         _images.Verify(s => s.UploadImage(It.IsAny<IBrowserFile>(), It.IsAny<long>()), Times.Never);
     }
 }

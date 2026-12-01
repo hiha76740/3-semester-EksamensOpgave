@@ -1,5 +1,6 @@
 @inject IImageService ImageService
 @inject IExhibitionService ExhibitionService
+@inject IExhibitionDraftService ExhibitionDraftService
 @inject IQuizService QuizService
 @inject DialogService Dialog
 @inject NavigationManager NavigationManager
@@ -191,7 +192,7 @@ else
         Guid? newId = null;
         await RunAsync(async () =>
         {
-            newId = await ExhibitionService.CreateDraftAsync();
+            newId = await ExhibitionDraftService.CreateDraftAsync();
         }, "Kladden kunne ikke oprettes.");
         if (newId is Guid id)
         {
@@ -204,7 +205,7 @@ else
         return RunAsync(async () =>
     {
         var id = ExistingDraftId.GetValueOrDefault();
-        var draft = await ExhibitionService.GetDraftAsync(id);
+        var draft = await ExhibitionDraftService.GetDraftAsync(id);
         var subjects = new List<ExhibitionSubjectInputModel>();
         foreach (var saved in draft.SubjectDrafts)
         {
@@ -323,7 +324,7 @@ else
         var request = BuildDraftRequest(input, mascotImageId, frameImageId);
         if (_draftId is Guid id)
         {
-            var response = await ExhibitionService.SaveDraftAsync(id, request);
+            var response = await ExhibitionDraftService.SaveDraftAsync(id, request);
 
             input.RowVersion = response.RowVersion;
 
@@ -335,7 +336,7 @@ else
             throw new InvalidOperationException("The source exhibition is missing.");
         }
 
-        var created = await ExhibitionService.CreateRevisionDraftAsync(sourceId, request);
+        var created = await ExhibitionDraftService.CreateRevisionDraftAsync(sourceId, request);
         _draftId = created.Id;
         input.RowVersion = created.RowVersion;
         return created.Id;
@@ -424,7 +425,7 @@ else
             subject.QuizDraftId = null;
             if (_canEditExhibition)
             {
-                var updateResponse = await ExhibitionService.SaveDraftAsync(id, BuildDraftRequest(input, mascotId, frameId));
+                var updateResponse = await ExhibitionDraftService.SaveDraftAsync(id, BuildDraftRequest(input, mascotId, frameId));
 
                 input.RowVersion = updateResponse.RowVersion;
             }

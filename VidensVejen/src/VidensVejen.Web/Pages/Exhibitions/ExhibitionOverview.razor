@@ -2,6 +2,7 @@
 @attribute [Authorize(Policy = "Exhibitions.Access")]
 
 @inject IExhibitionService ExhibitionService
+@inject IExhibitionDraftService ExhibitionDraftService
 @inject DialogService Dialog
 @inject NavigationManager Navigation
 
@@ -74,7 +75,7 @@
             if (showDrafts)
             {
                 var publishedIds = published.Select(exhibition => exhibition.Id).ToHashSet();
-                drafts = (await ExhibitionService.GetDraftsAsync())
+                drafts = (await ExhibitionDraftService.GetDraftsAsync())
                     .Where(draft => !publishedIds.Contains(draft.Id))
                     .ToArray();
             }
@@ -109,14 +110,18 @@
     private Task DeleteDraftAsync(ExhibitionDraftResponse draft) =>
         ConfirmDeletionAsync(canEdit, "kladde", ExhibitionOverviewComponent.GetDraftName(draft), async () =>
         {
-            await ExhibitionService.DeleteDraftAsync(draft.Id, draft.RowVersion);
+            var request = new DeleteExhibitionDraftRequest(draft.RowVersion);
+
+            await ExhibitionDraftService.DeleteDraftAsync(draft.Id, request);
             drafts = drafts.Where(item => item.Id != draft.Id).ToArray();
         });
 
     private Task DeletePublishedAsync(ExhibitionNameResponse exhibition) =>
         ConfirmDeletionAsync(canDelete, "publiceret udstilling", exhibition.Name, async () =>
         {
-            await ExhibitionService.DeletePublishedAsync(exhibition.Id, exhibition.RowVersion);
+            var request = new DeleteExhibitionRequest(exhibition.RowVersion);
+
+            await ExhibitionService.DeletePublishedAsync(exhibition.Id, request);
             published = published.Where(item => item.Id != exhibition.Id).ToArray();
         });
 
