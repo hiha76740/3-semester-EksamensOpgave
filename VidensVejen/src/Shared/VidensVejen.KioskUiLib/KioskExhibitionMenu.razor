@@ -17,12 +17,18 @@
         <nav class="grid">
             @foreach (var item in Exhibition.Subjects)
             {
+                var linkedQuiz = Quizzes.FirstOrDefault(quiz => quiz.Id == item.QuizId);
+                var title = item.QuizId.HasValue
+                    ? KioskLanguage.Text(English, linkedQuiz?.Title ?? "Quiz", linkedQuiz?.TitleEn)
+                    : KioskLanguage.Text(English, item.Title, item.TitleEn);
+
                 <RadzenButton class="tile"
                               Style="@($"background: {item.ButtonColor}; color: {item.TextColor}")"
-                              Click="() => OpenSubject.InvokeAsync(item)" Text="@KioskLanguage.Text(English, item.Title, item.TitleEn)" />
+                              Disabled="@(item.QuizId.HasValue && linkedQuiz == null)"
+                              Click="() => OpenItemAsync(item, linkedQuiz)" Text="@title" />
             }
 
-            @foreach (var quiz in Quizzes)
+            @foreach (var quiz in Quizzes.Where(quiz => Exhibition.Subjects.Any(item => item.QuizId == quiz.Id) == false))
             {
                 <RadzenButton class="tile"
                               Style="background: #a84d13"
@@ -50,4 +56,14 @@
 
     [Parameter]
     public EventCallback<QuizResponse> OpenQuiz { get; set; }
+
+    private Task OpenItemAsync(SubjectResponse subject, QuizResponse? quiz)
+    {
+        if (quiz != null)
+        {
+            return OpenQuiz.InvokeAsync(quiz);
+        }
+
+        return OpenSubject.InvokeAsync(subject);
+    }
 }

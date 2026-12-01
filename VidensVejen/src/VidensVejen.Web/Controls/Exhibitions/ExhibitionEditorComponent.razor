@@ -534,8 +534,8 @@ else
         for (var i = 0; i < input.Subjects.Count; i++)
         {
             var subject = input.Subjects[i];
-            if (string.IsNullOrWhiteSpace(subject.Title) || string.IsNullOrWhiteSpace(subject.TitleEn)
-                || string.IsNullOrWhiteSpace(subject.Description) || string.IsNullOrWhiteSpace(subject.DescriptionEn))
+            if (!subject.IsQuiz && (string.IsNullOrWhiteSpace(subject.Title) || string.IsNullOrWhiteSpace(subject.TitleEn)
+                || string.IsNullOrWhiteSpace(subject.Description) || string.IsNullOrWhiteSpace(subject.DescriptionEn)))
             {
                 return $"Udfyld titel og beskrivelse på begge sprog for subject {i + 1}.";
             }
@@ -585,11 +585,11 @@ else
             input.Subjects
             .Select(subject => new UpdateSubjectDraftRequest(
                 Guid.Empty,
-                subject.Title,
-                subject.TitleEn,
+                subject.IsQuiz ? string.Empty : subject.Title,
+                subject.IsQuiz ? string.Empty : subject.TitleEn,
                 GetSubjectSlug(subject),
-                subject.Description,
-                subject.DescriptionEn,
+                subject.IsQuiz ? string.Empty : subject.Description,
+                subject.IsQuiz ? string.Empty : subject.DescriptionEn,
                 subject.QuizId,
                 subject.QuizDraftId,
                 subject.IsQuiz,
@@ -627,11 +627,11 @@ else
             frameImageId,
             input.FontKey,
             input.Subjects.Select(s => new PublishSubjectRequest(
-                s.Title,
-                s.TitleEn,
+                s.IsQuiz ? string.Empty : s.Title,
+                s.IsQuiz ? string.Empty : s.TitleEn,
                 GetSubjectSlug(s),
-                s.Description,
-                s.DescriptionEn,
+                s.IsQuiz ? string.Empty : s.Description,
+                s.IsQuiz ? string.Empty : s.DescriptionEn,
                 s.ButtonColor,
                 s.TextColor,
                 s.IsQuiz ? s.QuizId : null,
@@ -671,6 +671,11 @@ else
         if (_sourceExhibitionId.HasValue && !string.IsNullOrWhiteSpace(subject.Slug))
         {
             return subject.Slug;
+        }
+
+        if (subject.IsQuiz && subject.QuizId is Guid quizId)
+        {
+            return $"quiz-{quizId:N}";
         }
 
         return subject.Title.ToLowerInvariant();

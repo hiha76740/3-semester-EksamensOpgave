@@ -15,6 +15,12 @@ internal sealed class GameService(HttpClient httpClient) : IGameService
             ?? throw new JsonException("The quiz list was empty.");
     }
 
+    async Task<QuizResponse> IGameService.GetQuizAsync(Guid quizId)
+    {
+        return await httpClient.GetFromJsonAsync<QuizResponse>($"/quizzes-api/{quizId:D}")
+            ?? throw new JsonException("The quiz response was empty.");
+    }
+
     async Task<StartSessionResponse> IGameService.StartAsync(Guid quizId)
     {
         using var response = await httpClient.PostAsJsonAsync("/sessions-api", new StartSessionRequest(quizId));

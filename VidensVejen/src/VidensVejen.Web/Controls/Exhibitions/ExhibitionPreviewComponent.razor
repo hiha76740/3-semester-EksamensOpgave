@@ -49,7 +49,7 @@ else
             subject.TitleEn,
             subject.Description,
             subject.DescriptionEn,
-            subject.QuizId,
+            subject.IsQuiz ? subject.QuizId : null,
             subject.ButtonColor,
             subject.TextColor,
             [])).ToArray();
@@ -69,6 +69,25 @@ else
             }
         }
 
+        var previewQuizzes = quizzes.ToList();
+        foreach (var id in subjects.Select(subject => subject.QuizId).OfType<Guid>().Distinct())
+        {
+            if (previewQuizzes.Any(quiz => quiz.Id == id))
+            {
+                continue;
+            }
+
+            try
+            {
+                previewQuizzes.Add(await Quizzes.GetPublishedAsync(id));
+            }
+            catch (Exception exception) when (exception is HttpRequestException or JsonException or OperationCanceledException)
+            {
+                previewIncomplete = true;
+            }
+        }
+
+        quizzes = previewQuizzes;
         exhibition = new ExhibitionResponse(ExhibitionId, Model.ExhibitionName, Model.ExhibitionNameEn,
             MascotImageId.GetValueOrDefault(), FrameImageId.GetValueOrDefault(), Model.FontKey, subjects, []);
     }

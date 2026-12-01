@@ -75,38 +75,44 @@ public class Subject
         List<NewTopic> topics
         )
     {
-        if (string.IsNullOrWhiteSpace(title))
-            throw new DomainException("Subject must have a title.");
+        if (quizId != null)
+            QuizId = quizId;
 
-        if (string.IsNullOrWhiteSpace(titleEn))
-            throw new DomainException("Subject must have a english title.");
+        if (quizId == null)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+                throw new DomainException("Subject must have a title.");
 
-        if (string.IsNullOrWhiteSpace(description))
-            throw new DomainException("Subject must have a description.");
+            if (string.IsNullOrWhiteSpace(titleEn))
+                throw new DomainException("Subject must have a english title.");
 
-        if (string.IsNullOrWhiteSpace(descriptionEn))
-            throw new DomainException("Subject must have a english description.");
+            if (string.IsNullOrWhiteSpace(description))
+                throw new DomainException("Subject must have a description.");
 
-        if (string.IsNullOrWhiteSpace(slug))
-            throw new DomainException("Could not set slug, no value.");
+            if (string.IsNullOrWhiteSpace(descriptionEn))
+                throw new DomainException("Subject must have a english description.");
 
-        if (quizId == null && topics.Count == 0)
-            throw new DomainException("A subject must have at least one topic");
+            if (string.IsNullOrWhiteSpace(slug))
+                throw new DomainException("Could not set slug, no value.");
+
+            if (topics.Count == 0)
+                throw new DomainException("A subject must have at least one topic");
+
+            Title = title;
+            TitleEn = titleEn;
+            Description = description;
+            DescriptionEn = descriptionEn;
+            Slug = slug;
+
+            foreach (var topic in topics)
+            {
+                AddTopic(topic);
+            }
+        }
 
         Id = new SubjectId(Guid.NewGuid());
-        Title = title;
-        TitleEn = titleEn;
-        Description = description;
-        DescriptionEn = descriptionEn;
-        Slug = slug;
-        QuizId = quizId;
         Position = position;
         Theme = theme ?? throw new DomainException("Subject must have a theme");
-
-        foreach (var topic in topics)
-        {
-            AddTopic(topic);
-        }
     }
 
 

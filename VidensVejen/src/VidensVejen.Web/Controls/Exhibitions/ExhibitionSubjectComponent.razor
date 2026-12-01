@@ -2,27 +2,32 @@
 @inject IQuizService QuizService
 
 <RadzenStack Gap="0.75rem">
-    <RadzenFormField Text="Titel * (DA)">
-        <RadzenTextBox @bind-Value="Model.Title" />
-    </RadzenFormField>
-    <RadzenFormField Text="Titel * (EN)">
-        <RadzenTextBox @bind-Value="Model.TitleEn" />
-    </RadzenFormField>
-    <RadzenFormField Text="Beskrivelse * (DA)">
-        <RadzenTextArea @bind-Value="Model.Description" Rows="3" />
-    </RadzenFormField>
-    <RadzenFormField Text="Beskrivelse * (EN)">
-        <RadzenTextArea @bind-Value="Model.DescriptionEn" Rows="3" />
-    </RadzenFormField>
     <RadzenStack Orientation="Orientation.Horizontal" Gap="1rem" Wrap="FlexWrap.Wrap">
         <label>Knapfarve <input type="color" @bind="Model.ButtonColor" /></label>
         <label>Tekstfarve <input type="color" @bind="Model.TextColor" /></label>
     </RadzenStack>
     <RadzenStack Orientation="Orientation.Horizontal" AlignItems="AlignItems.Center" Gap="0.5rem">
         <RadzenCheckBox TValue="bool" Name="@($"{Id}-quiz")" @bind-Value="Model.IsQuiz"
-                        @bind-Value:after="LoadQuizOptionsAsync" />
+                        @bind-Value:after="ApplyQuizModeAsync" />
         <RadzenLabel Text="Dette subject er en quiz" Component="@($"{Id}-quiz")" />
     </RadzenStack>
+    @if (!Model.IsQuiz)
+    {
+        <RadzenFormField Text="Titel * (DA)">
+            <RadzenTextBox @bind-Value="Model.Title" />
+        </RadzenFormField>
+        <RadzenFormField Text="Titel * (EN)">
+            <RadzenTextBox @bind-Value="Model.TitleEn" />
+        </RadzenFormField>
+        <RadzenFormField Text="Beskrivelse * (DA)">
+            <RadzenTextArea @bind-Value="Model.Description" Rows="3" />
+        </RadzenFormField>
+        <RadzenFormField Text="Beskrivelse * (EN)">
+            <RadzenTextArea @bind-Value="Model.DescriptionEn" Rows="3" />
+        </RadzenFormField>
+    }
+    
+    
     @if (Model.IsQuiz)
     {
         @if (quizOptionsError)
@@ -63,6 +68,7 @@
         }
         <RadzenButton Text="Tilføj emne" Icon="add" Click="@(() => OpenTopic())" />
     }
+    
 </RadzenStack>
 
 @code {
@@ -91,7 +97,20 @@
     private bool quizOptionsLoading;
     private bool quizOptionsError;
 
-    protected override Task OnParametersSetAsync() => LoadQuizOptionsAsync();
+    protected override Task OnParametersSetAsync() => ApplyQuizModeAsync();
+
+    private Task ApplyQuizModeAsync()
+    {
+        if (Model.IsQuiz)
+        {
+            Model.Title = string.Empty;
+            Model.TitleEn = string.Empty;
+            Model.Description = string.Empty;
+            Model.DescriptionEn = string.Empty;
+        }
+
+        return LoadQuizOptionsAsync();
+    }
 
     private async Task LoadQuizOptionsAsync()
     {

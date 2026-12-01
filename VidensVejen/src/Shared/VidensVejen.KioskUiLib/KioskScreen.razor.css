@@ -80,6 +80,18 @@
         font-size: 28px
     }
 
+    .kiosk ::deep .rz-button.tile {
+        min-width: 0;
+        white-space: normal;
+    }
+
+        .kiosk ::deep .rz-button.tile .rz-button-text {
+            min-width: 0;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.3;
+        }
+
     .kiosk ::deep .panel {
         background: white;
         border: 1px solid #dce4d6;
