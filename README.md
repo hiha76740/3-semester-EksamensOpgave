@@ -39,7 +39,7 @@ dotnet run --project VidensVejen/VidensVejen.AppHost --launch-profile https
 
 Åbn [Aspire-dashboardet](https://localhost:17143) for at se API-adresser, status og logge. AppHost bruger [port 7237 til admin](https://localhost:7237) og [port 7296 til kiosken](https://localhost:7296).
 
-`.env`-opsætningen ovenfor gælder Docker Compose. Brug lokal .NET-konfiguration til de værdier, API’erne skal bruge under Aspire, herunder JWT og eventuelt `BootstrapAdmin:Email` og `BootstrapAdmin:Password` til AuthService. UserService skal have samme `BootstrapAdmin:Email` for at oprette adminprofilen.
+`.env`-opsætningen ovenfor gælder Docker Compose. Brug lokal .NET-konfiguration til de værdier, API’erne og YARP skal bruge under Aspire. Brug samme JWT-nøgle, issuer og audience hos AuthService og de komponenter, der validerer tokenet. Konfigurér eventuelt `BootstrapAdmin:Email` og `BootstrapAdmin:Password` til AuthService. UserService skal have samme `BootstrapAdmin:Email` for at oprette adminprofilen.
 
 ## Prøv løsningen
 
@@ -47,7 +47,7 @@ dotnet run --project VidensVejen/VidensVejen.AppHost --launch-profile https
 
 1. Log ind med den konfigurerede adminmail og startadgangskode.
 2. Åbn **Udstillinger** på `/exhibitions` og opret en kladde. Tilføj emner, og vælg skrifttype, maskot- og rammebillede samt farver til knapper og tekst.
-3. Åbn **Quizzer** på `/games` og opret en quiz til udstillingen. Tilføj spørgsmål, svarmuligheder og feedback. Vælg, om svarknapperne skal stå vertikalt eller horisontalt. Quizzen kan også vælges eller oprettes fra udstillingseditoren.
+3. Åbn **Quizzer** på `/games` og opret en quiz til udstillingen. Tilføj spørgsmål, svarmuligheder og feedback. Vælg, om svarknapperne skal stå vertikalt eller horisontalt. I udstillingseditoren kan du markere et emne som **Er en quiz** og vælge eller oprette den tilknyttede quiz. Når du slår quizvalget til, ryddes emnets egne titler og beskrivelser. Kiosken bruger quizzens titel til knappen og viser den på emnets plads i udstillingen.
 4. Brug **Vis kiosk-preview** i udstillingseditoren til at se udstillingen, som den vises på kiosken. Quiz-editorens preview viser, hvordan titel, instruktion og svarmulighederne til det første spørgsmål vises med det valgte layout.
 5. Publicér quizzen og udstillingen. Fra udstillingsoversigten kan du senere oprette en revisionskladde og publicere ændringer på den oprindelige udstilling.
 
@@ -59,7 +59,7 @@ dotnet run --project VidensVejen/VidensVejen.AppHost --launch-profile https
 
 Når en udstilling er valgt, viser kiosken **Er du der stadig?** efter 90 sekunder uden aktivitet. Tryk **Ja, fortsæt** inden for 10 sekunder for at blive på den aktuelle skærm. Hvis tiden udløber, går kiosken tilbage til den valgte udstillings forside. En eventuel igangværende quiz fjernes fra skærmen, og næste besøgende kan starte en ny runde.
 
-På quizresultatet forsøger kiosken også at vise dagens gennemsnit for quizzen. StatisticsService udstiller gennemsnittet på sit eget API, men YARP mangler ruten for kioskens kald til `/statistics-api`. Kiosken kan derfor vise din score og en besked om, at gæstegennemsnittet er utilgængeligt.
+Quizresultatet viser din score. Kiosken henter også dagens gennemsnit, når StatisticsService har registrerede resultater for quizzen. Kaldet går via `GET /statistics-api/quizzes/{quizId}/average` i YARP. Statistikken opdateres asynkront, så den netop afsluttede runde kan mangle i det første svar.
 
 ### Afprøv quiz og statistik via API
 
@@ -85,7 +85,7 @@ flowchart TD
     dapr --> kafka["Kafka"]
 ```
 
-Diagrammet viser Docker Compose-opsætningen. YARP videresender API-kald til AuthService, UserService, ExhibitionService, GameService og ImageService. Dapr bruger Kafka til de integrationsbeskeder, der sendes via pub/sub.
+Diagrammet viser Docker Compose-opsætningen. YARP videresender API-kald til AuthService, UserService, ExhibitionService, GameService og ImageService. Dapr bruger Kafka til integrationsbeskeder via pub/sub. I Compose matcher sidecarernes app-ID'er de service-ID'er, som API'erne bruger til Dapr-servicekald, fx `exhibitionservice-api` og `imageservice-api`.
 
 | Service | Ansvar |
 | --- | --- |
@@ -110,25 +110,27 @@ AuthService udsteder et JWT med brugerens permissions som claims. Adminfrontende
 | `User.Read` | Se brugerlisten og åbne andres brugerprofiler med læseadgang. |
 | `User.Edit` | Administrere andres profiler, ændre deres permissions og nulstille deres adgangskode. Giver også adgang til brugerlisten. |
 | `User.Delete` | Slette brugere fra brugerlisten. Giver også adgang til brugerlisten. |
-| `Exhibition.Read` | Se udstillingsoversigten med kladder og publicerede udstillinger. |
+| `Exhibition.Read` | Se udstillingsoversigten med kladder og publicerede udstillinger. Åbning af en enkelt kladde kræver `Exhibition.Edit` eller `Exhibition.Publish`. |
 | `Exhibition.Edit` | Oprette, redigere og slette udstillingskladder samt oprette en revisionskladde fra en publiceret udstilling. |
 | `Exhibition.Publish` | Åbne en kladde til publicering og publicere en ny udstilling eller en revision. Hvis udstillingen indeholder quizkladder, der skal publiceres samtidig, kræver editoren også `Game.Publish`. |
 | `Exhibition.Delete` | Slette publicerede udstillinger fra udstillingsoversigten. |
-| `Game.Read` | Se quizoversigten med kladder og publicerede quizzer. |
+| `Game.Read` | Se quizoversigten med kladder og publicerede quizzer. Åbning af en enkelt quizkladde kræver `Game.Edit` eller `Game.Publish`. |
 | `Game.Edit` | Oprette, redigere og slette quizkladder samt kopiere en publiceret quiz til en ny kladde. |
 | `Game.Publish` | Åbne en quizkladde til publicering og publicere den som en quiz. |
 | `Game.Delete` | Slette publicerede quizzer fra quizoversigten. |
 | `Image.Read` | Se billederne i adminfrontendens billedbibliotek. |
 | `Image.Delete` | Åbne billedbiblioteket og slette billeder. |
-| `Image.Upload` | Registreret i AuthService til upload af billeder. Den aktuelle uploadhandling i ImageService har ingen tilknyttet permission-policy. |
+| `Image.Upload` | Registreret i AuthService. Billedupload kræver i den aktuelle kode `Exhibition.Edit`, både i YARP og i ImageService. |
 
 En bruger, der er logget ind, kan åbne **Min profil** og opdatere sine egne profiloplysninger uden `User.Edit`. Visning og redigering af andres permissions i adminfrontenden kræver `User.Edit`.
 
-### Håndhævelse i API'erne
+### Håndhævelse i YARP og API'erne
 
-AuthService bruger permission-policies på brugeroprettelse, opslag af en brugers AuthService-oplysninger, ændring af permissions, nulstilling af adgangskode og sletning af brugere. De konkrete policies kan ses i [AuthServices brugercontroller](VidensVejen/src/AuthService/AuthService.Api/Controllers/UsersController.cs).
+YARP matcher HTTP-metode og rute og anvender den tilknyttede policy, før kaldet videresendes. AuthService, UserService, ExhibitionService, GameService og ImageService håndhæver også adgang i deres egne controllerhandlinger. Sammenlign [YARP-ruterne](VidensVejen/src/Proxy/VidensVejen.Yarp/appsettings.json) med [de fælles policies](VidensVejen/src/Shared/VidensVejen.BuildingBlocksLib/DependencyInjection/AuthenticationDI.cs).
 
-I den aktuelle version har controllerhandlingerne i UserService, ExhibitionService, GameService og ImageService ingen permission-policies på de tilsvarende endpoints. Et skjult menupunkt eller en skjult knap i Blazor begrænser adgangen via brugerfladen. Serveren skal håndhæve den tilsvarende permission for at begrænse direkte API-kald.
+- **Egen profil og andre brugere.** UserService tillader opslag af egen profil for en logget ind bruger. Opslag af en andens profil kræver `User.Read` eller `User.Edit`. Ændringer af andres profiloplysninger kræver `User.Edit`. YARP kræver login på disse ruter, og API'et afgør adgangen ud fra bruger-ID og permissions.
+- **Kladder og publicering.** `Exhibitions.Editor` giver adgang til en enkelt udstillingskladde med enten `Exhibition.Edit` eller `Exhibition.Publish`. `Games.Editor` bruger samme princip for quizkladder. Gem og slet kladder med den relevante `Edit`-permission. Publicér med den relevante `Publish`-permission. Ved udstillingsrevision bruger admin `POST /exhibitions-api/publish-revision/{id}` med revisionskladdens ID.
+- **Kiosken.** Opslag af publicerede udstillinger, quizzer og temabilleder samt quizrunder og statistik har anonyme ruter, så gæster kan bruge kiosken uden login.
 
 ## API-dokumentation og tests
 
