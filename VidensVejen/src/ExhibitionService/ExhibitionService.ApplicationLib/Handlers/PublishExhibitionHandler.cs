@@ -67,12 +67,20 @@ public class PublishExhibitionHandler(
         try
         {
             if (logger.IsEnabled(LogLevel.Information))
-                logger.LogInformation("Beginning to create exhibition with name {ExhibitionName}", command.ExhibtionName);
+                logger.LogInformation("Beginning to publish exhibition with name {ExhibitionName}", command.ExhibtionName);
 
             var mascotId = new ImageId(command.MascotImageId);
+
             var frameId = new ImageId(command.FrameImageId);
 
+            if (logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("Checking for mascot image in ImageService: {MascotId}", mascotId.Value);
+
             var mascotExists = await imageService.ExistsAsync(mascotId);
+
+            if (logger.IsEnabled(LogLevel.Information))
+                logger.LogInformation("Checking for frame image in ImageService: {FrameId}", frameId.Value);
+
             var frameExists = await imageService.ExistsAsync(frameId);
 
             if (mascotExists == false)

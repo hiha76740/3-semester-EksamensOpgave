@@ -1,14 +1,19 @@
+using System.Net.Http.Json;
 using Dapr.Client;
 using ExhibitionService.ApplicationLib.Services;
-using System.Net.Http.Json;
 using ExhibitionService.DomainLib.ValueObjects.ServiceIds;
+using Microsoft.Extensions.Logging;
 
 namespace ExhibitionService.InfrastructureLib.Services;
 /// <summary>
 /// 
 /// </summary>
 /// <param name="daprClient"></param>
-public class ImageService(DaprClient daprClient) : IImageService
+/// <param name="logger"></param>
+public class ImageService(
+    DaprClient daprClient,
+    ILogger<ImageService> logger
+    ) : IImageService
 {
     private readonly HttpClient _client = daprClient.CreateInvokableHttpClient("imageservice-api");
 
@@ -16,11 +21,20 @@ public class ImageService(DaprClient daprClient) : IImageService
 
     async Task<bool> IImageService.ExistsAsync(ImageId imageId)
     {
+        if (logger.IsEnabled(LogLevel.Information))
+            logger.LogInformation("Starting check for image exists with id: {ImageId}", imageId.Value);
+
         using var response = await _client.GetAsync($"{_baseUrl}/exists?id={imageId.Value}");
+
+        if (logger.IsEnabled(LogLevel.Information))
+            logger.LogInformation("Image {Id} came back with status code: {StatusCode}", imageId.Value, response.StatusCode);
 
         response.EnsureSuccessStatusCode();
 
         var result = await response.Content.ReadFromJsonAsync<bool>();
+
+        if (logger.IsEnabled(LogLevel.Information))
+            logger.LogInformation("Image {Id} result is: {Result}", imageId.Value, result);
 
         return result;
     }
