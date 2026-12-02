@@ -25,15 +25,4 @@ public interface IQuizQueries
     /// The resulting quiz, or null if no result is available.
     /// </returns>
     Task<QuizDto?> GetQuizByIdAsync(Guid id);
-
-    /// <summary>
-    /// Retrieves the requested quizzes by exhibition.
-    /// </summary>
-    /// <param name="exhibitionId">
-    /// The identifier of the associated exhibition.
-    /// </param>
-    /// <returns>
-    /// The matching quiz entries.
-    /// </returns>
-    Task<List<QuizDto>> GetQuizzesByExhibitionAsync(Guid exhibitionId);
 }

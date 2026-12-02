@@ -44,3 +44,4 @@ global using Moq.Protected;
 global using System.Net.Http.Json;
 global using System.Text.Json;
 global using Microsoft.AspNetCore.Components.Forms;
+global using VidensVejen.Web.Services;

@@ -9,12 +9,6 @@ namespace VidensVejen.Kiosk.Web.Services;
 
 internal sealed class GameService(HttpClient httpClient) : IGameService
 {
-    async Task<IReadOnlyList<QuizResponse>> IGameService.GetQuizzesAsync(Guid exhibitionId)
-    {
-        return await httpClient.GetFromJsonAsync<IReadOnlyList<QuizResponse>>($"/quizzes-api?exhibitionId={exhibitionId:D}")
-            ?? throw new JsonException("The quiz list was empty.");
-    }
-
     async Task<QuizResponse> IGameService.GetQuizAsync(Guid quizId)
     {
         return await httpClient.GetFromJsonAsync<QuizResponse>($"/quizzes-api/{quizId:D}")

@@ -3,10 +3,9 @@ namespace VidensVejen.Web.Tests.Services;
 public class QuizServiceTests
 {
     [Fact]
-    public async Task GetPublishedForExhibition_GivenId_UsesFilteredEndpoint()
+    public async Task GetPublished_UsesAdminEndpoint()
     {
         // Arrange
-        var exhibitionId = Guid.NewGuid();
         Uri? requested = null;
         var handler = new Mock<HttpMessageHandler>();
         handler.Protected().Setup<Task<HttpResponseMessage>>("SendAsync",
@@ -14,19 +13,18 @@ public class QuizServiceTests
             .Callback<HttpRequestMessage, CancellationToken>((request, _) => requested = request.RequestUri)
             .ReturnsAsync(new HttpResponseMessage(HttpStatusCode.OK) { Content = JsonContent.Create(Array.Empty<QuizResponse>()) });
         using var client = new HttpClient(handler.Object) { BaseAddress = new Uri("https://example.test") };
-        IQuizService service = new VidensVejen.Web.Services.QuizService(client);
+        IQuizService service = new QuizService(client);
 
         // Act
-        var result = await service.GetPublishedForExhibitionAsync(exhibitionId);
+        var result = await service.GetPublishedAsync();
 
         // Assert
         Assert.Empty(result);
-        Assert.Equal($"?exhibitionId={exhibitionId:D}", requested!.Query);
-        Assert.Equal("/quizzes-api", requested.AbsolutePath);
+        Assert.Equal("/quizzes-api/admin", requested!.PathAndQuery);
     }
 
     [Fact]
-    public async Task GetPublishedForExhibition_GivenFailure_Throws()
+    public async Task GetPublished_GivenFailure_Throws()
     {
         // Arrange
         var handler = new Mock<HttpMessageHandler>();
@@ -34,9 +32,9 @@ public class QuizServiceTests
             ItExpr.IsAny<HttpRequestMessage>(), ItExpr.IsAny<CancellationToken>())
             .ReturnsAsync(new HttpResponseMessage(HttpStatusCode.ServiceUnavailable));
         using var client = new HttpClient(handler.Object) { BaseAddress = new Uri("https://example.test") };
-        IQuizService service = new VidensVejen.Web.Services.QuizService(client);
+        IQuizService service = new QuizService(client);
 
         // Act & Assert
-        await Assert.ThrowsAsync<HttpRequestException>(() => service.GetPublishedForExhibitionAsync(Guid.NewGuid()));
+        await Assert.ThrowsAsync<HttpRequestException>(() => service.GetPublishedAsync());
     }
 }

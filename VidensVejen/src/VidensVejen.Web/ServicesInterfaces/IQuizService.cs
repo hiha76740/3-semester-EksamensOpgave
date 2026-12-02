@@ -45,11 +45,6 @@ public interface IQuizService
     Task<IReadOnlyList<QuizResponse>> GetPublishedAsync();
 
     /// <summary>
-    /// Gets the published quizzes that the kiosk lists for an exhibition.
-    /// </summary>
-    Task<IReadOnlyList<QuizResponse>> GetPublishedForExhibitionAsync(Guid exhibitionId);
-
-    /// <summary>
     /// Gets the contents of an existing draft.
     /// </summary>
     Task<QuizDraftResponse> GetDraftAsync(Guid id);

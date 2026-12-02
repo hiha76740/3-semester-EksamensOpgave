@@ -49,7 +49,6 @@ public class HomeTests : BunitContext
         Assert.Equal("/mascot.png", cut.FindComponent<ExhibitionMenuComponent>().Instance.MascotUrl);
         Assert.Equal("/frame.png", cut.Find("img.kiosk-frame").GetAttribute("src"));
         _games.Verify(s => s.GetQuizAsync(_quiz.Id), Times.Once);
-        _games.Verify(s => s.GetQuizzesAsync(It.IsAny<Guid>()), Times.Never);
     }
 
     [Fact]

@@ -78,11 +78,6 @@ public class QuizService(HttpClient httpClient) : IQuizService
         return GetAsync<IReadOnlyList<QuizResponse>>($"{BaseUrl}/admin");
     }
 
-    Task<IReadOnlyList<QuizResponse>> IQuizService.GetPublishedForExhibitionAsync(Guid exhibitionId)
-    {
-        return GetAsync<IReadOnlyList<QuizResponse>>($"{BaseUrl}?exhibitionId={exhibitionId:D}");
-    }
-
     Task<QuizDraftResponse> IQuizService.GetDraftAsync(Guid id)
     {
         return GetAsync<QuizDraftResponse>($"{DraftUrl}/{id:D}");

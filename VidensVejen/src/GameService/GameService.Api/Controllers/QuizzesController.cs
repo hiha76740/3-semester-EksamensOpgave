@@ -83,37 +83,6 @@ public class QuizzesController(
     }
 
     /// <summary>
-    /// Retrieves the requested quizzes.
-    /// </summary>
-    [HttpGet]
-    [AllowAnonymous]
-    [EndpointSummary("Get quizzes for an exhibition")]
-    [EndpointDescription("Gets all quizzes for an exhibition. Every quiz can be played, drafts are not included")]
-    [ProducesResponseType<List<QuizResponse>>(StatusCodes.Status200OK, "Application/json", Description = "Returns the quizzes for the exhibition")]
-    [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to get the quizzes")]
-    public async Task<ActionResult<List<QuizResponse>>> GetQuizzes(
-        [Required][Description("A unique identifier for the exhibition")] Guid exhibitionId)
-    {
-        try
-        {
-            var list = await queries.GetQuizzesByExhibitionAsync(exhibitionId);
-
-            var response = new List<QuizResponse>();
-
-            foreach (var dto in list)
-            {
-                response.Add(dto.AsResponse());
-            }
-
-            return Ok(response);
-        }
-        catch (Exception ex)
-        {
-            return BadRequest(ex.Message);
-        }
-    }
-
-    /// <summary>
     /// Retrieves all published quizzes for the request.
     /// </summary>
     [HttpGet("admin")]
