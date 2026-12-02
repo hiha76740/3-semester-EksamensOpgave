@@ -28,19 +28,23 @@ else
             }
         </KioskQuizAnswers>
 
-        @if (Answer != null)
-        {
-            <RadzenText TextStyle="TextStyle.H2">@(Answer.IsCorrect ? KioskLanguage.Text(English, "Rigtigt!", "Correct!") : KioskLanguage.Text(English, "Ikke helt!", "Not quite!"))</RadzenText>
-            <RadzenText>@KioskLanguage.Text(English, Answer.Feedback, Answer.FeedbackEn)</RadzenText>
-
-            @if (!Answer.IsCorrect)
+        <div class="quiz-feedback">
+            @if (Answer != null)
             {
-                <RadzenText>@KioskLanguage.Text(English, "Rigtigt svar:", "Correct answer:") @KioskLanguage.Text(English, Answer.CorrectAnswer, Answer.CorrectAnswerEn)</RadzenText>
-            }
+                <div class="quiz-feedback-message" role="status" tabindex="0">
+                    <RadzenText TextStyle="TextStyle.H2">@(Answer.IsCorrect ? KioskLanguage.Text(English, "Rigtigt!", "Correct!") : KioskLanguage.Text(English, "Ikke helt!", "Not quite!"))</RadzenText>
+                    <RadzenText>@KioskLanguage.Text(English, Answer.Feedback, Answer.FeedbackEn)</RadzenText>
 
-            <RadzenButton Disabled="@Busy"
-                          Click="() => Next.InvokeAsync()" Text="@(Index + 1 == questions.Count ? KioskLanguage.Text(English, "Se resultat", "See result") : KioskLanguage.Text(English, "Næste spørgsmål", "Next question"))" />
-        }
+                    @if (!Answer.IsCorrect)
+                    {
+                        <RadzenText>@KioskLanguage.Text(English, "Rigtigt svar:", "Correct answer:") @KioskLanguage.Text(English, Answer.CorrectAnswer, Answer.CorrectAnswerEn)</RadzenText>
+                    }
+                </div>
+
+                <RadzenButton Disabled="@Busy"
+                              Click="() => Next.InvokeAsync()" Text="@(Index + 1 == questions.Count ? KioskLanguage.Text(English, "Se resultat", "See result") : KioskLanguage.Text(English, "Næste spørgsmål", "Next question"))" />
+            }
+        </div>
     </KioskQuizQuestionLayout>
 }
 
