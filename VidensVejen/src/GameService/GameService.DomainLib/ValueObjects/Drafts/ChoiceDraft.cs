@@ -1,5 +1,3 @@
-using VidensVejen.SharedKernelLib.Exceptions;
-
 namespace GameService.DomainLib.ValueObjects.Drafts;
 
 /// <summary>
