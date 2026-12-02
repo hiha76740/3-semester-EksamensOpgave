@@ -106,18 +106,34 @@ public class HomeTests : BunitContext
     }
 
     [Fact]
-    public async Task Language_GivenEnglishClick_ChangesDisplayedContent()
+    public async Task Language_GivenExhibitionAndFlagClicks_SwitchesContentAndActiveFlag()
     {
         // Arrange
         var cut = Render<Home>();
+        Assert.Empty(cut.FindAll(".kiosk-flag-picker"));
         await cut.InvokeAsync(() => cut.FindComponent<ExhibitionListComponent>().Instance.Open.InvokeAsync(_exhibition.Id));
+        const string danish = "button.kiosk-flag-dk[aria-label='Dansk']";
+        const string english = "button.kiosk-flag-gb[aria-label='English']";
+        Assert.Equal("true", cut.Find(danish).GetAttribute("aria-pressed"));
+        Assert.Equal("false", cut.Find(english).GetAttribute("aria-pressed"));
 
         // Act
-        cut.FindAll("button").Single(b => b.TextContent.Trim() == "English").Click();
+        cut.Find(english).Click();
 
         // Assert
         Assert.Equal("en", cut.Find("main").GetAttribute("lang"));
         Assert.Contains("Waste city", cut.Markup);
+        Assert.Equal("true", cut.Find(english).GetAttribute("aria-pressed"));
+        Assert.Equal("false", cut.Find(danish).GetAttribute("aria-pressed"));
+
+        // Act
+        cut.Find(danish).Click();
+
+        // Assert
+        Assert.Equal("da", cut.Find("main").GetAttribute("lang"));
+        Assert.Contains(_exhibition.Title, cut.Markup);
+        Assert.Equal("true", cut.Find(danish).GetAttribute("aria-pressed"));
+        Assert.Equal("false", cut.Find(english).GetAttribute("aria-pressed"));
     }
 
     [Fact]
