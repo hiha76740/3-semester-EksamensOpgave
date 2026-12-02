@@ -35,6 +35,6 @@ public class QuizServiceTests
         IQuizService service = new QuizService(client);
 
         // Act & Assert
-        await Assert.ThrowsAsync<HttpRequestException>(() => service.GetPublishedAsync());
+        await Assert.ThrowsAsync<HttpRequestException>(service.GetPublishedAsync);
     }
 }
