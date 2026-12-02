@@ -15,7 +15,10 @@ namespace VidensVejen.ContractsLib.Requests.AuthService;
 ///     "rowVersion": "AAAAAAAAB9E="
 /// }
 /// </example>
-public record ResetUserPasswordRequest(string Password, byte[] RowVersion)
+public record ResetUserPasswordRequest(
+    string Password,
+    byte[] RowVersion
+    )
 {
     /// <summary>
     /// The new password for the account.
