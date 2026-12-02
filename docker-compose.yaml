@@ -21,7 +21,7 @@ services:
       interval: 30s
       timeout: 3s
       retries: 3
-      start_period: 60s
+      start_period: 90s
 
 # -------- Frontend Kiosk --------
 
@@ -44,7 +44,7 @@ services:
       interval: 30s
       timeout: 3s
       retries: 3
-      start_period: 60s
+      start_period: 90s
 
 # -------- Proxy --------
 
@@ -67,9 +67,10 @@ services:
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 30s
-      timeout: 3s
-      retries: 3
-      start_period: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+      start_interval: 5s
   
  # -------- User DB --------
  
@@ -86,12 +87,23 @@ services:
         - 127.0.0.1:9001:1433
     networks:
         - user-db-net
+        
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" -b -o /dev/null'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 5s
  
  # -------- User Service --------
  
   VidensVejen-UserService:
     depends_on:
-      - mssql-UserDb
+      mssql-UserDb:
+        condition: service_healthy
     image: ghcr.io/hiha76740/vidensvejen-userservice:latest
       
     restart: unless-stopped
@@ -113,9 +125,10 @@ services:
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 30s
-      timeout: 3s
-      retries: 3
-      start_period: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+      start_interval: 5s
   
   # -------- UserService Dapr --------
   
@@ -166,12 +179,23 @@ services:
         - 127.0.0.1:9002:1433
     networks:
         - auth-db-net
+    
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" -b -o /dev/null'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 5s
 
 # -------- AuthService --------
 
   VidensVejen-AuthService:
     depends_on:
-      - mssql-AuthUserDb
+      mssql-AuthUserDb:
+        condition: service_healthy
     image: ghcr.io/hiha76740/vidensvejen-authservice:latest
     restart: unless-stopped
         
@@ -193,9 +217,10 @@ services:
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 30s
-      timeout: 3s
-      retries: 3
-      start_period: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+      start_interval: 5s
 
 # -------- AuthService Dapr --------
 
@@ -246,12 +271,23 @@ services:
         - 127.0.0.1:9003:1433
     networks:
         - exhibition-db-net
+        
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" -b -o /dev/null'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 5s
 
 # -------- Exhibition Service --------   
  
   VidensVejen-ExhibitionService:
     depends_on:
-      - mssql-ExhibitionDb
+      mssql-ExhibitionDb:
+        condition: service_healthy
     image: ghcr.io/hiha76740/vidensvejen-exhibitionservice:latest
     restart: unless-stopped
         
@@ -271,9 +307,10 @@ services:
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 30s
-      timeout: 3s
-      retries: 3
-      start_period: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+      start_interval: 5s
   
   # -------- ExhibitionService Dapr --------
   
@@ -324,12 +361,23 @@ services:
         - 127.0.0.1:9004:1433
     networks:
         - game-db-net
+        
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" -b -o /dev/null'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 5s
       
 # -------- Game Service ---------
 
   VidensVejen-GameService:
     depends_on:
-      - mssql-GameDb
+      mssql-GameDb:
+        condition: service_healthy
     image: ghcr.io/hiha76740/vidensvejen-gameservice:latest
     restart: unless-stopped
         
@@ -349,9 +397,10 @@ services:
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 30s
-      timeout: 3s
-      retries: 3
-      start_period: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+      start_interval: 5s
   
   # -------- GameService Dapr --------
   
@@ -402,12 +451,23 @@ services:
         - 127.0.0.1:9005:1433
     networks:
         - statistics-db-net
+        
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" -b -o /dev/null'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 5s
 
 # -------- Statistics Service ---------
 
   VidensVejen-StatisticsService:
     depends_on:
-      - mssql-StatisticsDb
+      mssql-StatisticsDb:
+        condition: service_healthy
     image: ghcr.io/hiha76740/vidensvejen-statisticsservice:latest
     restart: unless-stopped
         
@@ -427,9 +487,10 @@ services:
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 30s
-      timeout: 3s
-      retries: 3
-      start_period: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+      start_interval: 5s
   
   # -------- StatisticsService Dapr --------
   
@@ -481,12 +542,23 @@ services:
         - 127.0.0.1:9006:1433
     networks:
         - image-db-net
+        
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" -b -o /dev/null'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 5s
 
 # -------- Image Service ---------
 
   VidensVejen-ImageService:
     depends_on:
-      - mssql-ImageDb
+      mssql-ImageDb:
+        condition: service_healthy
     image: ghcr.io/hiha76740/vidensvejen-imageservice:latest
     restart: unless-stopped
         
@@ -509,9 +581,10 @@ services:
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 30s
-      timeout: 3s
-      retries: 3
-      start_period: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+      start_interval: 5s
   
   # -------- ImageService Dapr --------
   
