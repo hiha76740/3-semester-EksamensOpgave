@@ -5,6 +5,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GameService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for game session.
+/// </summary>
 internal sealed class GameSessionConfiguration : IEntityTypeConfiguration<GameSession>
 {
     void IEntityTypeConfiguration<GameSession>.Configure(EntityTypeBuilder<GameSession> builder)

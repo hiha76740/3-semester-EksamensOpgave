@@ -14,7 +14,7 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace AuthService.ApplicationLib.Handlers.Users;
 
 /// <summary>
-/// 
+/// Updates the email address for the user.
 /// </summary>
 public class UpdateUserEmailHandler(
     IAuthUserRepository authUserRepo,

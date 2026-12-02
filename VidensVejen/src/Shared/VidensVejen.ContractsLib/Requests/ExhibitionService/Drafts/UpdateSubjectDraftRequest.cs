@@ -30,12 +30,18 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts;
 /// <param name="IsQuiz">
 /// Whether the subject is configured as a quiz.
 /// </param>
-/// <param name="ButtonColor"></param>
-/// <param name="TextColor"></param>
+/// <param name="ButtonColor">
+/// The button background color in hexadecimal #RRGGBB format.
+/// </param>
+/// <param name="TextColor">
+/// The text color in hexadecimal #RRGGBB format.
+/// </param>
 /// <param name="TopicDrafts">
 /// The topic drafts in display order.
 /// </param>
-/// <param name="Layout">The layout used to display the subject topics.</param>
+/// <param name="Layout">
+/// The layout used to display the subject topics.
+/// </param>
 /// <example>
 /// {
 ///     "id": "00000000-0000-0000-0000-000000000000",
@@ -47,6 +53,8 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts;
 ///     "quizId": null,
 ///     "quizDraftId": null,
 ///     "isQuiz": false,
+///     "buttonColor": "#176354",
+///     "textColor": "#FFFFFF",
 ///     "topicDrafts": [
 ///         {
 ///             "title": "Forebyggelse",
@@ -60,9 +68,12 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts;
 ///             "calloutText": "Tag en drikkedunk med på tur.",
 ///             "calloutTextEn": "Bring a reusable water bottle on your trip.",
 ///             "quote": "Det bedste affald er det, vi aldrig skaber.",
-///             "quoteEn": "The best waste is the waste we never create."
+///             "quoteEn": "The best waste is the waste we never create.",
+///             "buttonColor": "#176354",
+///             "textColor": "#FFFFFF"
 ///         }
-///     ]
+///     ],
+///     "layout": "buttons"
 /// }
 /// </example>
 public record UpdateSubjectDraftRequest(
@@ -128,12 +139,12 @@ public record UpdateSubjectDraftRequest(
     public string? DescriptionEn { get; init; } = DescriptionEn;
 
     /// <summary>
-    /// 
+    /// The button background color in hexadecimal #RRGGBB format.
     /// </summary>
     public string ButtonColor { get; init; } = ButtonColor;
 
     /// <summary>
-    /// 
+    /// The text color in hexadecimal #RRGGBB format.
     /// </summary>
     public string TextColor { get; init; } = TextColor;
 

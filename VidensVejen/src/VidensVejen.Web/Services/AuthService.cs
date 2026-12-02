@@ -6,9 +6,11 @@ using VidensVejen.Web.ServicesInterfaces;
 namespace VidensVejen.Web.Services;
 
 /// <summary>
-/// 
+/// Provides sign-in, sign-out and session renewal.
 /// </summary>
-/// <param name="httpClient"></param>
+/// <param name="httpClient">
+/// The HTTP client used to call the configured API.
+/// </param>
 public class AuthService(HttpClient httpClient) : IAuthService
 {
     private readonly string _baseUrl = "/auth-api";

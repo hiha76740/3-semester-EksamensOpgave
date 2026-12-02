@@ -5,8 +5,14 @@ using VidensVejen.ContractsLib.Responses.GameService.Drafts;
 
 namespace GameService.Api.Mappers.Quizzes;
 
+/// <summary>
+/// Maps quiz draft data between application layers.
+/// </summary>
 internal static class QuizDraftMapper
 {
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static QuizDraftResponse AsResponse(this QuizDraftDto dto)
     {
         var output = new QuizDraftResponse(
@@ -29,6 +35,9 @@ internal static class QuizDraftMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static QuestionDraftResponse AsResponse(this QuestionDraftDto dto)
     {
         var output = new QuestionDraftResponse(
@@ -44,6 +53,9 @@ internal static class QuizDraftMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static ChoiceDraftResponse AsResponse(this ChoiceDraftDto dto)
     {
         var output = new ChoiceDraftResponse(
@@ -57,6 +69,9 @@ internal static class QuizDraftMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the input to the corresponding update command.
+    /// </summary>
     internal static UpdateQuizDraftCommand AsUpdateCommand(this UpdateQuizDraftRequest request, Guid draftId)
     {
         var output = new UpdateQuizDraftCommand(
@@ -76,6 +91,9 @@ internal static class QuizDraftMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the input to the corresponding delete command.
+    /// </summary>
     internal static DeleteQuizDraftCommand AsDeleteCommand(this DeleteQuizDraftRequest request, Guid draftId)
     {
         var output = new DeleteQuizDraftCommand(

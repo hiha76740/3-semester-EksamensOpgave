@@ -10,10 +10,14 @@ using ExhibitionService.FacadeLib.Queries.DTOs.Drafts;
 namespace ExhibitionService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Creates an empty exhibition draft and returns its identifier.
 /// </summary>
-/// <param name="exhibitionDraftRepo"></param>
-/// <param name="exhibitionRepo"></param>
+/// <param name="exhibitionDraftRepo">
+/// The repository used to retrieve and persist exhibition draft data.
+/// </param>
+/// <param name="exhibitionRepo">
+/// The repository used to retrieve and persist exhibition data.
+/// </param>
 public class CreateExhibitionDraftHandler(
     IExhibitionDraftRepository exhibitionDraftRepo,
     IExhibitionRepository exhibitionRepo) : ICreateExhibitionDraftHandler

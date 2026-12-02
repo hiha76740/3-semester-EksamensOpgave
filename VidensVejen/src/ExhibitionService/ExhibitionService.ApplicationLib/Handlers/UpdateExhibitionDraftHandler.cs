@@ -9,10 +9,14 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace ExhibitionService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Updates the exhibition draft.
 /// </summary>
-/// <param name="exhibitionDraftRepo"></param>
-/// <param name="logger"></param>
+/// <param name="exhibitionDraftRepo">
+/// The repository used to retrieve and persist exhibition draft data.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class UpdateExhibitionDraftHandler(
     IExhibitionDraftRepository exhibitionDraftRepo,
     ILogger<UpdateExhibitionDraftHandler> logger) : IUpdateExhibitionDraftHandler

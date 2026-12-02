@@ -7,8 +7,12 @@ using VidensVejen.Web.ServicesInterfaces;
 
 namespace VidensVejen.Web.Services;
 
-/// <summary>Calls the UserService profile endpoints.</summary>
-/// <param name="httpClient">The HTTP client configured for the API gateway.</param>
+/// <summary>
+/// Calls the UserService profile endpoints.
+/// </summary>
+/// <param name="httpClient">
+/// The HTTP client configured for the API gateway.
+/// </param>
 public class UserService(HttpClient httpClient) : IUserService
 {
     private readonly string _baseUrl = "/users-api";

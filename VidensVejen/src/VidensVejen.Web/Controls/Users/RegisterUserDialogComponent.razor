@@ -33,6 +33,9 @@
     private bool isLoading;
     private bool isSaving;
 
+    /// <summary>
+    /// Initializes the component state.
+    /// </summary>
     protected override Task OnInitializedAsync() => LoadPermissionsAsync();
 
     private async Task<bool> CanCreateAsync() =>

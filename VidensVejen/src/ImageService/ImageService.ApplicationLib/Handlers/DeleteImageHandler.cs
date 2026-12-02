@@ -11,12 +11,20 @@ namespace ImageService.ApplicationLib.Handlers;
 
 
 /// <summary>
-/// 
+/// Deletes the image.
 /// </summary>
-/// <param name="imageStorage"></param>
-/// <param name="imageRepo"></param>
-/// <param name="exhibitionService"></param>
-/// <param name="logger"></param>
+/// <param name="imageStorage">
+/// The image storage used by the operation.
+/// </param>
+/// <param name="imageRepo">
+/// The repository used to retrieve and persist image data.
+/// </param>
+/// <param name="exhibitionService">
+/// The exhibition service used by the operation.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class DeleteImageHandler(
     IImageStorage imageStorage,
     IImageRepository imageRepo,

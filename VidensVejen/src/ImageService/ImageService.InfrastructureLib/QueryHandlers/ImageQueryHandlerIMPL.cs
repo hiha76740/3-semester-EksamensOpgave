@@ -7,9 +7,11 @@ using Microsoft.EntityFrameworkCore;
 namespace ImageService.InfrastructureLib.QueryHandlers;
 
 /// <summary>
-/// 
+/// Projects image data from the database for read operations.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class ImageQueryHandlerIMPL(ImageDbContext db) : IImageQueries
 {
     async Task<bool> IImageQueries.CheckIfExistsAsync(Guid id)

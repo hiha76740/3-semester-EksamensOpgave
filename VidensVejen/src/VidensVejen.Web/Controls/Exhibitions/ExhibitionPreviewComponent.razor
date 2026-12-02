@@ -21,15 +21,27 @@ else
 }
 
 @code {
+    /// <summary>
+    /// The model used by this component.
+    /// </summary>
     [Parameter, EditorRequired]
     public ExhibitionInputModel Model { get; set; } = default!;
 
+    /// <summary>
+    /// The exhibition id used by this component.
+    /// </summary>
     [Parameter]
     public Guid ExhibitionId { get; set; }
 
+    /// <summary>
+    /// The identifier of the exhibition mascot image.
+    /// </summary>
     [Parameter]
     public Guid? MascotImageId { get; set; }
 
+    /// <summary>
+    /// The identifier of the image shown around the exhibition content.
+    /// </summary>
     [Parameter]
     public Guid? FrameImageId { get; set; }
 
@@ -40,6 +52,9 @@ else
     private bool english;
     private bool previewIncomplete;
 
+    /// <summary>
+    /// Performs the on initialized operation.
+    /// </summary>
     protected override async Task OnInitializedAsync()
     {
         var subjects = Model.Subjects.Select(subject => new SubjectResponse(

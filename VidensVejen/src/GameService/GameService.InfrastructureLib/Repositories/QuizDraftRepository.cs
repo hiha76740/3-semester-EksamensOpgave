@@ -7,9 +7,11 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace GameService.InfrastructureLib.Repositories;
 
 /// <summary>
-/// 
+/// Implements database access for quiz draft.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class QuizDraftRepository(GameDbContext db) : IQuizDraftRepository
 {
     async Task IQuizDraftRepository.AddAsync(QuizDraft draft)

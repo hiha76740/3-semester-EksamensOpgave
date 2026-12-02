@@ -13,6 +13,9 @@ using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace AuthService.Api.Controllers;
 
+/// <summary>
+/// Exposes the HTTP endpoints for users in AuthService.
+/// </summary>
 [Route("/v1/auth/users")]
 [ApiController]
 public class UsersController(
@@ -24,6 +27,9 @@ public class UsersController(
     IUpdateUserPasswordHandler updateUserPassword
     ) : ControllerBase
 {
+    /// <summary>
+    /// Registers a new user with the supplied account details.
+    /// </summary>
     [HttpPost("register")]
     [Authorize(Policy = "User.Create")]
     [EndpointSummary("This endpoint will register a user")]
@@ -45,6 +51,9 @@ public class UsersController(
         }
     }
 
+    /// <summary>
+    /// Retrieves the requested user.
+    /// </summary>
     [HttpGet("{id:guid}")]
     [Authorize(Policy = "Users.AccountLookup")]
     [EndpointSummary("Get a user")]
@@ -77,6 +86,9 @@ public class UsersController(
         }
     }
 
+    /// <summary>
+    /// Replaces the permissions assigned to the sign-in account.
+    /// </summary>
     [HttpPut("{id:guid}/permissions")]
     [Authorize(Policy = "User.Edit")]
     [EndpointSummary("Updates user permissions")]
@@ -104,6 +116,9 @@ public class UsersController(
         }
     }
 
+    /// <summary>
+    /// Deletes the selected account when the caller has User.Delete. The current account and built-in administrator are protected.
+    /// </summary>
     [HttpDelete("{id:guid}")]
     [Authorize(Policy = "User.Delete")]
     [EndpointSummary("Deletes a user")]
@@ -138,6 +153,9 @@ public class UsersController(
         }
     }
 
+    /// <summary>
+    /// Updates the account email address.
+    /// </summary>
     [HttpPut("{id:guid}/email")]
     [Authorize]
     [EndpointSummary("Updates email")]
@@ -176,6 +194,9 @@ public class UsersController(
         }
     }
 
+    /// <summary>
+    /// Changes the password for the active account.
+    /// </summary>
     [HttpPut("{id:guid}/password")]
     [Authorize]
     [EndpointSummary("Updates password")]
@@ -214,6 +235,9 @@ public class UsersController(
         }
     }
 
+    /// <summary>
+    /// Replaces the selected account’s password through the administrative reset operation.
+    /// </summary>
     [HttpPut("{id:guid}/password/reset")]
     [Authorize(Policy = "User.Edit")]
     [EndpointSummary("Resets a user's password")]
@@ -239,6 +263,9 @@ public class UsersController(
         }
     }
 
+    /// <summary>
+    /// Returns the account details for the signed-in user.
+    /// </summary>
     [HttpGet("Me")]
     [Authorize]
     [EndpointSummary("This endpoint will get current user information")]

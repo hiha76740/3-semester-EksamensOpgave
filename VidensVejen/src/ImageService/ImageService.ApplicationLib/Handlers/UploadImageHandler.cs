@@ -8,11 +8,17 @@ using Microsoft.Extensions.Logging;
 namespace ImageService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Stores the uploaded image and returns its identifier.
 /// </summary>
-/// <param name="imageStorage"></param>
-/// <param name="imageRepo"></param>
-/// <param name="logger"></param>
+/// <param name="imageStorage">
+/// The image storage used by the operation.
+/// </param>
+/// <param name="imageRepo">
+/// The repository used to retrieve and persist image data.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class UploadImageHandler(
     IImageStorage imageStorage,
     IImageRepository imageRepo,

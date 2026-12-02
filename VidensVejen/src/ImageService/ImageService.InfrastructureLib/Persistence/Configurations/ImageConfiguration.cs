@@ -4,6 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace ImageService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for image.
+/// </summary>
 internal sealed class ImageConfiguration : IEntityTypeConfiguration<Image>
 {
     void IEntityTypeConfiguration<Image>.Configure(EntityTypeBuilder<Image> builder)

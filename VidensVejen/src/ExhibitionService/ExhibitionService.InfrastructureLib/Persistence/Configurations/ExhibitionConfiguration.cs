@@ -6,6 +6,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace ExhibitionService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for exhibition.
+/// </summary>
 internal sealed class ExhibitionConfiguration : IEntityTypeConfiguration<Exhibition>
 {
     void IEntityTypeConfiguration<Exhibition>.Configure(EntityTypeBuilder<Exhibition> builder)

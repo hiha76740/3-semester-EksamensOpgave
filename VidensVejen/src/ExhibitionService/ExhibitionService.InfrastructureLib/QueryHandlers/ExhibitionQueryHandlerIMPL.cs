@@ -10,7 +10,9 @@ namespace ExhibitionService.InfrastructureLib.QueryHandlers;
 /// <summary>
 /// Provides database-backed queries for exhibitions.
 /// </summary>
-/// <param name="db">The exhibition database context.</param>
+/// <param name="db">
+/// The exhibition database context.
+/// </param>
 public class ExhibitionQueryHandlerIMPL(ExhibitionDbContext db) : IExhibitionQueries
 {
     async Task<bool> IExhibitionQueries.CheckIfImageInUseAsync(Guid id)

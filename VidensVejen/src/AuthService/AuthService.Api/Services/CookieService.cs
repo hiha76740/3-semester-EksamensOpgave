@@ -3,7 +3,7 @@ using AuthService.FacadeLib.Commands.DTOs;
 namespace AuthService.Api.Services;
 
 /// <summary>
-/// 
+/// Provides setting and removing authentication cookies.
 /// </summary>
 public class CookieService : ICookieService
 {

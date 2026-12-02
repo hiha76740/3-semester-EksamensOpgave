@@ -5,8 +5,14 @@ using VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
 
 namespace ExhibitionService.Api.Mappers;
 
+/// <summary>
+/// Maps topic draft data between application layers.
+/// </summary>
 internal static class TopicDraftMapper
 {
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static TopicDraftResponse AsResponse(this TopicDraftDto dto)
     {
         var output = new TopicDraftResponse(
@@ -29,6 +35,9 @@ internal static class TopicDraftMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the input to the corresponding update draft command.
+    /// </summary>
     internal static UpdateTopicDraftCommand AsUpdateDraftCommand(this UpdateTopicDraftRequest request)
     {
         var output = new UpdateTopicDraftCommand(

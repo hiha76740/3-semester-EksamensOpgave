@@ -12,6 +12,9 @@ using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace ImageService.Api.Controllers;
 
+/// <summary>
+/// Exposes the HTTP endpoints for images in ImageService.
+/// </summary>
 [Route("/v1/images")]
 [ApiController]
 public class ImagesController(
@@ -21,6 +24,9 @@ public class ImagesController(
     IConfiguration appsettings
     ) : ControllerBase
 {
+    /// <summary>
+    /// Returns the public URL for the requested image.
+    /// </summary>
     [HttpGet("{id:guid}")]
     [AllowAnonymous]
     [EndpointSummary("Get url for image")]
@@ -53,6 +59,9 @@ public class ImagesController(
         }
     }
 
+    /// <summary>
+    /// Deletes the image.
+    /// </summary>
     [HttpDelete("{id:guid}")]
     [Authorize(Policy = "Image.Delete")]
     [EndpointSummary("Delete a image")]
@@ -86,6 +95,9 @@ public class ImagesController(
         }
     }
 
+    /// <summary>
+    /// Stores the uploaded image and returns its identifier.
+    /// </summary>
     [HttpPost]
     [Authorize(Policy = "Exhibition.Edit")]
     [RequestSizeLimit(6 * 1024 * 1024)]
@@ -126,6 +138,9 @@ public class ImagesController(
         }
     }
 
+    /// <summary>
+    /// Checks whether the quiz is referenced by an exhibition.
+    /// </summary>
     [HttpGet("exists")]
     [AllowAnonymous]
     [EndpointSummary("Check image exists")]
@@ -148,6 +163,9 @@ public class ImagesController(
         }
     }
 
+    /// <summary>
+    /// Retrieves the requested images.
+    /// </summary>
     [HttpGet]
     [Authorize(Policy = "Images.Access")]
     [EndpointSummary("Get all images")]

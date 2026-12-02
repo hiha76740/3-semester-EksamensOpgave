@@ -3,6 +3,9 @@
 @inject NavigationManager Navigation
 
 @code {
+    /// <summary>
+    /// Initializes the component state.
+    /// </summary>
     protected override void OnInitialized()
     {
         Navigation.NavigateTo("users", replace: true);

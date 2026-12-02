@@ -8,18 +8,26 @@ using VidensVejen.ContractsLib.Authentication;
 namespace VidensVejen.BuildingBlocksLib.DependencyInjection;
 
 /// <summary>
-/// 
+/// Provides extension methods to configure authentication for VidensVejen.
 /// </summary>
 public static class AuthenticationDI
 {
     /// <summary>
     /// Adds VidensVejen JWT bearer authentication to the service collection.
     /// </summary>
-    /// <remarks>Configures issuer, audience, lifetime, and signing key validation. The access token may be
-    /// supplied through the accessToken cookie.</remarks>
-    /// <param name="services">The service collection to configure.</param>
-    /// <param name="builder">The web application builder used to read JWT configuration.</param>
-    /// <returns>The configured service collection.</returns>
+    /// <param name="services">
+    /// The service collection to configure.
+    /// </param>
+    /// <param name="builder">
+    /// The web application builder used to read JWT configuration.
+    /// </param>
+    /// <returns>
+    /// The configured service collection.
+    /// </returns>
+    /// <remarks>
+    /// Configures issuer, audience, lifetime, and signing key validation. The access token may be
+    /// supplied through the accessToken cookie.
+    /// </remarks>
     public static IServiceCollection AddVidensVejenAuthentication(this IServiceCollection services, WebApplicationBuilder builder)
     {
         _ = services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -57,8 +65,12 @@ public static class AuthenticationDI
     /// <summary>
     /// Adds VidensVejen authorization policies for application permissions.
     /// </summary>
-    /// <param name="services">The service collection to which the authorization policies are added.</param>
-    /// <returns>The service collection for method chaining.</returns>
+    /// <param name="services">
+    /// The service collection to which the authorization policies are added.
+    /// </param>
+    /// <returns>
+    /// The service collection for method chaining.
+    /// </returns>
     public static IServiceCollection AddVidensVejenAuthorization(this IServiceCollection services)
     {
         services.AddAuthorization(options =>

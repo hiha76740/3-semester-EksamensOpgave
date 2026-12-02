@@ -73,8 +73,14 @@ else
 }
 
 @code {
+    /// <summary>
+    /// The identifier of the existing draft to open in the editor.
+    /// </summary>
     [Parameter]
     public Guid? ExistingDraftId { get; set; }
+    /// <summary>
+    /// The identifier of the published quiz.
+    /// </summary>
     [Parameter]
     public Guid? PublishedQuizId { get; set; }
 
@@ -101,6 +107,9 @@ else
 
     private (Guid? DraftId, Guid? PublishedId)? _loadedRoute;
 
+    /// <summary>
+    /// Updates the component state after it receives new parameters.
+    /// </summary>
     protected override async Task OnParametersSetAsync()
     {
         var route = (ExistingDraftId, PublishedQuizId);

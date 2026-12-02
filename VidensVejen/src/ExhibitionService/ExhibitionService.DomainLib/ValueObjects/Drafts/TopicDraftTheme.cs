@@ -20,11 +20,17 @@ public record TopicDraftTheme
 
 
     /// <summary>
-    /// 
+    /// Initializes the theme with the selected button and text colors.
     /// </summary>
-    /// <param name="buttonColor"></param>
-    /// <param name="textColor"></param>
-    /// <exception cref="DomainException"></exception>
+    /// <param name="buttonColor">
+    /// The button background color in hexadecimal #RRGGBB format.
+    /// </param>
+    /// <param name="textColor">
+    /// The text color in hexadecimal #RRGGBB format.
+    /// </param>
+    /// <exception cref="DomainException">
+    /// The button or text color is missing or is outside the required hexadecimal format.
+    /// </exception>
     public TopicDraftTheme(string buttonColor, string textColor)
     {
         if (string.IsNullOrWhiteSpace(buttonColor))

@@ -8,6 +8,9 @@ using VidensVejen.ContractsLib.Requests.AuthService;
 
 namespace AuthService.Api.Controllers;
 
+/// <summary>
+/// Exposes the HTTP endpoints for auth in AuthService.
+/// </summary>
 [Route("/v1/auth")]
 [ApiController]
 public class AuthController(
@@ -17,6 +20,9 @@ public class AuthController(
     ) : ControllerBase
 {
 
+    /// <summary>
+    /// Signs in with the supplied credentials.
+    /// </summary>
     [HttpPost("login")]
     [AllowAnonymous]
     [EndpointSummary("This endpoint will log in a user")]
@@ -44,6 +50,9 @@ public class AuthController(
     }
 
 
+    /// <summary>
+    /// Ends the current authenticated session.
+    /// </summary>
     [HttpPost("logout")]
     [Authorize]
     [EndpointSummary("Logout the current logged in user")]
@@ -67,6 +76,9 @@ public class AuthController(
     }
 
 
+    /// <summary>
+    /// Renews the current authentication session.
+    /// </summary>
     [HttpPost("refresh-token")]
     [AllowAnonymous]
     [EndpointSummary("This endpoint will create a new refresh token")]

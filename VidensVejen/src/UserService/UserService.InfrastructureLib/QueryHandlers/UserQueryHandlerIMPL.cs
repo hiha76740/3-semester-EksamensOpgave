@@ -7,9 +7,11 @@ using UserService.InfrastructureLib.Persistence;
 namespace UserService.InfrastructureLib.QueryHandlers;
 
 /// <summary>
-/// 
+/// Projects user data from the database for read operations.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class UserQueryHandlerIMPL(UserDbContext db) : IUserQueries
 {
     async Task<IReadOnlyList<UserDto>> IUserQueries.GetAllUsersAsync()

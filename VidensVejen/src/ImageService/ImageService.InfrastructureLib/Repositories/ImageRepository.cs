@@ -7,9 +7,11 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace ImageService.InfrastructureLib.Repositories;
 
 /// <summary>
-/// 
+/// Implements database access for image.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class ImageRepository(ImageDbContext db) : IImageRepository
 {
     async Task IImageRepository.AddAsync(Image image, CancellationToken cancellationToken)

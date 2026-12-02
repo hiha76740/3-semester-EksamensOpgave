@@ -8,6 +8,9 @@ using VidensVejen.ContractsLib;
 
 namespace AuthService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for auth user.
+/// </summary>
 internal sealed class AuthUserConfiguration : IEntityTypeConfiguration<AuthUser>
 {
     void IEntityTypeConfiguration<AuthUser>.Configure(EntityTypeBuilder<AuthUser> builder)
@@ -40,6 +43,9 @@ internal sealed class AuthUserConfiguration : IEntityTypeConfiguration<AuthUser>
             .IsRowVersion();
     }
 
+    /// <summary>
+    /// Performs the seed admin operation.
+    /// </summary>
     internal static void SeedAdmin(AuthUserDbContext context, string email, string? password)
     {
         var id = new AuthUserId(BootstrapAdmin.Id);

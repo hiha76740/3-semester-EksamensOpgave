@@ -15,14 +15,26 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace AuthService.ApplicationLib.Handlers.Users;
 
 /// <summary>
-/// 
+/// Registers a sign-in account and queues an event to create its user profile.
 /// </summary>
-/// <param name="authUserRepo"></param>
-/// <param name="permissionRepo"></param>
-/// <param name="outbox"></param>
-/// <param name="passwordHashService"></param>
-/// <param name="unitOfWork"></param>
-/// <param name="logger"></param>
+/// <param name="authUserRepo">
+/// The repository used to retrieve and persist auth user data.
+/// </param>
+/// <param name="permissionRepo">
+/// The repository used to retrieve and persist permission data.
+/// </param>
+/// <param name="outbox">
+/// The outbox store used to queue integration messages.
+/// </param>
+/// <param name="passwordHashService">
+/// The password hash service used by the operation.
+/// </param>
+/// <param name="unitOfWork">
+/// The unit of work used to coordinate persistence and transactions.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class RegisterUserHandler(
     IAuthUserRepository authUserRepo,
     IPermissionRepository permissionRepo,

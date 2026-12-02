@@ -4,6 +4,9 @@ using StatisticsService.DomainLib.Entities;
 
 namespace StatisticsService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for game result.
+/// </summary>
 internal sealed class GameResultConfiguration : IEntityTypeConfiguration<GameResult>
 {
     void IEntityTypeConfiguration<GameResult>.Configure(EntityTypeBuilder<GameResult> builder)

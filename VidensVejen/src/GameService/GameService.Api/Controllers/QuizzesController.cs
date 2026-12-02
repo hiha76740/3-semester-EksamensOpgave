@@ -11,6 +11,9 @@ using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace GameService.Api.Controllers;
 
+/// <summary>
+/// Exposes the HTTP endpoints for quizzes in GameService.
+/// </summary>
 [Route("/v1/games/quizzes")]
 [ApiController]
 public class QuizzesController(
@@ -19,6 +22,9 @@ public class QuizzesController(
     IQuizQueries queries
     ) : ControllerBase
 {
+    /// <summary>
+    /// Publishes the quiz from the submitted draft content.
+    /// </summary>
     [HttpPost]
     [Authorize(Policy = "Game.Publish")]
     [EndpointSummary("Publish a quiz.")]
@@ -48,6 +54,9 @@ public class QuizzesController(
         }
     }
 
+    /// <summary>
+    /// Retrieves the requested quiz.
+    /// </summary>
     [HttpGet("{id:guid}")]
     [AllowAnonymous]
     [EndpointSummary("Get a quiz")]
@@ -73,6 +82,9 @@ public class QuizzesController(
         }
     }
 
+    /// <summary>
+    /// Retrieves the requested quizzes.
+    /// </summary>
     [HttpGet]
     [AllowAnonymous]
     [EndpointSummary("Get quizzes for an exhibition")]
@@ -101,6 +113,9 @@ public class QuizzesController(
         }
     }
 
+    /// <summary>
+    /// Retrieves all published quizzes for the request.
+    /// </summary>
     [HttpGet("admin")]
     [Authorize(Policy = "Games.Access")]
     [EndpointSummary("Get quizzes")]
@@ -128,6 +143,9 @@ public class QuizzesController(
         }
     }
 
+    /// <summary>
+    /// Deletes the quiz.
+    /// </summary>
     [HttpDelete("{id:guid}")]
     [Authorize(Policy = "Game.Delete")]
     [EndpointSummary("Delete a quiz")]

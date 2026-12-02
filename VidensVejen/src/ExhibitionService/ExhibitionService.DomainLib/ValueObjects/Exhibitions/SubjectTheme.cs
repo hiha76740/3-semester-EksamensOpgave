@@ -18,17 +18,27 @@ public record SubjectTheme
     /// </summary>
     public string TextColor { get; init; }
 
-    /// <summary>Gets the layout used to display this subject's topics.</summary>
+    /// <summary>
+    /// Gets the layout used to display this subject's topics.
+    /// </summary>
     public string Layout { get; init; }
 
 
     /// <summary>
     /// Initializes a subject theme with valid button and text colors.
     /// </summary>
-    /// <param name="buttonColor">The hexadecimal color used for the subject button.</param>
-    /// <param name="textColor">The hexadecimal color used for the subject text.</param>
-    /// <param name="layout">The layout used for the subject topics.</param>
-    /// <exception cref="DomainException">Thrown when a color is missing or not in the expected seven-character hexadecimal format.</exception>
+    /// <param name="buttonColor">
+    /// The hexadecimal color used for the subject button.
+    /// </param>
+    /// <param name="textColor">
+    /// The hexadecimal color used for the subject text.
+    /// </param>
+    /// <param name="layout">
+    /// The layout used for the subject topics.
+    /// </param>
+    /// <exception cref="DomainException">
+    /// Thrown when a color is missing or not in the expected seven-character hexadecimal format.
+    /// </exception>
     public SubjectTheme(string buttonColor, string textColor, string layout = "buttons")
     {
         if (string.IsNullOrWhiteSpace(buttonColor))

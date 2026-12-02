@@ -6,9 +6,11 @@ using Microsoft.EntityFrameworkCore;
 namespace GameService.InfrastructureLib.Repositories;
 
 /// <summary>
-/// 
+/// Implements database access for quiz session.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class GameSessionRepository(GameDbContext db) : IGameSessionRepository
 {
     async Task IGameSessionRepository.AddAsync(GameSession session)

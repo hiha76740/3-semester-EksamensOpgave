@@ -9,11 +9,17 @@ using VidensVejen.ContractsLib.Events;
 namespace UserService.Api.Controllers;
 
 
+/// <summary>
+/// Receives user integration events for UserService.
+/// </summary>
 [ApiController]
 public class UserEventsController(
     IInboxRepository inbox
     ) : ControllerBase
 {
+    /// <summary>
+    /// Creates the user profile from the registration details.
+    /// </summary>
     [Topic("pubsub", "user-registered")]
     [HttpPost("events/user-registered")]
     [EndpointSummary("Create a user")]
@@ -39,6 +45,9 @@ public class UserEventsController(
         return Ok();
     }
 
+    /// <summary>
+    /// Removes the requested user.
+    /// </summary>
     [Topic("pubsub", "user-deletion")]
     [HttpPost("events/user-deletion")]
     [EndpointSummary("Deletes a user")]
@@ -63,6 +72,9 @@ public class UserEventsController(
         return Ok();
     }
 
+    /// <summary>
+    /// Updates the email address for the user.
+    /// </summary>
     [Topic("pubsub", "user-update-email")]
     [HttpPost("events/user-update-email")]
     [EndpointSummary("Updates email of a user")]

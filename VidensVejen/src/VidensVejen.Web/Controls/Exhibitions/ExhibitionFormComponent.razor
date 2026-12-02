@@ -128,48 +128,93 @@
 </RadzenCard>
 
 @code {
+    /// <summary>
+    /// The label displayed for the submit button action.
+    /// </summary>
     [Parameter, EditorRequired]
     public string SubmitButtonText { get; set; }
 
+    /// <summary>
+    /// The model bound to the form fields.
+    /// </summary>
     [Parameter, EditorRequired]
     public ExhibitionInputModel Model { get; set; } = default!;
 
+    /// <summary>
+    /// The callback invoked for the submit action.
+    /// </summary>
     [Parameter, EditorRequired]
     public EventCallback<ExhibitionInputModel> SubmitCallback { get; set; }
 
+    /// <summary>
+    /// The error message displayed by the component.
+    /// </summary>
     [Parameter]
     public string? Error { get; set; }
 
+    /// <summary>
+    /// The callback invoked for the save draft action.
+    /// </summary>
     [Parameter]
     public EventCallback<ExhibitionInputModel> SaveDraftCallback { get; set; }
 
+    /// <summary>
+    /// The callback invoked when preview callback is requested.
+    /// </summary>
     [Parameter]
     public EventCallback<ExhibitionInputModel> PreviewCallback { get; set; }
 
+    /// <summary>
+    /// The message displayed to the user.
+    /// </summary>
     [Parameter]
     public string? Message { get; set; }
 
+    /// <summary>
+    /// Whether a component operation is in progress.
+    /// </summary>
     [Parameter]
     public bool IsBusy { get; set; }
 
+    /// <summary>
+    /// The identifier of the associated exhibition.
+    /// </summary>
     [Parameter]
     public Guid ExhibitionId { get; set; }
 
+    /// <summary>
+    /// Whether the associated quiz can be edited from this component.
+    /// </summary>
     [Parameter]
     public bool CanEditQuiz { get; set; }
 
+    /// <summary>
+    /// Whether the user can save the current draft.
+    /// </summary>
     [Parameter]
     public bool CanSaveDraft { get; set; }
 
+    /// <summary>
+    /// Whether the current user can publish.
+    /// </summary>
     [Parameter]
     public bool CanPublish { get; set; }
 
+    /// <summary>
+    /// Whether a mascot image has been selected.
+    /// </summary>
     [Parameter]
     public bool HasMascotImage { get; set; }
 
+    /// <summary>
+    /// Whether a frame image has been selected.
+    /// </summary>
     [Parameter]
     public bool HasFrameImage { get; set; }
 
+    /// <summary>
+    /// Whether quiz changes trigger an automatic draft save.
+    /// </summary>
     [Parameter]
     public bool AutoSaveQuizChanges { get; set; }
 
@@ -209,6 +254,9 @@
     private string? mascotError;
     private string? frameError;
 
+    /// <summary>
+    /// Initializes the component state.
+    /// </summary>
     protected override void OnInitialized()
     {
         if (string.IsNullOrWhiteSpace(Model.FontKey))

@@ -8,7 +8,7 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace ExhibitionService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Deletes the exhibition draft.
 /// </summary>
 public class DeleteExhibitionDraftHandler(
     IExhibitionDraftRepository exhibitionDraftRepo,

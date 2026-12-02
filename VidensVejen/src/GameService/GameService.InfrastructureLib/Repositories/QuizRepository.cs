@@ -8,9 +8,11 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace GameService.InfrastructureLib.Repositories;
 
 /// <summary>
-/// 
+/// Implements database access for quiz.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class QuizRepository(GameDbContext db) : IQuizRepository
 {
     async Task IQuizRepository.AddAsync(Quiz quiz)

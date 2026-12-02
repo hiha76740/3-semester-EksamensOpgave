@@ -4,37 +4,37 @@ using ExhibitionService.DomainLib.ValueObjects.ServiceIds;
 namespace ExhibitionService.DomainLib.Entities.Drafts;
 
 /// <summary>
-/// 
+/// Represents editable subject content in a draft.
 /// </summary>
 public class SubjectDraft
 {
     /// <summary>
-    /// 
+    /// The unique identifier of this subject draft.
     /// </summary>
     public SubjectDraftId Id { get; init; } = null!;
 
     /// <summary>
-    /// 
+    /// The title in Danish.
     /// </summary>
     public string? Title { get; private set; }
 
     /// <summary>
-    /// 
+    /// The title in English.
     /// </summary>
     public string? TitleEn { get; private set; }
 
     /// <summary>
-    /// 
+    /// The URL segment used to identify the subject.
     /// </summary>
     public string? Slug { get; set; }
 
     /// <summary>
-    /// 
+    /// The short description in Danish.
     /// </summary>
     public string? Description { get; private set; }
 
     /// <summary>
-    /// 
+    /// The short description in English.
     /// </summary>
     public string? DescriptionEn { get; private set; }
 
@@ -60,17 +60,20 @@ public class SubjectDraft
     public int Position { get; private set; }
 
     /// <summary>
-    /// 
+    /// The visual settings for this subject draft.
     /// </summary>
     public SubjectDraftTheme Theme { get; init; } = null!;
 
     private readonly List<TopicDraft> _topicDrafts = [];
     /// <summary>
-    /// 
+    /// The topic drafts associated with this subject draft.
     /// </summary>
     public IReadOnlyList<TopicDraft> TopicDrafts => _topicDrafts.AsReadOnly();
 
 
+    /// <summary>
+    /// Initializes a subject draft from the supplied values.
+    /// </summary>
     internal SubjectDraft(
         string? title,
         string? titleEn,

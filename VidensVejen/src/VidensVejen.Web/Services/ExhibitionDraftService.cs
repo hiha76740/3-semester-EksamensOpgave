@@ -8,9 +8,11 @@ using VidensVejen.Web.ServicesInterfaces;
 namespace VidensVejen.Web.Services;
 
 /// <summary>
-/// 
+/// Represents exhibition draft service.
 /// </summary>
-/// <param name="httpClient"></param>
+/// <param name="httpClient">
+/// The http client supplied for this operation.
+/// </param>
 public class ExhibitionDraftService(HttpClient httpClient) : IExhibitionDraftService
 {
     private const string DraftBaseUrl = "/exhibitions-drafts-api";

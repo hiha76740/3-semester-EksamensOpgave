@@ -9,11 +9,17 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace GameService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Deletes the quiz.
 /// </summary>
-/// <param name="repo"></param>
-/// <param name="exhibitionService"></param>
-/// <param name="logger"></param>
+/// <param name="repo">
+/// The repo used by the operation.
+/// </param>
+/// <param name="exhibitionService">
+/// The exhibition service used by the operation.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class DeleteQuizHandler(
     IQuizRepository repo,
     IExhibitionService exhibitionService,

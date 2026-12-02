@@ -7,11 +7,17 @@ using AuthService.FacadeLib.Commands.Interfaces;
 namespace AuthService.ApplicationLib.Handlers.Authentication;
 
 /// <summary>
-/// 
+/// Renews authentication using the supplied access and refresh tokens.
 /// </summary>
-/// <param name="authUserRepo"></param>
-/// <param name="tokenService"></param>
-/// <param name="refreshTokenService"></param>
+/// <param name="authUserRepo">
+/// The repository used to retrieve and persist auth user data.
+/// </param>
+/// <param name="tokenService">
+/// The token service used by the operation.
+/// </param>
+/// <param name="refreshTokenService">
+/// The refresh token service used by the operation.
+/// </param>
 public class RefreshTokenHandler(
     IAuthUserRepository authUserRepo,
     ITokenService tokenService,

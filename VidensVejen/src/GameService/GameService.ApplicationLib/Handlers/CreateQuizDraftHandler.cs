@@ -6,10 +6,14 @@ using Microsoft.Extensions.Logging;
 namespace GameService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Creates an empty quiz draft and returns its identifier.
 /// </summary>
-/// <param name="draftRepo"></param>
-/// <param name="logger"></param>
+/// <param name="draftRepo">
+/// The repository used to retrieve and persist draft data.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class CreateQuizDraftHandler(
     IQuizDraftRepository draftRepo,
     ILogger<CreateQuizDraftHandler> logger

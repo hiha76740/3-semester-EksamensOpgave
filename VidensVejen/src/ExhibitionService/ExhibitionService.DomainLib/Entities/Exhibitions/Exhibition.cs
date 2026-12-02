@@ -5,34 +5,34 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace ExhibitionService.DomainLib.Entities.Exhibitions;
 
 /// <summary>
-/// 
+/// Represents a published exhibition with ordered subjects and visual settings.
 /// </summary>
 public class Exhibition
 {
     /// <summary>
-    /// 
+    /// The unique identifier of this exhibition.
     /// </summary>
     public ExhibitionId Id { get; init; } = null!;
 
     /// <summary>
-    /// 
+    /// The display name in Danish.
     /// </summary>
     public string Name { get; private set; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The display name in English.
     /// </summary>
     public string NameEn { get; private set; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The subjects associated with this exhibition.
     /// </summary>
     public IReadOnlyList<Subject> Subjects => _subjects.AsReadOnly();
 
     private readonly List<Subject> _subjects = [];
 
     /// <summary>
-    /// 
+    /// The concurrency version used to detect changes since the record was loaded.
     /// </summary>
     public byte[] RowVersion { get; private set; } = [];
 
@@ -42,20 +42,34 @@ public class Exhibition
     public DateTime LastModifiedAtUtc { get; private set; }
 
     /// <summary>
-    /// 
+    /// The visual settings for this exhibition.
     /// </summary>
     public ExhibitionTheme Theme { get; set; } = null!;
 
     /// <summary>
-    /// 
+    /// Creates a exhibition from the supplied values.
     /// </summary>
-    /// <param name="id"></param>
-    /// <param name="exhibitionName"></param>
-    /// <param name="exhibitionNameEn"></param>
-    /// <param name="theme"></param>
-    /// <param name="subjects"></param>
-    /// <returns></returns>
-    /// <exception cref="DomainException"></exception>
+    /// <param name="id">
+    /// The identifier used to select the record for create.
+    /// </param>
+    /// <param name="exhibitionName">
+    /// The exhibition name used by the operation.
+    /// </param>
+    /// <param name="exhibitionNameEn">
+    /// The exhibition name en used by the operation.
+    /// </param>
+    /// <param name="theme">
+    /// The visual settings to store with the item.
+    /// </param>
+    /// <param name="subjects">
+    /// The subjects supplied for this operation.
+    /// </param>
+    /// <returns>
+    /// The resulting exhibition.
+    /// </returns>
+    /// <exception cref="DomainException">
+    /// The identifier, names, theme or required subject content is missing or invalid.
+    /// </exception>
     public static Exhibition Create(
         ExhibitionId id,
         string exhibitionName,

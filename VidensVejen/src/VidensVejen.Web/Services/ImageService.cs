@@ -9,9 +9,11 @@ using VidensVejen.Web.ServicesInterfaces;
 namespace VidensVejen.Web.Services;
 
 /// <summary>
-/// 
+/// Provides image lookup and management.
 /// </summary>
-/// <param name="httpClient"></param>
+/// <param name="httpClient">
+/// The HTTP client used to call the configured API.
+/// </param>
 public class ImageService(HttpClient httpClient) : IImageService
 {
     private readonly string _baseUrl = "/images-api";

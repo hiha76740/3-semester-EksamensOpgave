@@ -54,9 +54,15 @@
 </RadzenTemplateForm>
 
 @code {
+    /// <summary>
+    /// The model bound to the form fields.
+    /// </summary>
     [Parameter, EditorRequired]
     public ExhibitionTopicInputModel Model { get; set; } = default!;
 
+    /// <summary>
+    /// The subject title associated with this razor component.
+    /// </summary>
     [Parameter]
     public string SubjectTitle { get; set; } = string.Empty;
 

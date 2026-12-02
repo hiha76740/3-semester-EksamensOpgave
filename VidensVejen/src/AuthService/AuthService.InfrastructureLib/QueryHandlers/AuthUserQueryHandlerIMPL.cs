@@ -7,9 +7,11 @@ using Microsoft.EntityFrameworkCore;
 namespace AuthService.InfrastructureLib.QueryHandlers;
 
 /// <summary>
-/// 
+/// Projects sign-in account data from the database for read operations.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class AuthUserQueryHandlerIMPL(AuthUserDbContext db) : IAuthUsersQueries
 {
     async Task<AuthUserDto?> IAuthUsersQueries.GetByIdAsync(Guid id)

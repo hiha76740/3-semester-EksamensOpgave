@@ -4,7 +4,7 @@ using AuthService.ApplicationLib.Authentication;
 namespace AuthService.InfrastructureLib.Authentication;
 
 /// <summary>
-/// 
+/// Provides generating refresh tokens.
 /// </summary>
 public class RefreshTokenService : IRefreshTokenService
 {

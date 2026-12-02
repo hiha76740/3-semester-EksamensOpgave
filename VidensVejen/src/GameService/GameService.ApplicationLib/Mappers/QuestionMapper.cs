@@ -3,8 +3,14 @@ using GameService.FacadeLib.Commands.DTOs.Quizzes;
 
 namespace GameService.ApplicationLib.Mappers;
 
+/// <summary>
+/// Maps question data between application layers.
+/// </summary>
 internal static class QuestionMapper
 {
+    /// <summary>
+    /// Maps the input to the corresponding new questions.
+    /// </summary>
     internal static List<NewQuestion> AsNewQuestions(this List<PublishQuestionCommand> commands)
     {
         var questions = new List<NewQuestion>();

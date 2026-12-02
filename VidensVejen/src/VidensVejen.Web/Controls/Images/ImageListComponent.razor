@@ -25,12 +25,21 @@
 </RadzenDataGrid>
 
 @code {
+    /// <summary>
+    /// The images associated with this razor component.
+    /// </summary>
     [Parameter, EditorRequired]
     public IReadOnlyList<ImageResponse> Images { get; set; } = [];
 
+    /// <summary>
+    /// The callback invoked for the delete action.
+    /// </summary>
     [Parameter]
     public EventCallback<ImageResponse> DeleteRequested { get; set; }
 
+    /// <summary>
+    /// Whether deletion is in progress.
+    /// </summary>
     [Parameter]
     public bool IsDeleting { get; set; }
 }

@@ -10,6 +10,9 @@ using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace GameService.Api.Controllers;
 
+/// <summary>
+/// Exposes the HTTP endpoints for sessions in GameService.
+/// </summary>
 [Route("/v1/games/sessions")]
 [ApiController]
 public class SessionsController(
@@ -18,6 +21,9 @@ public class SessionsController(
     IFinishSessionHandler finish
     ) : ControllerBase
 {
+    /// <summary>
+    /// Starts a session for the published quiz and returns the playable questions.
+    /// </summary>
     [HttpPost]
     [AllowAnonymous]
     [EndpointSummary("Start a session")]
@@ -46,6 +52,9 @@ public class SessionsController(
         }
     }
 
+    /// <summary>
+    /// Records the selected choice and returns feedback for the question.
+    /// </summary>
     [HttpPost("{id:guid}/answers")]
     [AllowAnonymous]
     [EndpointSummary("Answer a question")]
@@ -73,6 +82,9 @@ public class SessionsController(
         }
     }
 
+    /// <summary>
+    /// Completes the quiz session and returns the final score.
+    /// </summary>
     [HttpPost("{id:guid}/finish")]
     [AllowAnonymous]
     [EndpointSummary("Finish a session")]

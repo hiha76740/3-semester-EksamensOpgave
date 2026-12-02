@@ -40,21 +40,39 @@
 </RadzenStack>
 
 @code {
+    /// <summary>
+    /// The model bound to the form fields.
+    /// </summary>
     [Parameter, EditorRequired]
     public UserProfileInputModel Model { get; set; } = default!;
 
+    /// <summary>
+    /// The callback invoked for the save name action.
+    /// </summary>
     [Parameter, EditorRequired]
     public EventCallback SaveName { get; set; }
 
+    /// <summary>
+    /// The callback invoked for the save email action.
+    /// </summary>
     [Parameter, EditorRequired]
     public EventCallback SaveEmail { get; set; }
 
+    /// <summary>
+    /// The callback invoked for the save password action.
+    /// </summary>
     [Parameter, EditorRequired]
     public EventCallback SavePassword { get; set; }
 
+    /// <summary>
+    /// Whether a component operation is in progress.
+    /// </summary>
     [Parameter]
     public bool IsBusy { get; set; }
 
+    /// <summary>
+    /// Whether the form requires the current password before accepting a new password.
+    /// </summary>
     [Parameter]
     public bool RequireCurrentPassword { get; set; } = true;
 }

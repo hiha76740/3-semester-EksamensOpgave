@@ -92,6 +92,9 @@
 </RadzenCard>
 
 @code {
+    /// <summary>
+    /// The identifier of the associated user.
+    /// </summary>
     [Parameter]
     public Guid? UserId { get; set; }
 
@@ -114,6 +117,9 @@
     private IReadOnlyList<PermissionResponse>? _availablePermissions;
     private IEnumerable<Guid> _selectedPermissionIds = [];
 
+    /// <summary>
+    /// Updates the component state after it receives new parameters.
+    /// </summary>
     protected override async Task OnParametersSetAsync()
     {
         _canAccess = false;

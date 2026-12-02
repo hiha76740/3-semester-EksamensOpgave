@@ -8,11 +8,17 @@ using VidensVejen.ContractsLib.Events;
 namespace GameService.Api.Controllers;
 
 
+/// <summary>
+/// Exposes HTTP endpoints for quiz events.
+/// </summary>
 [ApiController]
 public class QuizEventsController(
     IInboxRepository inbox
     ) : ControllerBase
 {
+    /// <summary>
+    /// Deletes the quizzes.
+    /// </summary>
     [Topic("pubsub", "quiz-deletion")]
     [HttpPost("events/quiz-deletion")]
     [EndpointSummary("Delete quizzes")]

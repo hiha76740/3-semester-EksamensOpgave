@@ -18,8 +18,12 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
 /// <param name="DescriptionEn">
 /// The short description in English.
 /// </param>
-/// <param name="ButtonColor"></param>
-/// <param name="TextColor"></param>
+/// <param name="ButtonColor">
+/// The button background color in hexadecimal #RRGGBB format.
+/// </param>
+/// <param name="TextColor">
+/// The text color in hexadecimal #RRGGBB format.
+/// </param>
 /// <param name="QuizId">
 /// The identifier of the published quiz. This is null when the subject has no published quiz assigned.
 /// </param>
@@ -36,6 +40,8 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
 ///     "slug": "affaldshierarkiet",
 ///     "description": "Lær, hvordan vi kan reducere affald.",
 ///     "descriptionEn": "Learn how we can reduce waste.",
+///     "buttonColor": "#176354",
+///     "textColor": "#FFFFFF",
 ///     "quizId": null,
 ///     "topics": [
 ///         {
@@ -50,9 +56,12 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Exhibitions;
 ///             "calloutText": "Tag en drikkedunk med på tur.",
 ///             "calloutTextEn": "Bring a reusable water bottle on your trip.",
 ///             "qoute": "Det bedste affald er det, vi aldrig skaber.",
-///             "qouteEn": "The best waste is the waste we never create."
+///             "qouteEn": "The best waste is the waste we never create.",
+///             "buttonColor": "#176354",
+///             "textColor": "#FFFFFF"
 ///         }
-///     ]
+///     ],
+///     "layout": "buttons"
 /// }
 /// </example>
 public record PublishSubjectRequest(

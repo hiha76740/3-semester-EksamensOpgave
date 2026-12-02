@@ -33,22 +33,40 @@
 </RadzenCard>
 
 @code {
+    /// <summary>
+    /// The answer option edited by this component.
+    /// </summary>
     [Parameter, EditorRequired]
     public QuizAnswerInputModel Answer { get; set; } = default!;
 
+    /// <summary>
+    /// The number displayed for this item.
+    /// </summary>
     [Parameter]
     public int Number { get; set; }
 
+    /// <summary>
+    /// Whether the component allows the item to be removed.
+    /// </summary>
     [Parameter]
     public bool CanRemove { get; set; }
 
+    /// <summary>
+    /// The callback invoked when the edited value changes.
+    /// </summary>
     [Parameter]
     public EventCallback Changed { get; set; }
 
+    /// <summary>
+    /// The callback invoked when the item is removed.
+    /// </summary>
     [Parameter]
     public EventCallback Remove { get; set; }
 
 
+    /// <summary>
+    /// The callback invoked when an answer is marked as correct.
+    /// </summary>
     [Parameter, EditorRequired]
     public EventCallback MarkCorrect { get; set; }
 

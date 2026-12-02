@@ -7,6 +7,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace ExhibitionService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for exhibition draft.
+/// </summary>
 internal sealed class ExhibitionDraftConfiguration : IEntityTypeConfiguration<ExhibitionDraft>
 {
     void IEntityTypeConfiguration<ExhibitionDraft>.Configure(EntityTypeBuilder<ExhibitionDraft> builder)

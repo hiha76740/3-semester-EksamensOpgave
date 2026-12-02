@@ -10,9 +10,11 @@ using VidensVejen.ContractsLib.Authentication;
 namespace AuthService.InfrastructureLib.Authentication;
 
 /// <summary>
-/// 
+/// Provides issuing and reading JWT access tokens.
 /// </summary>
-/// <param name="configuration"></param>
+/// <param name="configuration">
+/// The application configuration used to read the service settings.
+/// </param>
 public class JwtTokenService(IConfiguration configuration) : ITokenService
 {
     string ITokenService.CreateToken(AuthUser authUser)

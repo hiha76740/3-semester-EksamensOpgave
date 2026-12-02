@@ -13,12 +13,20 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace ExhibitionService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Deletes the exhibition.
 /// </summary>
-/// <param name="exhibitionRepo"></param>
-/// <param name="outbox"></param>
-/// <param name="unitOfWork"></param>
-/// <param name="logger"></param>
+/// <param name="exhibitionRepo">
+/// The repository used to retrieve and persist exhibition data.
+/// </param>
+/// <param name="outbox">
+/// The outbox store used to queue integration messages.
+/// </param>
+/// <param name="unitOfWork">
+/// The unit of work used to coordinate persistence and transactions.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class DeleteExhibitionHandler(
     IExhibitionRepository exhibitionRepo,
     IOutboxRepository outbox,

@@ -5,6 +5,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GameService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for quiz.
+/// </summary>
 internal sealed class QuizConfiguration : IEntityTypeConfiguration<Quiz>
 {
     void IEntityTypeConfiguration<Quiz>.Configure(EntityTypeBuilder<Quiz> builder)

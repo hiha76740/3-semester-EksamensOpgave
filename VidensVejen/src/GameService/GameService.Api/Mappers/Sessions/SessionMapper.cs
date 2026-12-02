@@ -5,8 +5,14 @@ using GameService.FacadeLib.Queries.DTOs.Sessions;
 
 namespace GameService.Api.Mappers.Sessions;
 
+/// <summary>
+/// Maps session data between application layers.
+/// </summary>
 internal static class SessionMapper
 {
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static StartSessionResponse AsResponse(this StartSessionDto dto)
     {
         var output = new StartSessionResponse(
@@ -17,6 +23,9 @@ internal static class SessionMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static PlayQuizResponse AsResponse(this PlayQuizDto dto)
     {
         var output = new PlayQuizResponse(
@@ -35,6 +44,9 @@ internal static class SessionMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static PlayQuestionResponse AsResponse(this PlayQuestionDto dto)
     {
         var output = new PlayQuestionResponse(
@@ -50,6 +62,9 @@ internal static class SessionMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static PlayChoiceResponse AsResponse(this PlayChoiceDto dto)
     {
         var output = new PlayChoiceResponse(
@@ -61,6 +76,9 @@ internal static class SessionMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the input to the corresponding command.
+    /// </summary>
     internal static AnswerQuestionCommand AsCommand(this AnswerQuestionRequest request, Guid sessionId)
     {
         var output = new AnswerQuestionCommand(
@@ -72,6 +90,9 @@ internal static class SessionMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static AnswerResultResponse AsResponse(this AnswerResultDto dto)
     {
         var output = new AnswerResultResponse(
@@ -85,6 +106,9 @@ internal static class SessionMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static SessionScoreResponse AsResponse(this SessionScoreDto dto)
     {
         var output = new SessionScoreResponse(

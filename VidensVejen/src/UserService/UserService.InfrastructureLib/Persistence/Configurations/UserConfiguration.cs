@@ -6,6 +6,9 @@ using VidensVejen.ContractsLib;
 
 namespace UserService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for user.
+/// </summary>
 internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
 {
     void IEntityTypeConfiguration<User>.Configure(EntityTypeBuilder<User> builder)
@@ -31,6 +34,9 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
             .IsRowVersion();
     }
 
+    /// <summary>
+    /// Performs the seed admin operation.
+    /// </summary>
     internal static void SeedAdmin(UserDbContext context, string email)
     {
         var id = new UserId(BootstrapAdmin.Id);

@@ -11,6 +11,9 @@ using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace GameService.Api.Controllers;
 
+/// <summary>
+/// Exposes the HTTP endpoints for quiz drafts in GameService.
+/// </summary>
 [Route("/v1/games/quiz-drafts")]
 [ApiController]
 public class QuizDraftsController(
@@ -20,6 +23,9 @@ public class QuizDraftsController(
     IQuizDraftQueries queries
     ) : ControllerBase
 {
+    /// <summary>
+    /// Creates an empty quiz draft and returns its identifier.
+    /// </summary>
     [HttpPost]
     [Authorize(Policy = "Game.Edit")]
     [EndpointSummary("Create a quiz draft")]
@@ -42,6 +48,9 @@ public class QuizDraftsController(
         }
     }
 
+    /// <summary>
+    /// Retrieves the requested quiz draft.
+    /// </summary>
     [HttpGet("{id:guid}")]
     [Authorize("Games.Editor")]
     [EndpointSummary("Get a quiz draft")]
@@ -67,6 +76,9 @@ public class QuizDraftsController(
         }
     }
 
+    /// <summary>
+    /// Retrieves the requested quiz drafts.
+    /// </summary>
     [HttpGet]
     [Authorize("Games.Access")]
     [EndpointSummary("Get quiz drafts")]
@@ -94,6 +106,9 @@ public class QuizDraftsController(
         }
     }
 
+    /// <summary>
+    /// Updates the quiz draft.
+    /// </summary>
     [HttpPut("{id:guid}")]
     [Authorize(Policy = "Game.Edit")]
     [EndpointSummary("Update a quiz draft")]
@@ -121,6 +136,9 @@ public class QuizDraftsController(
         }
     }
 
+    /// <summary>
+    /// Deletes the quiz draft.
+    /// </summary>
     [HttpDelete("{id:guid}")]
     [Authorize(Policy = "Game.Edit")]
     [EndpointSummary("Delete a quiz draft")]

@@ -6,6 +6,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace ExhibitionService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for subject draft.
+/// </summary>
 internal sealed class SubjectDraftConfiguration : IEntityTypeConfiguration<SubjectDraft>
 {
     void IEntityTypeConfiguration<SubjectDraft>.Configure(EntityTypeBuilder<SubjectDraft> builder)

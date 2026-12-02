@@ -5,8 +5,14 @@ using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
 
 namespace GameService.Api.Mappers.Quizzes;
 
+/// <summary>
+/// Maps quiz data between application layers.
+/// </summary>
 internal static class QuizMapper
 {
+    /// <summary>
+    /// Maps the input to the corresponding publish command.
+    /// </summary>
     internal static PublishQuizCommand AsPublishCommand(this PublishQuizRequest request, Guid draftId)
     {
         var output = new PublishQuizCommand(
@@ -29,6 +35,9 @@ internal static class QuizMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static QuizResponse AsResponse(this QuizDto dto)
     {
         var output = new QuizResponse(
@@ -51,6 +60,9 @@ internal static class QuizMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the input to the corresponding delete command.
+    /// </summary>
     internal static DeleteQuizCommand AsDeleteCommand(this DeleteQuizRequest request, Guid draftId)
     {
         var output = new DeleteQuizCommand(

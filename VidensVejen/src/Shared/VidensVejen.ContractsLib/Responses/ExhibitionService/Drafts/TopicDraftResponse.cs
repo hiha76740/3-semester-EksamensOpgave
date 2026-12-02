@@ -39,8 +39,12 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
 /// <param name="QuoteEn">
 /// The mascot quote in English. This can be null.
 /// </param>
-/// <param name="ButtonColor"></param>
-/// <param name="TextColor"></param>
+/// <param name="ButtonColor">
+/// The button background color in hexadecimal #RRGGBB format.
+/// </param>
+/// <param name="TextColor">
+/// The text color in hexadecimal #RRGGBB format.
+/// </param>
 /// <example>
 /// {
 ///     "title": "Forebyggelse",
@@ -54,7 +58,9 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
 ///     "calloutText": "Tag en drikkedunk med på tur.",
 ///     "calloutTextEn": "Bring a reusable water bottle on your trip.",
 ///     "quote": "Det bedste affald er det, vi aldrig skaber.",
-///     "quoteEn": "The best waste is the waste we never create."
+///     "quoteEn": "The best waste is the waste we never create.",
+///     "buttonColor": "#176354",
+///     "textColor": "#FFFFFF"
 /// }
 /// </example>
 public record TopicDraftResponse(

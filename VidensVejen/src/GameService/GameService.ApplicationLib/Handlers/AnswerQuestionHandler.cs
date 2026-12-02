@@ -8,10 +8,14 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace GameService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Records the selected choice and returns feedback for the question.
 /// </summary>
-/// <param name="sessionRepo"></param>
-/// <param name="quizRepo"></param>
+/// <param name="sessionRepo">
+/// The repository used to retrieve and persist session data.
+/// </param>
+/// <param name="quizRepo">
+/// The repository used to retrieve and persist quiz data.
+/// </param>
 public class AnswerQuestionHandler(IGameSessionRepository sessionRepo, IQuizRepository quizRepo) : IAnswerQuestionHandler
 {
     async Task<AnswerResultDto> IAnswerQuestionHandler.HandleAsync(AnswerQuestionCommand command)

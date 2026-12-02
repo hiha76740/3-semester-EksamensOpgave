@@ -18,17 +18,27 @@ public record SubjectDraftTheme
     /// </summary>
     public string TextColor { get; init; }
 
-    /// <summary>Gets the layout used to display this subject's topics.</summary>
+    /// <summary>
+    /// Gets the layout used to display this subject's topics.
+    /// </summary>
     public string Layout { get; init; }
 
 
     /// <summary>
-    /// 
+    /// Initializes the theme with the selected button and text colors.
     /// </summary>
-    /// <param name="buttonColor"></param>
-    /// <param name="textColor"></param>
-    /// <param name="layout">The layout used for the subject topics.</param>
-    /// <exception cref="DomainException"></exception>
+    /// <param name="buttonColor">
+    /// The button background color in hexadecimal #RRGGBB format.
+    /// </param>
+    /// <param name="textColor">
+    /// The text color in hexadecimal #RRGGBB format.
+    /// </param>
+    /// <param name="layout">
+    /// The layout used for the subject topics.
+    /// </param>
+    /// <exception cref="DomainException">
+    /// The button or text color is missing or is outside the required hexadecimal format.
+    /// </exception>
     public SubjectDraftTheme(string buttonColor, string textColor, string layout = "buttons")
     {
         if (string.IsNullOrWhiteSpace(buttonColor))

@@ -12,6 +12,9 @@ using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace UserService.Api.Controllers;
 
+/// <summary>
+/// Exposes the HTTP endpoints for users in UserService.
+/// </summary>
 [Route("/v1/users")]
 [ApiController]
 public class UsersController(
@@ -20,6 +23,9 @@ public class UsersController(
 
     ) : ControllerBase
 {
+    /// <summary>
+    /// Retrieves all users for the request.
+    /// </summary>
     [HttpGet]
     [Authorize(Policy = "Users.List")]
     [EndpointSummary("Get all users")]
@@ -48,6 +54,9 @@ public class UsersController(
     }
 
 
+    /// <summary>
+    /// Retrieves the requested user.
+    /// </summary>
     [HttpGet("{id:guid}")]
     [Authorize]
     [EndpointSummary("Get a user")]
@@ -90,6 +99,9 @@ public class UsersController(
         }
     }
 
+    /// <summary>
+    /// Updates the user profile.
+    /// </summary>
     [HttpPut("{id:guid}")]
     [Authorize]
     [EndpointSummary("Update a user")]

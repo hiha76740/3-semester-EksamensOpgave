@@ -5,32 +5,32 @@ using ExhibitionService.DomainLib.ValueObjects.ServiceIds;
 namespace ExhibitionService.DomainLib.Entities.Drafts;
 
 /// <summary>
-/// 
+/// Represents editable exhibition content, including subject drafts and visual settings.
 /// </summary>
 public class ExhibitionDraft
 {
     /// <summary>
-    /// 
+    /// The unique identifier of this exhibition draft.
     /// </summary>
     public ExhibitionDraftId Id { get; init; } = new ExhibitionDraftId(Guid.NewGuid());
 
     /// <summary>
-    /// 
+    /// The display name in Danish.
     /// </summary>
     public string? Name { get; private set; }
 
     /// <summary>
-    /// 
+    /// The display name in English.
     /// </summary>
     public string? NameEn { get; private set; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The identifier of the image used for the exhibition theme.
     /// </summary>
     public ImageId? ThemeImageId { get; private set; }
 
     /// <summary>
-    /// 
+    /// The subject drafts associated with this exhibition draft.
     /// </summary>
     public IReadOnlyList<SubjectDraft> SubjectDrafts => _subjectDrafts.AsReadOnly();
 
@@ -55,7 +55,7 @@ public class ExhibitionDraft
     private readonly List<SubjectDraft> _subjectDrafts = [];
 
     /// <summary>
-    /// 
+    /// The concurrency version used to detect changes since the record was loaded.
     /// </summary>
     public byte[] RowVersion { get; private set; } = [];
 
@@ -65,15 +65,17 @@ public class ExhibitionDraft
     public DateTime LastModifiedAtUtc { get; private set; }
 
     /// <summary>
-    /// 
+    /// The visual settings for this exhibition draft.
     /// </summary>
     public ExhibitionDraftTheme Theme { get; set; } = new(null, null, "system");
 
 
     /// <summary>
-    /// 
+    /// Creates a exhibition draft from the supplied values.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>
+    /// The resulting exhibition draft.
+    /// </returns>
     public static ExhibitionDraft Create()
     {
         var exhibitionDraft = new ExhibitionDraft();
@@ -82,12 +84,20 @@ public class ExhibitionDraft
 
 
     /// <summary>
-    /// 
+    /// Updates the exhibition draft.
     /// </summary>
-    /// <param name="exhibitionName"></param>
-    /// <param name="exhibitionNameEn"></param>
-    /// <param name="theme"></param>
-    /// <param name="subjectDrafts"></param>
+    /// <param name="exhibitionName">
+    /// The exhibition name used by the operation.
+    /// </param>
+    /// <param name="exhibitionNameEn">
+    /// The exhibition name en used by the operation.
+    /// </param>
+    /// <param name="theme">
+    /// The visual settings to store with the item.
+    /// </param>
+    /// <param name="subjectDrafts">
+    /// The subject drafts supplied for this operation.
+    /// </param>
     public void UpdateExhibitionDraft(
         string? exhibitionName,
         string? exhibitionNameEn,

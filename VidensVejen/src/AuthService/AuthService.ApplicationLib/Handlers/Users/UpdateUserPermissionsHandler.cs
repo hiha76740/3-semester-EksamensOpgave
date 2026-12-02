@@ -9,11 +9,17 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace AuthService.ApplicationLib.Handlers.Users;
 
 /// <summary>
-/// 
+/// Replaces the permissions assigned to the sign-in account.
 /// </summary>
-/// <param name="authUserRepo"></param>
-/// <param name="permissionRepo"></param>
-/// <param name="logger"></param>
+/// <param name="authUserRepo">
+/// The repository used to retrieve and persist auth user data.
+/// </param>
+/// <param name="permissionRepo">
+/// The repository used to retrieve and persist permission data.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class UpdateUserPermissionsHandler(
     IAuthUserRepository authUserRepo,
     IPermissionRepository permissionRepo,

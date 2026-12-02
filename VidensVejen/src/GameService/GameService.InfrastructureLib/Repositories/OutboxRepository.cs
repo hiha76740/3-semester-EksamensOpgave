@@ -6,9 +6,11 @@ namespace GameService.InfrastructureLib.Repositories;
 
 
 /// <summary>
-/// 
+/// Implements database access for outbox messages.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class OutboxRepository(GameDbContext db) : IOutboxRepository
 {
     async Task IOutboxRepository.AddAsync(OutboxMessage outboxMessage)

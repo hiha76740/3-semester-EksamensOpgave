@@ -8,9 +8,11 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace UserService.ApplicationLib.Messaging.Inbox.Strategies;
 
 /// <summary>
-/// 
+/// Removes the user profile when its sign-in account is deleted.
 /// </summary>
-/// <param name="userRepo"></param>
+/// <param name="userRepo">
+/// The repository used to retrieve and persist user data.
+/// </param>
 public class DeleteUserInboxStrategy(IUserRepository userRepo) : IInboxMessageStrategy
 {
     string IInboxMessageStrategy.EventType => typeof(UserDeletionIntegrationEvent).FullName!;

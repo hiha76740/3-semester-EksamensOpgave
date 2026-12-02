@@ -4,66 +4,68 @@ using GameService.DomainLib.ValueObjects.Drafts;
 namespace GameService.DomainLib.Entities.Drafts;
 
 /// <summary>
-/// 
+/// Represents editable quiz content before publication.
 /// </summary>
 public class QuizDraft
 {
     /// <summary>
-    /// 
+    /// The unique identifier of this quiz draft.
     /// </summary>
     public QuizDraftId Id { get; init; } = new QuizDraftId(Guid.NewGuid());
     /// <summary>
-    /// 
+    /// The identifier of the associated exhibition.
     /// </summary>
     public ExhibitionId? ExhibitionId { get; private set; }
     /// <summary>
-    /// 
+    /// The title in Danish.
     /// </summary>
     public string? Title { get; private set; }
     /// <summary>
-    /// 
+    /// The title in English.
     /// </summary>
     public string? TitleEn { get; private set; }
     /// <summary>
-    /// 
+    /// The layout used to display the answer choices.
     /// </summary>
     public string? QuizLayout { get; private set; }
     /// <summary>
-    /// 
+    /// The message shown when the quiz finishes in Danish.
     /// </summary>
     public string? EndMessage { get; private set; }
     /// <summary>
-    /// 
+    /// The message shown when the quiz finishes in English.
     /// </summary>
     public string? EndMessageEn { get; private set; }
 
     /// <summary>
-    /// 
+    /// The instructions shown before starting the quiz in Danish.
     /// </summary>
     public string? Instruction { get; private set; }
 
     /// <summary>
-    /// 
+    /// The instructions shown before starting the quiz in English.
     /// </summary>
     public string? InstructionEn { get; private set; }
 
     /// <summary>
-    /// 
+    /// The questions associated with this quiz draft.
     /// </summary>
     public IReadOnlyList<QuestionDraft> Questions => _questions.AsReadOnly();
 
     private readonly List<QuestionDraft> _questions = [];
 
     /// <summary>
-    /// 
+    /// The concurrency version used to detect changes since the record was loaded.
     /// </summary>
     public byte[] RowVersion { get; private set; } = [];
 
 
     /// <summary>
-    /// 
+    /// Creates a quiz draft from the supplied values.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>
+    /// The resulting quiz draft.
+    /// </returns>
     public static QuizDraft Create()
     {
         var draft = new QuizDraft();
@@ -71,17 +73,35 @@ public class QuizDraft
     }
 
     /// <summary>
-    /// 
+    /// Updates the .
     /// </summary>
-    /// <param name="title"></param>
-    /// <param name="titleEn"></param>
-    /// <param name="exhibitionId"></param>
-    /// <param name="quizLayout"></param>
-    /// <param name="endMessage"></param>
-    /// <param name="endMessageEn"></param>
-    /// <param name="questions"></param>
-    /// <param name="instruction"></param>
-    /// <param name="instructionEn"></param>
+    /// <param name="title">
+    /// The title in Danish.
+    /// </param>
+    /// <param name="titleEn">
+    /// The title in English.
+    /// </param>
+    /// <param name="exhibitionId">
+    /// The identifier of the associated exhibition.
+    /// </param>
+    /// <param name="quizLayout">
+    /// The layout used to display the quiz choices.
+    /// </param>
+    /// <param name="endMessage">
+    /// The message shown after the quiz in Danish.
+    /// </param>
+    /// <param name="endMessageEn">
+    /// The message shown after the quiz in English.
+    /// </param>
+    /// <param name="questions">
+    /// The questions supplied for this operation.
+    /// </param>
+    /// <param name="instruction">
+    /// The instructions shown before the quiz in Danish.
+    /// </param>
+    /// <param name="instructionEn">
+    /// The instructions shown before the quiz in English.
+    /// </param>
     public void Update(
         string? title,
         string? titleEn,

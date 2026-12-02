@@ -5,8 +5,14 @@ using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 
 namespace ExhibitionService.Api.Mappers;
 
+/// <summary>
+/// Maps topic data between application layers.
+/// </summary>
 internal static class TopicMapper
 {
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static TopicResponse AsResponse(this TopicDto dto)
     {
         var output = new TopicResponse(
@@ -29,6 +35,9 @@ internal static class TopicMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the input to the corresponding publish command.
+    /// </summary>
     internal static PublishTopicCommand AsPublishCommand(this PublishTopicRequest request)
     {
         var output = new PublishTopicCommand(

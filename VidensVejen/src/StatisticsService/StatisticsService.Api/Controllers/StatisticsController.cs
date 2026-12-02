@@ -7,12 +7,18 @@ using VidensVejen.ContractsLib.Responses.StatisticsService;
 
 namespace StatisticsService.Api.Controllers;
 
+/// <summary>
+/// Exposes the HTTP endpoints for statistics in StatisticsService.
+/// </summary>
 [Route("/v1/statistics")]
 [ApiController]
 public class StatisticsController(
     IGameResultQueries queries
     ) : ControllerBase
 {
+    /// <summary>
+    /// Retrieves the average quiz scores for the current day.
+    /// </summary>
     [HttpGet("quizzes/{quizId:guid}/average")]
     [EndpointSummary("Get today's average for a quiz")]
     [EndpointDescription("Gets the average share of correct answers in percent for all finished games of the quiz today")]

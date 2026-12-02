@@ -7,9 +7,11 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace UserService.InfrastructureLib.Repositories;
 
 /// <summary>
-/// 
+/// Implements database access for user.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class UserRepository(UserDbContext db) : IUserRepository
 {
     async Task IUserRepository.AddAsync(User user)

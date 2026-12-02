@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 namespace AuthService.InfrastructureLib.Authentication;
 
 /// <summary>
-/// 
+/// Provides password hashing and verification.
 /// </summary>
 public class PasswordHashService : IPasswordHashService
 {

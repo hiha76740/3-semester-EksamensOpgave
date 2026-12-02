@@ -8,9 +8,11 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace UserService.ApplicationLib.Messaging.Inbox.Strategies;
 
 /// <summary>
-/// 
+/// Updates the profile email and queues account activation.
 /// </summary>
-/// <param name="userRepo"></param>
+/// <param name="userRepo">
+/// The repository used to retrieve and persist user data.
+/// </param>
 public class UpdateUserEmailInboxStrategy(IUserRepository userRepo) : IInboxMessageStrategy
 {
     string IInboxMessageStrategy.EventType => typeof(UserUpdateEmailIntegrationEvent).FullName!;

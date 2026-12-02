@@ -8,12 +8,20 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace GameService.ApplicationLib.Messaging.Inbox.Handlers;
 
 /// <summary>
-/// 
+/// Processes a stored integration event using the strategy registered for its type.
 /// </summary>
-/// <param name="inbox"></param>
-/// <param name="outbox"></param>
-/// <param name="unitOfWork"></param>
-/// <param name="strategies"></param>
+/// <param name="inbox">
+/// The inbox store used to retrieve and track received integration messages.
+/// </param>
+/// <param name="outbox">
+/// The outbox store used to queue integration messages.
+/// </param>
+/// <param name="unitOfWork">
+/// The unit of work used to coordinate persistence and transactions.
+/// </param>
+/// <param name="strategies">
+/// The handlers available for processing the supported integration event types.
+/// </param>
 public class ProcessInboxMessageHandler(
     IInboxRepository inbox,
     IOutboxRepository outbox,
@@ -29,13 +37,23 @@ public class ProcessInboxMessageHandler(
             );
 
     /// <summary>
-    /// 
+    /// Processes a stored integration event using the strategy registered for its type.
     /// </summary>
-    /// <param name="eventId"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
-    /// <exception cref="InvalidOperationException"></exception>
-    /// <exception cref="NotFoundException"></exception>
+    /// <param name="eventId">
+    /// The integration event identifier used to locate or deduplicate the message.
+    /// </param>
+    /// <param name="cancellationToken">
+    /// The token used to cancel the operation.
+    /// </param>
+    /// <returns>
+    /// A task that completes when the operation finishes.
+    /// </returns>
+    /// <exception cref="InvalidOperationException">
+    /// No inbox strategy is registered for the event type.
+    /// </exception>
+    /// <exception cref="NotFoundException">
+    /// The configured strategy cannot find an entity required by the event.
+    /// </exception>
     public async Task HandleAsync(
         Guid eventId,
         CancellationToken cancellationToken

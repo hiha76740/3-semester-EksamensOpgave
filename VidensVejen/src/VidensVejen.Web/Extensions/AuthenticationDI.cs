@@ -5,17 +5,23 @@ using VidensVejen.ContractsLib.Authentication;
 namespace VidensVejen.Web.Extensions;
 
 /// <summary>
-/// 
+/// Provides extension methods to configure authentication for VidensVejen.
 /// </summary>
 public static class AuthenticationDI
 {
     /// <summary>
     /// Adds the Blazor authentication and authorization services to the dependency injection container.
     /// </summary>
-    /// <remarks>Registers authorization policies, cascading authentication state, and the custom
-    /// authentication state provider.</remarks>
-    /// <param name="services">The service collection to configure.</param>
-    /// <returns>The same service collection so additional registrations can be chained.</returns>
+    /// <param name="services">
+    /// The service collection to configure.
+    /// </param>
+    /// <returns>
+    /// The same service collection so additional registrations can be chained.
+    /// </returns>
+    /// <remarks>
+    /// Registers authorization policies, cascading authentication state, and the custom
+    /// authentication state provider.
+    /// </remarks>
     public static IServiceCollection AddBlazorAuthenticationDI(this IServiceCollection services)
     {
         services.AddAuthorizationCore(options =>

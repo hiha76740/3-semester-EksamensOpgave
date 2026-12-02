@@ -8,9 +8,11 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace AuthService.ApplicationLib.Messaging.Inbox.Strategies;
 
 /// <summary>
-/// 
+/// Activates a sign-in account after UserService confirms the profile is ready.
 /// </summary>
-/// <param name="authUserRepo"></param>
+/// <param name="authUserRepo">
+/// The repository used to retrieve and persist auth user data.
+/// </param>
 public class ActivateUserInboxStrategy(IAuthUserRepository authUserRepo) : IInboxMessageStrategy
 {
     string IInboxMessageStrategy.EventType => typeof(UserActivateIntegrationEvent).FullName!;

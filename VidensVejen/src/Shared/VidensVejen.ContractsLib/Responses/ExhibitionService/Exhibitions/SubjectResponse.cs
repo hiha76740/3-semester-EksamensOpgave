@@ -24,8 +24,12 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 /// <param name="QuizId">
 /// The identifier of the published quiz. This is null when the subject has no published quiz assigned.
 /// </param>
-/// <param name="ButtonColor"></param>
-/// <param name="TextColor"></param>
+/// <param name="ButtonColor">
+/// The button background color in hexadecimal #RRGGBB format.
+/// </param>
+/// <param name="TextColor">
+/// The text color in hexadecimal #RRGGBB format.
+/// </param>
 /// <param name="Topics">
 /// The topics in display order.
 /// </param>
@@ -41,6 +45,8 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 ///     "description": "Lær, hvordan vi kan reducere affald.",
 ///     "descriptionEn": "Learn how we can reduce waste.",
 ///     "quizId": null,
+///     "buttonColor": "#176354",
+///     "textColor": "#FFFFFF",
 ///     "topics": [
 ///         {
 ///             "title": "Forebyggelse",
@@ -54,9 +60,12 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 ///             "calloutText": "Tag en drikkedunk med på tur.",
 ///             "calloutTextEn": "Bring a reusable water bottle on your trip.",
 ///             "quote": "Det bedste affald er det, vi aldrig skaber.",
-///             "quoteEn": "The best waste is the waste we never create."
+///             "quoteEn": "The best waste is the waste we never create.",
+///             "buttonColor": "#176354",
+///             "textColor": "#FFFFFF"
 ///         }
-///     ]
+///     ],
+///     "layout": "buttons"
 /// }
 /// </example>
 public record SubjectResponse(
@@ -100,12 +109,12 @@ public record SubjectResponse(
     public Guid? QuizId { get; init; } = QuizId;
 
     /// <summary>
-    /// 
+    /// The button background color in hexadecimal #RRGGBB format.
     /// </summary>
     public string ButtonColor { get; init; } = ButtonColor;
 
     /// <summary>
-    /// 
+    /// The text color in hexadecimal #RRGGBB format.
     /// </summary>
     public string TextColor { get; init; } = TextColor;
 

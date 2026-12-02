@@ -8,9 +8,11 @@ namespace GameService.ApplicationLib.Messaging.Inbox.Strategies;
 
 
 /// <summary>
-/// 
+/// Deletes quizzes associated with the exhibition named by the incoming event.
 /// </summary>
-/// <param name="repo"></param>
+/// <param name="repo">
+/// The repo used by the operation.
+/// </param>
 public class DeleteQuizInboxStrategy(
     IQuizRepository repo
     ) : IInboxMessageStrategy

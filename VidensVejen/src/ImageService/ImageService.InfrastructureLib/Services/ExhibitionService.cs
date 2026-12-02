@@ -7,10 +7,14 @@ using Microsoft.Extensions.Logging;
 namespace ImageService.InfrastructureLib.Services;
 
 /// <summary>
-/// 
+/// Provides exhibition and exhibition draft management.
 /// </summary>
-/// <param name="daprClient"></param>
-/// <param name="logger"></param>
+/// <param name="daprClient">
+/// The Dapr client used to communicate with the configured Dapr components.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class ExhibitionService(
     DaprClient daprClient,
     ILogger<ExhibitionService> logger

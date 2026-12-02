@@ -7,15 +7,19 @@ using VidensVejen.Web.ServicesInterfaces;
 namespace VidensVejen.Web.Authentication;
 
 /// <summary>
-/// 
+/// Builds and refreshes the authentication state from the signed-in account.
 /// </summary>
-/// <param name="authUserService"></param>
+/// <param name="authUserService">
+/// The auth user service used by the operation.
+/// </param>
 public class CustomAuthenticationStateProvider(IAuthUserService authUserService) : AuthenticationStateProvider
 {
     /// <summary>
-    /// 
+    /// Builds the current Blazor authentication state from the session account.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>
+    /// The resulting authentication state.
+    /// </returns>
     public override async Task<AuthenticationState> GetAuthenticationStateAsync()
     {
         try
@@ -49,9 +53,11 @@ public class CustomAuthenticationStateProvider(IAuthUserService authUserService)
 
 
     /// <summary>
-    /// 
+    /// Reloads the authenticated account and notifies authentication state subscribers.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>
+    /// A task that completes when the operation finishes.
+    /// </returns>
     public async Task RefreshAuthenticationState()
     {
         var state = await GetAuthenticationStateAsync();

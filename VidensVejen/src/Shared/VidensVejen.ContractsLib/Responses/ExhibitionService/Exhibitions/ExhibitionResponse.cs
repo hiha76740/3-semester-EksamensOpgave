@@ -32,7 +32,9 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 ///     "id": "123e4567-e89b-42d3-a456-426614174001",
 ///     "title": "Affald og genbrug",
 ///     "titleEn": "Waste and recycling",
-///     "themeImageId": "123e4567-e89b-42d3-a456-426614174004",
+///     "mascotImageId": "123e4567-e89b-42d3-a456-426614174014",
+///     "frameImageId": "123e4567-e89b-42d3-a456-426614174004",
+///     "fontKey": "system",
 ///     "subjects": [
 ///         {
 ///             "id": "123e4567-e89b-42d3-a456-426614174009",
@@ -42,6 +44,8 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 ///             "description": "Lær, hvordan vi kan reducere affald.",
 ///             "descriptionEn": "Learn how we can reduce waste.",
 ///             "quizId": null,
+///             "buttonColor": "#176354",
+///             "textColor": "#FFFFFF",
 ///             "topics": [
 ///                 {
 ///                     "title": "Forebyggelse",
@@ -55,9 +59,12 @@ namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 ///                     "calloutText": "Tag en drikkedunk med på tur.",
 ///                     "calloutTextEn": "Bring a reusable water bottle on your trip.",
 ///                     "quote": "Det bedste affald er det, vi aldrig skaber.",
-///                     "quoteEn": "The best waste is the waste we never create."
+///                     "quoteEn": "The best waste is the waste we never create.",
+///                     "buttonColor": "#176354",
+///                     "textColor": "#FFFFFF"
 ///                 }
-///             ]
+///             ],
+///             "layout": "buttons"
 ///         }
 ///     ],
 ///     "rowVersion": "AAAAAAAAB9E="

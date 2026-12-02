@@ -8,10 +8,14 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace GameService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Deletes the quiz draft.
 /// </summary>
-/// <param name="repo"></param>
-/// <param name="logger"></param>
+/// <param name="repo">
+/// The repo used by the operation.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class DeleteQuizDraftHandler(
     IQuizDraftRepository repo,
     ILogger<DeleteQuizDraftHandler> logger

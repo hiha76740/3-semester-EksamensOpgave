@@ -5,57 +5,67 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace AuthService.DomainLib.Entities;
 
 /// <summary>
-/// 
+/// Represents a sign-in account with credentials, status and permissions.
 /// </summary>
 public class AuthUser
 {
     /// <summary>
-    /// 
+    /// The unique identifier of this sign-in account.
     /// </summary>
     public AuthUserId Id { get; init; } = null!;
     /// <summary>
-    /// 
+    /// The email address associated with the user.
     /// </summary>
     public Email Email { get; private set; } = null!;
     /// <summary>
-    /// 
+    /// The stored hash of the account password.
     /// </summary>
     public string PasswordHash { get; private set; } = string.Empty;
     /// <summary>
-    /// 
+    /// The refresh token currently associated with the account.
     /// </summary>
     public string? RefreshToken { get; private set; }
     /// <summary>
-    /// 
+    /// The time when the current refresh token expires.
     /// </summary>
     public DateTime? RefreshTokenExpiryTime { get; private set; }
 
     /// <summary>
-    /// 
+    /// The current state of the sign-in account.
     /// </summary>
     public AuthUserStatus Status { get; private set; }
 
     /// <summary>
-    /// 
+    /// The permissions assigned to the sign-in account.
     /// </summary>
     public IReadOnlyList<AccessPermission> Permissions => _permissions.AsReadOnly();
 
     private readonly List<AccessPermission> _permissions = [];
 
     /// <summary>
-    /// 
+    /// The concurrency version used to detect changes since the record was loaded.
     /// </summary>
     public byte[] RowVersion { get; private set; } = [];
 
 
     /// <summary>
-    /// 
+    /// Creates a sign-in account from the supplied values.
     /// </summary>
-    /// <param name="emailAddress"></param>
-    /// <param name="passwordHash"></param>
-    /// <param name="permissions"></param>
-    /// <returns></returns>
-    /// <exception cref="DomainException"></exception>
+    /// <param name="emailAddress">
+    /// The email address used by the operation.
+    /// </param>
+    /// <param name="passwordHash">
+    /// The stored hash of the account password.
+    /// </param>
+    /// <param name="permissions">
+    /// The permissions supplied for this operation.
+    /// </param>
+    /// <returns>
+    /// The resulting auth user.
+    /// </returns>
+    /// <exception cref="DomainException">
+    /// The email address or password hash is missing.
+    /// </exception>
     public static AuthUser Create(
         string emailAddress,
         string passwordHash,
@@ -68,11 +78,21 @@ public class AuthUser
     /// <summary>
     /// Creates a pending authentication user with a supplied identifier.
     /// </summary>
-    /// <param name="emailAddress">The email address used to sign in.</param>
-    /// <param name="passwordHash">The hashed sign-in password.</param>
-    /// <param name="permissions">The user's permissions.</param>
-    /// <param name="id">The identifier shared with the user profile.</param>
-    /// <returns>The new authentication user.</returns>
+    /// <param name="emailAddress">
+    /// The email address used to sign in.
+    /// </param>
+    /// <param name="passwordHash">
+    /// The hashed sign-in password.
+    /// </param>
+    /// <param name="permissions">
+    /// The user's permissions.
+    /// </param>
+    /// <param name="id">
+    /// The identifier shared with the user profile.
+    /// </param>
+    /// <returns>
+    /// The new authentication user.
+    /// </returns>
     public static AuthUser Create(
         string emailAddress,
         string passwordHash,
@@ -93,10 +113,14 @@ public class AuthUser
     }
 
     /// <summary>
-    /// 
+    /// Grants the specified permission to the account.
     /// </summary>
-    /// <param name="permission"></param>
-    /// <exception cref="DomainException"></exception>
+    /// <param name="permission">
+    /// The permission used by the operation.
+    /// </param>
+    /// <exception cref="DomainException">
+    /// The account already has the permission.
+    /// </exception>
     public void AddPermission(AccessPermission permission)
     {
         if (_permissions.Contains(permission) == true)
@@ -106,10 +130,14 @@ public class AuthUser
     }
 
     /// <summary>
-    /// 
+    /// Revokes the specified permission from the account.
     /// </summary>
-    /// <param name="permission"></param>
-    /// <exception cref="DomainException"></exception>
+    /// <param name="permission">
+    /// The permission used by the operation.
+    /// </param>
+    /// <exception cref="DomainException">
+    /// The account does not have the permission.
+    /// </exception>
     public void RemovePermission(AccessPermission permission)
     {
         if (_permissions.Contains(permission) == false)
@@ -121,11 +149,17 @@ public class AuthUser
 
 
     /// <summary>
-    /// 
+    /// Sets the account refresh token and updates its expiry when requested.
     /// </summary>
-    /// <param name="refreshToken"></param>
-    /// <param name="refreshExpiryTime"></param>
-    /// <exception cref="DomainException"></exception>
+    /// <param name="refreshToken">
+    /// The refresh token used by the operation.
+    /// </param>
+    /// <param name="refreshExpiryTime">
+    /// Whether refresh expiry time.
+    /// </param>
+    /// <exception cref="DomainException">
+    /// The refresh token is empty.
+    /// </exception>
     public void SetRefreshToken(string refreshToken, bool refreshExpiryTime)
     {
         if (string.IsNullOrWhiteSpace(refreshToken))
@@ -138,10 +172,14 @@ public class AuthUser
     }
 
     /// <summary>
-    /// 
+    /// Changes the email stored on the sign-in account.
     /// </summary>
-    /// <param name="newEmail"></param>
-    /// <exception cref="DomainException"></exception>
+    /// <param name="newEmail">
+    /// The new email used by the operation.
+    /// </param>
+    /// <exception cref="DomainException">
+    /// The new email equals the current email, or the email is invalid.
+    /// </exception>
     public void ChangeEmail(string newEmail)
     {
         var email = new Email(newEmail);
@@ -153,10 +191,14 @@ public class AuthUser
     }
 
     /// <summary>
-    /// 
+    /// Changes the password stored on the sign-in account.
     /// </summary>
-    /// <param name="passwordHash"></param>
-    /// <exception cref="DomainException"></exception>
+    /// <param name="passwordHash">
+    /// The stored hash of the account password.
+    /// </param>
+    /// <exception cref="DomainException">
+    /// The new password hash is empty.
+    /// </exception>
     public void ChangePassword(string passwordHash)
     {
         if (string.IsNullOrWhiteSpace(passwordHash))
@@ -166,9 +208,11 @@ public class AuthUser
     }
 
     /// <summary>
-    /// 
+    /// Marks the account as active.
     /// </summary>
-    /// <exception cref="DomainException"></exception>
+    /// <exception cref="DomainException">
+    /// The account is already active.
+    /// </exception>
     public void SetStatusActive()
     {
         if (Status == AuthUserStatus.Active)
@@ -178,9 +222,11 @@ public class AuthUser
     }
 
     /// <summary>
-    /// 
+    /// Marks the account as pending activation.
     /// </summary>
-    /// <exception cref="DomainException"></exception>
+    /// <exception cref="DomainException">
+    /// The account is already pending.
+    /// </exception>
     public void SetStatusPending()
     {
         if (Status == AuthUserStatus.Pending)

@@ -5,8 +5,14 @@ using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 
 namespace ExhibitionService.Api.Mappers;
 
+/// <summary>
+/// Maps subject data between application layers.
+/// </summary>
 internal static class SubjectMapper
 {
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static SubjectResponse AsResponse(this SubjectDto dto)
     {
         var output = new SubjectResponse(
@@ -29,6 +35,9 @@ internal static class SubjectMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the input to the corresponding publish command.
+    /// </summary>
     internal static PublishSubjectCommand AsPublishCommand(this PublishSubjectRequest request)
     {
         var output = new PublishSubjectCommand(

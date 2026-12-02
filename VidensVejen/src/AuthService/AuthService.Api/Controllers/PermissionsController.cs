@@ -6,12 +6,18 @@ using VidensVejen.ContractsLib.Responses.AuthService;
 
 namespace AuthService.Api.Controllers;
 
+/// <summary>
+/// Exposes the HTTP endpoints for permissions in AuthService.
+/// </summary>
 [Route("/v1/permissions")]
 [ApiController]
 public class PermissionsController(
     IPermissionsQueries queries
     ) : ControllerBase
 {
+    /// <summary>
+    /// Retrieves all permissions for the request.
+    /// </summary>
     [HttpGet]
     [Authorize(Policy = "Users.Access")]
     [EndpointSummary("Get all permissions")]

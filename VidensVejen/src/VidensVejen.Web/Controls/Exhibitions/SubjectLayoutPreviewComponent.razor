@@ -15,6 +15,9 @@
 </KioskScreen>
 
 @code {
+    /// <summary>
+    /// The model used by this component.
+    /// </summary>
     [Parameter, EditorRequired]
     public ExhibitionSubjectInputModel Model { get; set; } = default!;
 
@@ -22,6 +25,9 @@
     private TopicResponse? selected;
     private bool english;
 
+    /// <summary>
+    /// Performs the on initialized operation.
+    /// </summary>
     protected override void OnInitialized()
     {
         topics = Model.Topics.Select(topic => new TopicResponse(

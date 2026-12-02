@@ -7,11 +7,17 @@ using VidensVejen.ContractsLib;
 namespace ExhibitionService.ApplicationLib.Messaging.Outbox;
 
 /// <summary>
-/// 
+/// Publishes a pending outbox message to its configured topic.
 /// </summary>
-/// <param name="outbox"></param>
-/// <param name="unitOfWork"></param>
-/// <param name="eventPublisher"></param>
+/// <param name="outbox">
+/// The outbox store used to queue integration messages.
+/// </param>
+/// <param name="unitOfWork">
+/// The unit of work used to coordinate persistence and transactions.
+/// </param>
+/// <param name="eventPublisher">
+/// The publisher used to send the integration event.
+/// </param>
 public sealed class PublishOutboxMessageHandler(
     IOutboxRepository outbox,
     IUnitOfWork unitOfWork,
@@ -19,11 +25,17 @@ public sealed class PublishOutboxMessageHandler(
     )
 {
     /// <summary>
-    /// 
+    /// Publishes a pending outbox message to its configured topic.
     /// </summary>
-    /// <param name="eventId"></param>
-    /// <param name="cancellationToken"></param>
-    /// <returns></returns>
+    /// <param name="eventId">
+    /// The integration event identifier used to locate or deduplicate the message.
+    /// </param>
+    /// <param name="cancellationToken">
+    /// The token used to cancel the operation.
+    /// </param>
+    /// <returns>
+    /// A task that completes when the operation finishes.
+    /// </returns>
     public async Task HandleAsync(
         Guid eventId,
         CancellationToken cancellationToken

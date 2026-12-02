@@ -3,9 +3,11 @@ using ImageService.ApplicationLib.Storages;
 namespace ImageService.InfrastructureLib.Storages;
 
 /// <summary>
-/// 
+/// Provides saving and deleting image files on the local file system.
 /// </summary>
-/// <param name="imageDirectory"></param>
+/// <param name="imageDirectory">
+/// The image directory used by the operation.
+/// </param>
 public class LocalImageStorage(string imageDirectory) : IImageStorage
 {
     Task IImageStorage.DeleteAsync(string storageKey, string extension)

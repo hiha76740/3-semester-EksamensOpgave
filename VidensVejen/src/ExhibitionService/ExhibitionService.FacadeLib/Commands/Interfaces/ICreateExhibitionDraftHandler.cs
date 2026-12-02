@@ -4,14 +4,16 @@ using ExhibitionService.FacadeLib.Queries.DTOs.Drafts;
 namespace ExhibitionService.FacadeLib.Commands.Interfaces;
 
 /// <summary>
-/// 
+/// Creates an empty exhibition draft and returns its identifier.
 /// </summary>
 public interface ICreateExhibitionDraftHandler
 {
     /// <summary>
-    /// 
+    /// Creates an empty exhibition draft and returns its identifier.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>
+    /// The identifier returned by the operation.
+    /// </returns>
     Task<Guid> HandleAsync();
 
     /// <summary>

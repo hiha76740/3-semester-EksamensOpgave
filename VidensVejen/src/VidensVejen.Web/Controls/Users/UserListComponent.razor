@@ -44,12 +44,21 @@
 </RadzenDataGrid>
 
 @code {
+    /// <summary>
+    /// The users associated with this razor component.
+    /// </summary>
     [Parameter, EditorRequired]
     public IReadOnlyList<UserResponse> Users { get; set; } = [];
 
+    /// <summary>
+    /// The callback invoked for the delete action.
+    /// </summary>
     [Parameter]
     public EventCallback<UserResponse> DeleteRequested { get; set; }
 
+    /// <summary>
+    /// Whether deletion is in progress.
+    /// </summary>
     [Parameter]
     public bool IsDeleting { get; set; }
 

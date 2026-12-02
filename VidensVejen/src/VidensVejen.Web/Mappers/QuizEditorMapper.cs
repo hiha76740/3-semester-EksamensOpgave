@@ -6,8 +6,14 @@ using VidensVejen.Web.Models.Games;
 
 namespace VidensVejen.Web.Mappers;
 
+/// <summary>
+/// Maps quiz editor data between application layers.
+/// </summary>
 internal static class QuizEditorMapper
 {
+    /// <summary>
+    /// Performs the from draft operation.
+    /// </summary>
     internal static QuizInputModel FromDraft(QuizDraftResponse draft)
     {
         return Create(
@@ -37,6 +43,9 @@ internal static class QuizEditorMapper
         );
     }
 
+    /// <summary>
+    /// Performs the from published operation.
+    /// </summary>
     internal static QuizInputModel FromPublished(QuizResponse quiz)
     {
         return Create(
@@ -127,6 +136,9 @@ internal static class QuizEditorMapper
         };
     }
 
+    /// <summary>
+    /// Builds the request from the supplied data.
+    /// </summary>
     internal static PublishQuizRequest BuildRequest(Guid draftId, QuizInputModel input)
     {
         return new(
@@ -155,6 +167,9 @@ internal static class QuizEditorMapper
         );
     }
 
+    /// <summary>
+    /// Builds the draft request from the supplied data.
+    /// </summary>
     internal static UpdateQuizDraftRequest BuildDraftRequest(QuizInputModel input)
     {
         return new(
@@ -181,6 +196,9 @@ internal static class QuizEditorMapper
             );
     }
 
+    /// <summary>
+    /// Performs the validate publication operation.
+    /// </summary>
     internal static void ValidatePublication(QuizInputModel input, List<string> errors)
     {
         if (string.IsNullOrWhiteSpace(input.Title) || string.IsNullOrWhiteSpace(input.TitleEn))

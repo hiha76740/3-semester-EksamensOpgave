@@ -4,8 +4,14 @@ using VidensVejen.Web.Models.Exhibitions;
 
 namespace VidensVejen.Web.Mappers;
 
+/// <summary>
+/// Maps exhibition editor data between application layers.
+/// </summary>
 internal static class ExhibitionEditorMapper
 {
+    /// <summary>
+    /// Builds the draft request from the supplied data.
+    /// </summary>
     internal static UpdateExhibitionDraftRequest BuildDraftRequest(ExhibitionInputModel input, Guid? mascotImageId, Guid? frameImageId, bool preserveSlug)
     {
         return new UpdateExhibitionDraftRequest(
@@ -49,6 +55,9 @@ internal static class ExhibitionEditorMapper
         );
     }
 
+    /// <summary>
+    /// Builds the publication request from the supplied data.
+    /// </summary>
     internal static PublishExhibitionRequest BuildPublicationRequest(
         Guid draftId, ExhibitionInputModel input, Guid mascotImageId, Guid frameImageId, bool preserveSlug)
     {

@@ -5,8 +5,14 @@ using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
 
 namespace GameService.Api.Mappers.Quizzes;
 
+/// <summary>
+/// Maps question data between application layers.
+/// </summary>
 internal static class QuestionMapper
 {
+    /// <summary>
+    /// Maps the input to the corresponding create command.
+    /// </summary>
     internal static PublishQuestionCommand AsCreateCommand(this PublishQuestionRequest request)
     {
         var output = new PublishQuestionCommand(
@@ -21,6 +27,9 @@ internal static class QuestionMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static QuestionResponse AsResponse(this QuestionDto dto)
     {
         var output = new QuestionResponse(

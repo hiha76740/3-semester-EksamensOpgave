@@ -1,9 +1,18 @@
 namespace VidensVejen.Web.Layout;
 
+/// <summary>
+/// Represents the admin navigation item.
+/// </summary>
 internal sealed record AdminNavigationItem(string Title, string Icon, string? Path);
 
+/// <summary>
+/// Represents the admin navigation.
+/// </summary>
 internal static class AdminNavigation
 {
+    /// <summary>
+    /// The items associated with this admin navigation.
+    /// </summary>
     internal static IReadOnlyList<AdminNavigationItem> Items { get; } =
     [
         new("Forside", "home", ""),
@@ -13,6 +22,9 @@ internal static class AdminNavigation
         new("Brugere", "group", "users")
     ];
 
+    /// <summary>
+    /// Retrieves the requested section title.
+    /// </summary>
     internal static string? GetSectionTitle(string relativeUri)
     {
         var path = relativeUri.Split('?', '#')[0].Trim('/');

@@ -8,9 +8,11 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace AuthService.InfrastructureLib.Repositories;
 
 /// <summary>
-/// 
+/// Implements database access for sign-in account.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class AuthUserRepository(AuthUserDbContext db) : IAuthUserRepository
 {
     void IAuthUserRepository.Delete(AuthUser authUser)

@@ -95,18 +95,33 @@
             new DialogOptions { Width = "min(96vw, 1500px)" });
     }
 
+    /// <summary>
+    /// The model bound to the form fields.
+    /// </summary>
     [Parameter, EditorRequired]
     public ExhibitionSubjectInputModel Model { get; set; } = default!;
 
+    /// <summary>
+    /// The exhibition name associated with this razor component.
+    /// </summary>
     [Parameter, EditorRequired]
     public string ExhibitionName { get; set; } = string.Empty;
 
+    /// <summary>
+    /// The identifier of the associated exhibition.
+    /// </summary>
     [Parameter]
     public Guid ExhibitionId { get; set; }
 
+    /// <summary>
+    /// The callback invoked when the quiz selection changes.
+    /// </summary>
     [Parameter]
     public EventCallback QuizChanged { get; set; }
 
+    /// <summary>
+    /// Whether the associated quiz can be edited from this component.
+    /// </summary>
     [Parameter]
     public bool CanEditQuiz { get; set; }
 
@@ -120,6 +135,9 @@
     private bool quizOptionsLoading;
     private bool quizOptionsError;
 
+    /// <summary>
+    /// Updates the component state after it receives new parameters.
+    /// </summary>
     protected override Task OnParametersSetAsync() => ApplyQuizModeAsync();
 
     private Task ApplyQuizModeAsync()

@@ -7,9 +7,11 @@ using VidensVejen.BuildingBlocksLib.UnitOfWork;
 namespace UserService.InfrastructureLib.UnitOfWorks;
 
 /// <summary>
-/// 
+/// Coordinates transactions and saves changes through Entity Framework Core.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class EFUnitOfWork(UserDbContext db) : IUnitOfWork
 {
     private IDbContextTransaction _transaction = null!;

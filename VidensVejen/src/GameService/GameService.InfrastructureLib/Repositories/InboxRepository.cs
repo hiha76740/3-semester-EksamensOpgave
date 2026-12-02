@@ -5,7 +5,7 @@ using VidensVejen.BuildingBlocksLib.Messaging.Inbox;
 namespace GameService.InfrastructureLib.Repositories;
 
 /// <summary>
-/// 
+/// Implements database access for inbox messages.
 /// </summary>
 public class InboxRepository(GameDbContext db) : IInboxRepository
 {

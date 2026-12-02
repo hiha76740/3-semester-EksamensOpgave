@@ -4,15 +4,19 @@ using VidensVejen.Web.ServicesInterfaces;
 namespace VidensVejen.Web.Extensions;
 
 /// <summary>
-/// 
+/// Provides extension methods to configure service for VidensVejen.
 /// </summary>
 public static class ServiceDI
 {
     /// <summary>
-    /// 
+    /// Registers application services for VidensVejen in the dependency injection container.
     /// </summary>
-    /// <param name="services"></param>
-    /// <returns></returns>
+    /// <param name="services">
+    /// The service collection to register dependencies in.
+    /// </param>
+    /// <returns>
+    /// The supplied service collection so additional configuration can be chained.
+    /// </returns>
     public static IServiceCollection AddServiceDI(this IServiceCollection services)
     {
         services.AddScoped<IAuthService, AuthService>();

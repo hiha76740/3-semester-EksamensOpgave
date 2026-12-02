@@ -26,15 +26,27 @@
 </RadzenTemplateForm>
 
 @code {
+    /// <summary>
+    /// The model bound to the form fields.
+    /// </summary>
     [Parameter, EditorRequired]
     public CreateUserInputModel Model { get; set; } = default!;
 
+    /// <summary>
+    /// The permissions assigned to the sign-in account.
+    /// </summary>
     [Parameter, EditorRequired]
     public IReadOnlyList<PermissionResponse> Permissions { get; set; } = [];
 
+    /// <summary>
+    /// The callback invoked for the submit action.
+    /// </summary>
     [Parameter, EditorRequired]
     public EventCallback<CreateUserInputModel> SubmitCallback { get; set; }
 
+    /// <summary>
+    /// Whether saving is in progress.
+    /// </summary>
     [Parameter]
     public bool IsSaving { get; set; }
 }

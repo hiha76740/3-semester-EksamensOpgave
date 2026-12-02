@@ -8,10 +8,14 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace GameService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Starts a session for the published quiz and returns the playable questions.
 /// </summary>
-/// <param name="quizRepo"></param>
-/// <param name="sessionRepo"></param>
+/// <param name="quizRepo">
+/// The repository used to retrieve and persist quiz data.
+/// </param>
+/// <param name="sessionRepo">
+/// The repository used to retrieve and persist session data.
+/// </param>
 public class StartSessionHandler(IQuizRepository quizRepo, IGameSessionRepository sessionRepo) : IStartSessionHandler
 {
     async Task<StartSessionDto> IStartSessionHandler.HandleAsync(Guid quizId)

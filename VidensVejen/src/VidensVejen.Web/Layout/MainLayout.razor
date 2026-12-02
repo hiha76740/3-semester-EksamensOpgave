@@ -76,6 +76,9 @@
 
     private string? sectionTitle;
 
+    /// <summary>
+    /// Initializes the component state.
+    /// </summary>
     protected override Task OnInitializedAsync()
     {
         sectionTitle = AdminNavigation.GetSectionTitle(Navigation.ToBaseRelativePath(Navigation.Uri));
@@ -175,6 +178,9 @@
         Navigation.NavigateTo("login", forceLoad: true);
     }
 
+    /// <summary>
+    /// Releases resources owned by this instance.
+    /// </summary>
     public void Dispose()
     {
         Navigation.LocationChanged -= OnLocationChanged;

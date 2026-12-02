@@ -1,7 +1,9 @@
 namespace ImageService.DomainLib.Entities;
 
 /// <summary>
-/// 
+/// Represents the strongly typed identifier of an image.
 /// </summary>
-/// <param name="Value"></param>
+/// <param name="Value">
+/// The underlying value of the image id.
+/// </param>
 public record ImageId(Guid Value);

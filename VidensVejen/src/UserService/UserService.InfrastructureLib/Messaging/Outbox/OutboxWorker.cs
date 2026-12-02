@@ -7,7 +7,7 @@ using VidensVejen.BuildingBlocksLib.Messaging.Outbox;
 namespace UserService.InfrastructureLib.Messaging.Outbox;
 
 /// <summary>
-/// 
+/// Publishes pending outbox messages in the background.
 /// </summary>
 public sealed class OutboxWorker(
     IServiceScopeFactory scopeFactory,
@@ -15,10 +15,14 @@ public sealed class OutboxWorker(
     ) : BackgroundService
 {
     /// <summary>
-    /// 
+    /// Runs the background processing loop until cancellation is requested.
     /// </summary>
-    /// <param name="stoppingToken"></param>
-    /// <returns></returns>
+    /// <param name="stoppingToken">
+    /// The token signaled when the background service is stopping.
+    /// </param>
+    /// <returns>
+    /// A task that completes when the operation finishes.
+    /// </returns>
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         using var timer = new PeriodicTimer(TimeSpan.FromSeconds(5));

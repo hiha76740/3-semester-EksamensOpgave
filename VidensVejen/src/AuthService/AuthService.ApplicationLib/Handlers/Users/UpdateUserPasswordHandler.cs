@@ -9,7 +9,7 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace AuthService.ApplicationLib.Handlers.Users;
 
 /// <summary>
-/// 
+/// Changes the password for the sign-in account.
 /// </summary>
 public class UpdateUserPasswordHandler(
     IAuthUserRepository authUserRepo,

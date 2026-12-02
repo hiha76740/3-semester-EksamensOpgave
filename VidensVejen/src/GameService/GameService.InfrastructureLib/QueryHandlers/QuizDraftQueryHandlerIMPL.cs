@@ -7,9 +7,11 @@ using Microsoft.EntityFrameworkCore;
 namespace GameService.InfrastructureLib.QueryHandlers;
 
 /// <summary>
-/// 
+/// Projects quiz draft data from the database for read operations.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class QuizDraftQueryHandlerIMPL(GameDbContext db) : IQuizDraftQueries
 {
     async Task<QuizDraftDto?> IQuizDraftQueries.GetQuizDraftByIdAsync(Guid id)

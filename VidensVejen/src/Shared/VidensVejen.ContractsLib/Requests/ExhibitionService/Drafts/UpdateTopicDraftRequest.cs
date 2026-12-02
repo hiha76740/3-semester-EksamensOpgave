@@ -58,7 +58,9 @@ namespace VidensVejen.ContractsLib.Requests.ExhibitionService.Drafts;
 ///     "calloutText": "Tag en drikkedunk med på tur.",
 ///     "calloutTextEn": "Bring a reusable water bottle on your trip.",
 ///     "quote": "Det bedste affald er det, vi aldrig skaber.",
-///     "quoteEn": "The best waste is the waste we never create."
+///     "quoteEn": "The best waste is the waste we never create.",
+///     "buttonColor": "#176354",
+///     "textColor": "#FFFFFF"
 /// }
 /// </example>
 public record UpdateTopicDraftRequest(

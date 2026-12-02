@@ -4,16 +4,22 @@ using Scalar.AspNetCore;
 namespace VidensVejen.BuildingBlocksLib.DependencyInjection;
 
 /// <summary>
-/// 
+/// Provides extension methods to configure scalar for VidensVejen.
 /// </summary>
 public static class ScalarDI
 {
     /// <summary>
-    /// 
+    /// Configures the Scalar API reference for the service.
     /// </summary>
-    /// <param name="app"></param>
-    /// <param name="serviceName"></param>
-    /// <returns></returns>
+    /// <param name="app">
+    /// The app used by the operation.
+    /// </param>
+    /// <param name="serviceName">
+    /// The service name used by the operation.
+    /// </param>
+    /// <returns>
+    /// The supplied application so additional configuration can be chained.
+    /// </returns>
     public static WebApplication AddCustomScalar(this WebApplication app, string serviceName)
     {
         app.MapScalarApiReference(options =>

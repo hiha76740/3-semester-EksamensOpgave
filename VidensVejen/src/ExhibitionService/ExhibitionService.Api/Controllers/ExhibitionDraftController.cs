@@ -12,6 +12,9 @@ using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace ExhibitionService.Api.Controllers;
 
+/// <summary>
+/// Exposes the HTTP endpoints for exhibition draft in ExhibitionService.
+/// </summary>
 [Route("v1/exhibitions-drafts")]
 [ApiController]
 public class ExhibitionDraftController(
@@ -22,6 +25,9 @@ public class ExhibitionDraftController(
     ) : ControllerBase
 {
 
+    /// <summary>
+    /// Retrieves the requested exhibition drafts.
+    /// </summary>
     [HttpGet]
     [Authorize(Policy = "Exhibitions.Access")]
     [EndpointSummary("Get exhibition drafts")]
@@ -42,6 +48,9 @@ public class ExhibitionDraftController(
         return Ok(response);
     }
 
+    /// <summary>
+    /// Retrieves the requested exhibition draft.
+    /// </summary>
     [HttpGet("{id:guid}")]
     [Authorize(Policy = "Exhibitions.Editor")]
     [EndpointSummary("Get a single instance of an exhibition draft")]
@@ -66,6 +75,9 @@ public class ExhibitionDraftController(
         }
     }
 
+    /// <summary>
+    /// Creates an empty exhibition draft and returns its identifier.
+    /// </summary>
     [HttpPost]
     [Authorize(Policy = "Exhibition.Edit")]
     [EndpointSummary("Create an exhibition draft")]
@@ -86,6 +98,9 @@ public class ExhibitionDraftController(
         }
     }
 
+    /// <summary>
+    /// Creates a draft linked to an existing published exhibition.
+    /// </summary>
     [HttpPost("from-exhibition/{exhibitionId:guid}")]
     [Authorize(Policy = "Exhibition.Edit")]
     [EndpointSummary("Create an edit draft for a published exhibition")]
@@ -114,6 +129,9 @@ public class ExhibitionDraftController(
         }
     }
 
+    /// <summary>
+    /// Updates the exhibition draft.
+    /// </summary>
     [HttpPut("{id:guid}")]
     [Authorize(Policy = "Exhibition.Edit")]
     [EndpointSummary("Update exhibition draft")]
@@ -143,6 +161,9 @@ public class ExhibitionDraftController(
         }
     }
 
+    /// <summary>
+    /// Deletes the exhibition draft.
+    /// </summary>
     [HttpDelete("{id:guid}")]
     [Authorize(Policy = "Exhibition.Edit")]
     [EndpointSummary("Delete an exhibition draft")]

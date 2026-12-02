@@ -6,36 +6,40 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace GameService.DomainLib.Entities.Sessions;
 
 /// <summary>
-/// 
+/// Tracks the guest’s answers and completion of a quiz session.
 /// </summary>
 public class GameSession
 {
     /// <summary>
-    /// 
+    /// The unique identifier of this quiz session.
     /// </summary>
     public GameSessionId Id { get; init; } = null!;
     /// <summary>
-    /// 
+    /// The identifier of the associated published quiz.
     /// </summary>
     public QuizId QuizId { get; init; } = null!;
 
     /// <summary>
-    /// 
+    /// The time when the quiz session was completed.
     /// </summary>
     public DateTime? CompletedAt { get; private set; }
 
     /// <summary>
-    /// 
+    /// The answers associated with this quiz session.
     /// </summary>
     public IReadOnlyList<SessionAnswer> Answers => _answers.AsReadOnly();
 
     private readonly List<SessionAnswer> _answers = [];
 
     /// <summary>
-    /// 
+    /// Creates a new session for the specified quiz.
     /// </summary>
-    /// <param name="quiz"></param>
-    /// <returns></returns>
+    /// <param name="quiz">
+    /// The quiz used by the operation.
+    /// </param>
+    /// <returns>
+    /// The resulting game session.
+    /// </returns>
     public static GameSession Start(Quiz quiz)
     {
         var session = new GameSession(quiz.Id);
@@ -44,14 +48,26 @@ public class GameSession
     }
 
     /// <summary>
-    /// 
+    /// Records the choice for a question and computes the feedback for that answer.
     /// </summary>
-    /// <param name="quiz"></param>
-    /// <param name="questionId"></param>
-    /// <param name="choiceIndex"></param>
-    /// <returns></returns>
-    /// <exception cref="DomainException"></exception>
-    /// <exception cref="NotFoundException"></exception>
+    /// <param name="quiz">
+    /// The quiz used by the operation.
+    /// </param>
+    /// <param name="questionId">
+    /// The identifier of the associated question.
+    /// </param>
+    /// <param name="choiceIndex">
+    /// The choice index used by the operation.
+    /// </param>
+    /// <returns>
+    /// The resulting answer result.
+    /// </returns>
+    /// <exception cref="DomainException">
+    /// The question has already been answered or the choice index is outside the available range.
+    /// </exception>
+    /// <exception cref="NotFoundException">
+    /// The question does not belong to the quiz.
+    /// </exception>
     public AnswerResult Answer(Quiz quiz, Guid questionId, int choiceIndex)
     {
         var question = quiz.Questions.FirstOrDefault(q => q.Id.Value == questionId)
@@ -76,11 +92,17 @@ public class GameSession
     }
 
     /// <summary>
-    /// 
+    /// Completes the session and calculates the score from the recorded answers.
     /// </summary>
-    /// <param name="quiz"></param>
-    /// <returns></returns>
-    /// <exception cref="DomainException"></exception>
+    /// <param name="quiz">
+    /// The quiz used by the operation.
+    /// </param>
+    /// <returns>
+    /// The resulting session score.
+    /// </returns>
+    /// <exception cref="DomainException">
+    /// The session is complete or at least one question remains unanswered.
+    /// </exception>
     public SessionScore Finish(Quiz quiz)
     {
         if (CompletedAt != null)

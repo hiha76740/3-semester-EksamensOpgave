@@ -9,10 +9,14 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace GameService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Updates the quiz draft.
 /// </summary>
-/// <param name="draftRepo"></param>
-/// <param name="logger"></param>
+/// <param name="draftRepo">
+/// The repository used to retrieve and persist draft data.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class UpdateQuizDraftHandler(
     IQuizDraftRepository draftRepo,
     ILogger<UpdateQuizDraftHandler> logger

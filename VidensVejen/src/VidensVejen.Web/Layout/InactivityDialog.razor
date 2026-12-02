@@ -15,6 +15,9 @@
 </dialog>
 
 @code {
+    /// <summary>
+    /// The callback invoked for the log out action.
+    /// </summary>
     [Parameter, EditorRequired]
     public EventCallback LogOut { get; set; }
 
@@ -22,6 +25,9 @@
     private IJSObjectReference? module;
     private DotNetObjectReference<InactivityDialog>? reference;
 
+    /// <summary>
+    /// Performs component work that depends on the rendered UI.
+    /// </summary>
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
@@ -33,9 +39,15 @@
         }
     }
 
+    /// <summary>
+    /// Ends the current authenticated session.
+    /// </summary>
     [JSInvokable]
     public Task LogOutAsync() => LogOut.InvokeAsync();
 
+    /// <summary>
+    /// Renews the current authentication session.
+    /// </summary>
     [JSInvokable]
     public async Task<bool> RefreshSessionAsync()
     {
@@ -50,6 +62,9 @@
         }
     }
 
+    /// <summary>
+    /// Releases resources owned by this instance.
+    /// </summary>
     public async ValueTask DisposeAsync()
     {
         if (module != null)

@@ -62,17 +62,50 @@
 </RadzenDataGrid>
 
 @code {
+    /// <summary>
+    /// The drafts available to open in the editor.
+    /// </summary>
     [Parameter] public IReadOnlyList<ExhibitionDraftResponse> Drafts { get; set; } = [];
+    /// <summary>
+    /// The published items available in the overview.
+    /// </summary>
     [Parameter] public IReadOnlyList<ExhibitionNameResponse> Published { get; set; } = [];
+    /// <summary>
+    /// Whether draft items are shown in the overview.
+    /// </summary>
     [Parameter] public bool ShowDrafts { get; set; }
+    /// <summary>
+    /// Whether the current user can edit.
+    /// </summary>
     [Parameter] public bool CanEdit { get; set; }
+    /// <summary>
+    /// Whether the current user can publish.
+    /// </summary>
     [Parameter] public bool CanPublish { get; set; }
+    /// <summary>
+    /// Whether the component allows deleting published items.
+    /// </summary>
     [Parameter] public bool CanDeletePublished { get; set; }
+    /// <summary>
+    /// The callback invoked when editing a published item.
+    /// </summary>
     [Parameter] public EventCallback<ExhibitionNameResponse> EditPublished { get; set; }
+    /// <summary>
+    /// Whether deletion is in progress.
+    /// </summary>
     [Parameter] public bool IsDeleting { get; set; }
+    /// <summary>
+    /// The callback invoked for the delete draft action.
+    /// </summary>
     [Parameter] public EventCallback<ExhibitionDraftResponse> DeleteDraft { get; set; }
+    /// <summary>
+    /// The callback invoked for the delete published action.
+    /// </summary>
     [Parameter] public EventCallback<ExhibitionNameResponse> DeletePublished { get; set; }
 
+    /// <summary>
+    /// Retrieves the requested draft name.
+    /// </summary>
     internal static string GetDraftName(ExhibitionDraftResponse draft) =>
         string.IsNullOrWhiteSpace(draft.Name) ? "Kladde uden navn" : draft.Name;
 }

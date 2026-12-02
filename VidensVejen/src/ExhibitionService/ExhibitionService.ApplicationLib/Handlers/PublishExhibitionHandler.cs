@@ -16,11 +16,21 @@ namespace ExhibitionService.ApplicationLib.Handlers;
 /// <summary>
 /// Publishes exhibitions and applies published revisions.
 /// </summary>
-/// <param name="exhibitionRepo">The repository used to persist and retrieve exhibitions.</param>
-/// <param name="exhibitionDraftRepo">The repository used to retrieve and delete exhibition drafts.</param>
-/// <param name="imageService">The service used to verify exhibition theme images.</param>
-/// <param name="logger">The logger used to record publication operations and errors.</param>
-/// <param name="unitOfWork">The unit of work used to save exhibition revision changes.</param>
+/// <param name="exhibitionRepo">
+/// The repository used to persist and retrieve exhibitions.
+/// </param>
+/// <param name="exhibitionDraftRepo">
+/// The repository used to retrieve and delete exhibition drafts.
+/// </param>
+/// <param name="imageService">
+/// The service used to verify exhibition theme images.
+/// </param>
+/// <param name="logger">
+/// The logger used to record publication operations and errors.
+/// </param>
+/// <param name="unitOfWork">
+/// The unit of work used to save exhibition revision changes.
+/// </param>
 public class PublishExhibitionHandler(
     IExhibitionRepository exhibitionRepo,
     IExhibitionDraftRepository exhibitionDraftRepo,

@@ -8,11 +8,17 @@ using VidensVejen.ContractsLib.Events;
 namespace AuthService.Api.Controllers;
 
 
+/// <summary>
+/// Receives auth integration events for AuthService.
+/// </summary>
 [ApiController]
 public class AuthEventsController(
     IInboxRepository inbox
     ) : ControllerBase
 {
+    /// <summary>
+    /// Activates the sign-in account after UserService confirms that the profile is ready.
+    /// </summary>
     [Topic("pubsub", "user-activate")]
     [HttpPost("events/user-activate")]
     [EndpointSummary("Activate a user")]

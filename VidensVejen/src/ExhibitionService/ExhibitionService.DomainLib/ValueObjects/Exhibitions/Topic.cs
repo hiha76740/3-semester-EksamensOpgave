@@ -3,67 +3,67 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace ExhibitionService.DomainLib.ValueObjects.Exhibitions;
 
 /// <summary>
-/// 
+/// Represents the bilingual content of a published exhibition topic.
 /// </summary>
 public record Topic
 {
     /// <summary>
-    /// 
+    /// The title in Danish.
     /// </summary>
     public string Title { get; init; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The title in English.
     /// </summary>
     public string TitleEn { get; init; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The short description in Danish.
     /// </summary>
     public string Description { get; init; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The short description in English.
     /// </summary>
     public string DescriptionEn { get; init; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The main text in Danish.
     /// </summary>
     public string Body { get; init; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The main text in English.
     /// </summary>
     public string BodyEn { get; init; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The heading of the highlighted callout in Danish.
     /// </summary>
     public string CalloutLabel { get; init; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The heading of the highlighted callout in English.
     /// </summary>
     public string CalloutLabelEn { get; init; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The text of the highlighted callout in Danish.
     /// </summary>
     public string CalloutText { get; init; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The text of the highlighted callout in English.
     /// </summary>
     public string CalloutTextEn { get; init; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The mascot quote in Danish.
     /// </summary>
     public string? Quote { get; init; } = string.Empty;
 
     /// <summary>
-    /// 
+    /// The mascot quote in English.
     /// </summary>
     public string? QuoteEn { get; init; } = string.Empty;
 
@@ -74,11 +74,14 @@ public record Topic
 
 
     /// <summary>
-    /// 
+    /// The visual settings for this topic.
     /// </summary>
     public TopicTheme Theme { get; private set; } = null!;
 
 
+    /// <summary>
+    /// Initializes a topic from the supplied values.
+    /// </summary>
     internal Topic(
         string title,
         string titleEn,

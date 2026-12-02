@@ -18,12 +18,21 @@ else
 }
 
 @code {
+    /// <summary>
+    /// The exhibition name associated with this razor component.
+    /// </summary>
     [Parameter, EditorRequired]
     public string ExhibitionName { get; set; } = string.Empty;
 
+    /// <summary>
+    /// The identifier of the associated exhibition.
+    /// </summary>
     [Parameter, EditorRequired]
     public Guid ExhibitionId { get; set; }
 
+    /// <summary>
+    /// The identifier of the associated quiz draft.
+    /// </summary>
     [Parameter]
     public Guid? QuizDraftId { get; set; }
 
@@ -33,6 +42,9 @@ else
     private readonly IReadOnlyList<ExhibitionNameResponse> noExhibitions = [];
     private readonly List<string> errors = [];
 
+    /// <summary>
+    /// Initializes the component state.
+    /// </summary>
     protected override async Task OnInitializedAsync()
     {
         draftId = QuizDraftId;

@@ -7,9 +7,11 @@ using VidensVejen.ContractsLib.Events;
 namespace UserService.ApplicationLib.Messaging.Inbox.Strategies;
 
 /// <summary>
-/// 
+/// Creates a user profile from an account registration event.
 /// </summary>
-/// <param name="userRepo"></param>
+/// <param name="userRepo">
+/// The repository used to retrieve and persist user data.
+/// </param>
 public class CreateUserInboxStrategy(IUserRepository userRepo) : IInboxMessageStrategy
 {
     string IInboxMessageStrategy.EventType => typeof(UserRegisteredIntegrationEvent).FullName!;

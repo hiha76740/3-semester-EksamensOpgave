@@ -10,7 +10,7 @@ using VidensVejen.ContractsLib.Responses.GameService.Quizzies;
 namespace VidensVejen.Web.Services;
 
 /// <summary>
-/// 
+/// Provides quiz and quiz draft management.
 /// </summary>
 public class QuizService(HttpClient httpClient) : IQuizService
 {

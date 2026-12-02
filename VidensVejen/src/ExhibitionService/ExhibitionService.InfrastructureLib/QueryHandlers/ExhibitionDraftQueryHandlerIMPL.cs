@@ -9,7 +9,9 @@ namespace ExhibitionService.InfrastructureLib.QueryHandlers;
 /// <summary>
 /// Provides query operations for retrieving exhibition drafts.
 /// </summary>
-/// <param name="db">The database context used to query exhibition drafts.</param>
+/// <param name="db">
+/// The database context used to query exhibition drafts.
+/// </param>
 public class ExhibitionDraftQueryHandlerIMPL(ExhibitionDbContext db) : IExhibitionDraftQueries
 {
     async Task<IReadOnlyList<ExhibitionDraftDto>> IExhibitionDraftQueries.GetAllExhibitionDrafts()

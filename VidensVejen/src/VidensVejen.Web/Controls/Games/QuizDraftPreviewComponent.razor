@@ -24,15 +24,27 @@
         ? "Quizinstruktionen vises her."
         : Instruction;
 
+    /// <summary>
+    /// The title in Danish.
+    /// </summary>
     [Parameter]
     public string Title { get; set; } = string.Empty;
 
+    /// <summary>
+    /// The instructions shown before starting the quiz in Danish.
+    /// </summary>
     [Parameter]
     public string Instruction { get; set; } = string.Empty;
 
+    /// <summary>
+    /// The layout used to display the topics for this subject.
+    /// </summary>
     [Parameter]
     public string? Layout { get; set; }
 
+    /// <summary>
+    /// The question edited by this component.
+    /// </summary>
     [Parameter, EditorRequired]
     public QuizQuestionInputModel Question { get; set; } = default!;
 

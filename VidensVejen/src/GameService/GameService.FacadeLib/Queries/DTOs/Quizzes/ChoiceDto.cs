@@ -1,13 +1,23 @@
 namespace GameService.FacadeLib.Queries.DTOs.Quizzes;
 
 /// <summary>
-/// 
+/// Carries choice data between application layers.
 /// </summary>
-/// <param name="Text"></param>
-/// <param name="TextEn"></param>
-/// <param name="CorrectAnswer"></param>
-/// <param name="Feedback"></param>
-/// <param name="FeedbackEn"></param>
+/// <param name="Text">
+/// The display text in Danish.
+/// </param>
+/// <param name="TextEn">
+/// The display text in English.
+/// </param>
+/// <param name="CorrectAnswer">
+/// Whether the choice is marked as correct.
+/// </param>
+/// <param name="Feedback">
+/// The feedback for the choice in Danish.
+/// </param>
+/// <param name="FeedbackEn">
+/// The feedback for the choice in English.
+/// </param>
 public record ChoiceDto(
     string Text,
     string TextEn,

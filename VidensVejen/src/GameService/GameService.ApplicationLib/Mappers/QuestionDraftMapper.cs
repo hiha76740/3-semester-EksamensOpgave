@@ -3,8 +3,14 @@ using GameService.FacadeLib.Commands.DTOs.Drafts;
 
 namespace GameService.ApplicationLib.Mappers;
 
+/// <summary>
+/// Maps question draft data between application layers.
+/// </summary>
 internal static class QuestionDraftMapper
 {
+    /// <summary>
+    /// Maps the input to the corresponding new draft questions.
+    /// </summary>
     internal static List<NewQuestionDraft> AsNewDraftQuestions(this List<UpdateQuestionDraftCommand>? commands)
     {
         var questions = new List<NewQuestionDraft>();

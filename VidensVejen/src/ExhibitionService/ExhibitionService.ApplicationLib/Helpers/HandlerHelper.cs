@@ -5,8 +5,14 @@ using ExhibitionService.FacadeLib.Commands.DTOs.Drafts;
 
 namespace ExhibitionService.ApplicationLib.Helpers;
 
+/// <summary>
+/// Represents the handler helper.
+/// </summary>
 internal static class HandlerHelper
 {
+    /// <summary>
+    /// Performs the apply operation.
+    /// </summary>
     internal static void Apply(ExhibitionDraft exhibitionDraft, UpdateExhibitionDraftCommand command)
     {
         ImageId? mascotImageId = null;

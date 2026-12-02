@@ -4,16 +4,14 @@ using VidensVejen.ContractsLib.Responses.AuthService;
 namespace AuthService.Api.Mappers;
 
 /// <summary>
-/// 
+/// Maps permission data to the shared response contract.
 /// </summary>
-public static class PermissionMapper
+internal static class PermissionMapper
 {
     /// <summary>
-    /// 
+    /// Maps the application data to its public response contract.
     /// </summary>
-    /// <param name="dto"></param>
-    /// <returns></returns>
-    public static PermissionResponse AsResponse(this AccessPermissionDto dto)
+    internal static PermissionResponse AsResponse(this AccessPermissionDto dto)
     {
         var output = new PermissionResponse(
             dto.Id,

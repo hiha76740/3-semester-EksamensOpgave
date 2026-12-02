@@ -5,8 +5,14 @@ using VidensVejen.ContractsLib.Responses.ExhibitionService.Exhibitions;
 
 namespace ExhibitionService.Api.Mappers;
 
+/// <summary>
+/// Maps exhibition data between application layers.
+/// </summary>
 internal static class ExhibitionMapper
 {
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static ExhibitionResponse AsResponse(this ExhibitionDto dto)
     {
         var output = new ExhibitionResponse(
@@ -26,6 +32,9 @@ internal static class ExhibitionMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the input to the corresponding publish command.
+    /// </summary>
     internal static PublishExhibitionCommand AsPublishCommand(this PublishExhibitionRequest request)
     {
         var output = new PublishExhibitionCommand(
@@ -45,6 +54,9 @@ internal static class ExhibitionMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the input to the corresponding name response.
+    /// </summary>
     internal static ExhibitionNameResponse AsNameResponse(this ExhibitionNameDto dto)
     {
         var output = new ExhibitionNameResponse(
@@ -56,6 +68,9 @@ internal static class ExhibitionMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the input to the corresponding delete command.
+    /// </summary>
     internal static DeleteExhibitionCommand AsDeleteCommand(this DeleteExhibitionRequest request, Guid exhibitionId)
     {
         var output = new DeleteExhibitionCommand(

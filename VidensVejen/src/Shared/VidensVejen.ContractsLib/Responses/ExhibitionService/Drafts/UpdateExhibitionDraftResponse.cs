@@ -1,11 +1,16 @@
 namespace VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
 
 /// <summary>
-/// Represents the response returned after updating an exhibition draft.
+/// Returns the new concurrency version after an exhibition draft is saved.
 /// </summary>
 /// <param name="RowVersion">
-/// The row version used for optimistic concurrency control.
+/// The saved draft version, encoded as Base64 in JSON.
 /// </param>
+/// <example>
+/// {
+///     "rowVersion": "AAAAAAAAB9E="
+/// }
+/// </example>
 public record UpdateExhibitionDraftResponse(
     byte[] RowVersion
     )

@@ -6,6 +6,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace ExhibitionService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for subject.
+/// </summary>
 internal sealed class SubjectConfiguration : IEntityTypeConfiguration<Subject>
 {
     void IEntityTypeConfiguration<Subject>.Configure(EntityTypeBuilder<Subject> builder)

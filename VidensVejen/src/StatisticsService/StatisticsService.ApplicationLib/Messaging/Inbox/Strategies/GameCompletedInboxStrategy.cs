@@ -6,9 +6,11 @@ using VidensVejen.ContractsLib.Events;
 namespace StatisticsService.ApplicationLib.Messaging.Inbox.Strategies;
 
 /// <summary>
-/// 
+/// Stores a completed quiz result for statistics processing.
 /// </summary>
-/// <param name="gameResultRepo"></param>
+/// <param name="gameResultRepo">
+/// The repository used to retrieve and persist game result data.
+/// </param>
 public class GameCompletedInboxStrategy(IGameResultRepository gameResultRepo) : IInboxMessageStrategy
 {
     string IInboxMessageStrategy.EventType => typeof(GameCompletedIntegrationEvent).FullName!;

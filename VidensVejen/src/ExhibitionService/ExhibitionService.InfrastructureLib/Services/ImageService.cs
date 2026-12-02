@@ -6,10 +6,14 @@ using Microsoft.Extensions.Logging;
 
 namespace ExhibitionService.InfrastructureLib.Services;
 /// <summary>
-/// 
+/// Provides image lookup and management.
 /// </summary>
-/// <param name="daprClient"></param>
-/// <param name="logger"></param>
+/// <param name="daprClient">
+/// The Dapr client used to communicate with the configured Dapr components.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class ImageService(
     DaprClient daprClient,
     ILogger<ImageService> logger

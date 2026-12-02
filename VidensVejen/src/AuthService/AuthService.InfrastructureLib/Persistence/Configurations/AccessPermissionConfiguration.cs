@@ -4,6 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AuthService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for access permission.
+/// </summary>
 internal sealed class AccessPermissionConfiguration : IEntityTypeConfiguration<AccessPermission>
 {
     void IEntityTypeConfiguration<AccessPermission>.Configure(EntityTypeBuilder<AccessPermission> builder)

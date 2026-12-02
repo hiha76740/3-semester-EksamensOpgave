@@ -9,9 +9,11 @@ using VidensVejen.Web.ServicesInterfaces;
 namespace VidensVejen.Web.Services;
 
 /// <summary>
-/// 
+/// Provides sign-in account details and management.
 /// </summary>
-/// <param name="httpClient"></param>
+/// <param name="httpClient">
+/// The HTTP client used to call the configured API.
+/// </param>
 public class AuthUserService(HttpClient httpClient) : IAuthUserService
 {
     private readonly string _baseUrl = "/authuser-api";

@@ -10,11 +10,17 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace GameService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Completes the quiz session and returns the final score.
 /// </summary>
-/// <param name="sessionRepo"></param>
-/// <param name="quizRepo"></param>
-/// <param name="outbox"></param>
+/// <param name="sessionRepo">
+/// The repository used to retrieve and persist session data.
+/// </param>
+/// <param name="quizRepo">
+/// The repository used to retrieve and persist quiz data.
+/// </param>
+/// <param name="outbox">
+/// The outbox store used to queue integration messages.
+/// </param>
 public class FinishSessionHandler(IGameSessionRepository sessionRepo, IQuizRepository quizRepo, IOutboxRepository outbox) : IFinishSessionHandler
 {
     async Task<SessionScoreDto> IFinishSessionHandler.HandleAsync(Guid sessionId)

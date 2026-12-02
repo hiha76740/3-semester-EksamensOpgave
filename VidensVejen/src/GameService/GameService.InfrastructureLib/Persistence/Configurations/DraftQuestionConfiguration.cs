@@ -4,6 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GameService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for draft question.
+/// </summary>
 internal sealed class DraftQuestionConfiguration : IEntityTypeConfiguration<QuestionDraft>
 {
     void IEntityTypeConfiguration<QuestionDraft>.Configure(EntityTypeBuilder<QuestionDraft> builder)

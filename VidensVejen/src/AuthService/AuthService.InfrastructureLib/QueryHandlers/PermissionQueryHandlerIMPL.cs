@@ -6,15 +6,19 @@ using Microsoft.EntityFrameworkCore;
 namespace AuthService.InfrastructureLib.QueryHandlers;
 
 /// <summary>
-/// 
+/// Projects permission data from the database for read operations.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class PermissionQueryHandlerIMPL(AuthUserDbContext db) : IPermissionsQueries
 {
     /// <summary>
-    /// 
+    /// Retrieves all permissions for the request.
     /// </summary>
-    /// <returns></returns>
+    /// <returns>
+    /// The matching access permission entries.
+    /// </returns>
     async Task<IReadOnlyList<AccessPermissionDto>> IPermissionsQueries.GetAllPermissionsAsync()
     {
         return await db.Permissions

@@ -22,9 +22,15 @@ public record TopicTheme
     /// <summary>
     /// Initializes a topic theme with valid button and text colors.
     /// </summary>
-    /// <param name="buttonColor">The hexadecimal color used for the topic button.</param>
-    /// <param name="textColor">The hexadecimal color used for the topic text.</param>
-    /// <exception cref="DomainException">Thrown when a color is missing or not in the expected seven-character hexadecimal format.</exception>
+    /// <param name="buttonColor">
+    /// The hexadecimal color used for the topic button.
+    /// </param>
+    /// <param name="textColor">
+    /// The hexadecimal color used for the topic text.
+    /// </param>
+    /// <exception cref="DomainException">
+    /// Thrown when a color is missing or not in the expected seven-character hexadecimal format.
+    /// </exception>
     public TopicTheme(string buttonColor, string textColor)
     {
 

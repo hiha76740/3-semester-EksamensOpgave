@@ -7,19 +7,27 @@ using VidensVejen.BuildingBlocksLib.Messaging.Inbox;
 namespace StatisticsService.InfrastructureLib.Messaging.Inbox;
 
 /// <summary>
-/// 
+/// Processes pending inbox messages in the background.
 /// </summary>
-/// <param name="scopeFactory"></param>
-/// <param name="logger"></param>
+/// <param name="scopeFactory">
+/// The factory used to create a dependency injection scope for background work.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class InboxWorker(
     IServiceScopeFactory scopeFactory,
     ILogger<InboxWorker> logger) : BackgroundService
 {
     /// <summary>
-    /// 
+    /// Runs the background processing loop until cancellation is requested.
     /// </summary>
-    /// <param name="stoppingToken"></param>
-    /// <returns></returns>
+    /// <param name="stoppingToken">
+    /// The token signaled when the background service is stopping.
+    /// </param>
+    /// <returns>
+    /// A task that completes when the operation finishes.
+    /// </returns>
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         using var timer = new PeriodicTimer(TimeSpan.FromSeconds(5));

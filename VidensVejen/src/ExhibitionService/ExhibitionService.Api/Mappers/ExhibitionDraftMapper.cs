@@ -5,8 +5,14 @@ using VidensVejen.ContractsLib.Responses.ExhibitionService.Drafts;
 
 namespace ExhibitionService.Api.Mappers;
 
+/// <summary>
+/// Maps exhibition draft data between application layers.
+/// </summary>
 internal static class ExhibitionDraftMapper
 {
+    /// <summary>
+    /// Maps the application data to its public response contract.
+    /// </summary>
     internal static ExhibitionDraftResponse AsResponse(this ExhibitionDraftDto dto)
     {
         var output = new ExhibitionDraftResponse(
@@ -27,6 +33,9 @@ internal static class ExhibitionDraftMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the input to the corresponding update draft command.
+    /// </summary>
     internal static UpdateExhibitionDraftCommand AsUpdateDraftCommand(this UpdateExhibitionDraftRequest request, Guid id)
     {
         var output = new UpdateExhibitionDraftCommand(
@@ -46,6 +55,9 @@ internal static class ExhibitionDraftMapper
         return output;
     }
 
+    /// <summary>
+    /// Maps the input to the corresponding delete draft command.
+    /// </summary>
     internal static DeleteExhibitionDraftCommand AsDeleteDraftCommand(this DeleteExhibitionDraftRequest request, Guid exhibitionDraftId)
     {
         var output = new DeleteExhibitionDraftCommand(

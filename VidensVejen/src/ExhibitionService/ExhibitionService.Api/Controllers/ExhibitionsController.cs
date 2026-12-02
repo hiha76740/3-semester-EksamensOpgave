@@ -11,6 +11,9 @@ using VidensVejen.SharedKernelLib.Exceptions;
 
 namespace ExhibitionService.Api.Controllers;
 
+/// <summary>
+/// Exposes the HTTP endpoints for exhibitions in ExhibitionService.
+/// </summary>
 [Route("v1/exhibitions")]
 [ApiController]
 public class ExhibitionsController(
@@ -19,6 +22,9 @@ public class ExhibitionsController(
     IExhibitionQueries queries
     ) : ControllerBase
 {
+    /// <summary>
+    /// Retrieves the requested exhibition.
+    /// </summary>
     [HttpGet("{id:guid}")]
     [AllowAnonymous]
     [EndpointSummary("Get a single instance of a exhibition")]
@@ -43,6 +49,9 @@ public class ExhibitionsController(
         }
     }
 
+    /// <summary>
+    /// Deletes the exhibition.
+    /// </summary>
     [HttpDelete("{id:guid}")]
     [EndpointSummary("Delete a exhibition")]
     [Authorize(Policy = "Exhibition.Delete")]
@@ -69,6 +78,9 @@ public class ExhibitionsController(
         }
     }
 
+    /// <summary>
+    /// Publishes the submitted exhibition content.
+    /// </summary>
     [HttpPost]
     [Authorize(Policy = "Exhibition.Publish")]
     [EndpointSummary("Publish a exhibition")]
@@ -90,6 +102,9 @@ public class ExhibitionsController(
         }
     }
 
+    /// <summary>
+    /// Retrieves all exhibition names for the request.
+    /// </summary>
     [HttpGet("names")]
     [AllowAnonymous]
     [EndpointSummary("Get all names of exhibitions")]
@@ -117,6 +132,9 @@ public class ExhibitionsController(
         }
     }
 
+    /// <summary>
+    /// Publishes the revision.
+    /// </summary>
     [HttpPost("publish-revision/{id:guid}")]
     [Authorize(Policy = "Exhibition.Publish")]
     [EndpointSummary("Publish a revision of an existing exhibition")]
@@ -143,6 +161,9 @@ public class ExhibitionsController(
     }
 
 
+    /// <summary>
+    /// Checks whether the image is referenced by an exhibition.
+    /// </summary>
     [HttpGet("image/inuse")]
     [AllowAnonymous]
     [EndpointSummary("Check if image is in use")]
@@ -165,6 +186,9 @@ public class ExhibitionsController(
         }
     }
 
+    /// <summary>
+    /// Checks whether the quiz is referenced by an exhibition.
+    /// </summary>
     [HttpGet("quiz/inuse")]
     [AllowAnonymous]
     [EndpointSummary("Check if quiz is in use")]

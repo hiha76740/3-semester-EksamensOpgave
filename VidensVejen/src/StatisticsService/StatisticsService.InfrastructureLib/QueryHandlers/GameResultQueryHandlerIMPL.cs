@@ -8,7 +8,9 @@ namespace StatisticsService.InfrastructureLib.QueryHandlers;
 /// <summary>
 /// Provides query operations for quiz game results.
 /// </summary>
-/// <param name="db">The database context used to access game-result statistics.</param>
+/// <param name="db">
+/// The database context used to access game-result statistics.
+/// </param>
 public class GameResultQueryHandlerIMPL(StatisticsDbContext db) : IGameResultQueries
 {
     async Task<QuizAverageDto> IGameResultQueries.GetTodayAverageAsync(Guid quizId)

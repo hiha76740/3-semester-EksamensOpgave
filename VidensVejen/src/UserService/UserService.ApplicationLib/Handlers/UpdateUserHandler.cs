@@ -9,7 +9,7 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace UserService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Updates the user profile.
 /// </summary>
 public class UpdateUserHandler(
     IUserRepository userRepo,

@@ -8,9 +8,11 @@ using Microsoft.EntityFrameworkCore;
 namespace GameService.InfrastructureLib.QueryHandlers;
 
 /// <summary>
-/// 
+/// Projects quiz data from the database for read operations.
 /// </summary>
-/// <param name="db"></param>
+/// <param name="db">
+/// The database context used to query and persist entities.
+/// </param>
 public class QuizQueryHandlerIMPL(GameDbContext db) : IQuizQueries
 {
     async Task<IReadOnlyList<QuizDto>> IQuizQueries.GetAllPublishedQuizzes()

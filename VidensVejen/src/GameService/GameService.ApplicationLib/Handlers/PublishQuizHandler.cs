@@ -12,12 +12,20 @@ using VidensVejen.SharedKernelLib.Exceptions;
 namespace GameService.ApplicationLib.Handlers;
 
 /// <summary>
-/// 
+/// Publishes the quiz from the submitted draft content.
 /// </summary>
-/// <param name="draftRepo"></param>
-/// <param name="quizRepo"></param>
-/// <param name="unitOfWork"></param>
-/// <param name="logger"></param>
+/// <param name="draftRepo">
+/// The repository used to retrieve and persist draft data.
+/// </param>
+/// <param name="quizRepo">
+/// The repository used to retrieve and persist quiz data.
+/// </param>
+/// <param name="unitOfWork">
+/// The unit of work used to coordinate persistence and transactions.
+/// </param>
+/// <param name="logger">
+/// The logger used to record activity and failures.
+/// </param>
 public class PublishQuizHandler(
     IQuizDraftRepository draftRepo,
     IQuizRepository quizRepo,

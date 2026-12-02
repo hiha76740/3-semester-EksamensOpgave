@@ -4,6 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GameService.InfrastructureLib.Persistence.Configurations;
 
+/// <summary>
+/// Defines the Entity Framework Core mapping for question.
+/// </summary>
 internal sealed class QuestionConfiguration : IEntityTypeConfiguration<Question>
 {
     void IEntityTypeConfiguration<Question>.Configure(EntityTypeBuilder<Question> builder)

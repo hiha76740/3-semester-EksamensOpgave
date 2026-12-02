@@ -46,15 +46,27 @@
 </RadzenCard>
 
 @code {
+    /// <summary>
+    /// The model bound to the form fields.
+    /// </summary>
     [Parameter, EditorRequired]
     public QuizInputModel Model { get; set; } = default!;
 
+    /// <summary>
+    /// The callback invoked when the edited value changes.
+    /// </summary>
     [Parameter]
     public EventCallback Changed { get; set; }
 
+    /// <summary>
+    /// The exhibitions associated with this razor component.
+    /// </summary>
     [Parameter, EditorRequired]
     public IReadOnlyList<ExhibitionNameResponse> Exhibitions { get; set; } = [];
 
+    /// <summary>
+    /// The display name of the exhibition fixed for this editor.
+    /// </summary>
     [Parameter]
     public string? LockedExhibitionName { get; set; }
 

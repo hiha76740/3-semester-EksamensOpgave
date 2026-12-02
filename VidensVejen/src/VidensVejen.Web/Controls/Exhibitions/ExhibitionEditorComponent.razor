@@ -44,9 +44,15 @@ else
 }
 
 @code {
+    /// <summary>
+    /// The identifier of the existing draft to open in the editor.
+    /// </summary>
     [Parameter]
     public Guid? ExistingDraftId { get; set; }
 
+    /// <summary>
+    /// The identifier of the published exhibition.
+    /// </summary>
     [Parameter]
     public Guid? PublishedExhibitionId { get; set; }
 
@@ -71,6 +77,9 @@ else
     private string? _error;
     private string? _message;
 
+    /// <summary>
+    /// Updates the component state after it receives new parameters.
+    /// </summary>
     protected override async Task OnParametersSetAsync()
     {
         var route = (ExistingDraftId, PublishedExhibitionId);

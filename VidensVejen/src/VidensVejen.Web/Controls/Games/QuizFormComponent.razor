@@ -66,45 +66,87 @@
 </RadzenTemplateForm>
 
 @code {
+    /// <summary>
+    /// The model bound to the form fields.
+    /// </summary>
     [Parameter, EditorRequired]
     public QuizInputModel Model { get; set; } = default!;
 
+    /// <summary>
+    /// The heading shown above the form.
+    /// </summary>
     [Parameter, EditorRequired]
     public string FormTitle { get; set; } = string.Empty;
 
+    /// <summary>
+    /// The label displayed for the submit action.
+    /// </summary>
     [Parameter]
     public string SubmitText { get; set; } = "Publicér";
 
+    /// <summary>
+    /// The callback invoked for the submit action.
+    /// </summary>
     [Parameter]
     public EventCallback<QuizInputModel> SubmitCallback { get; set; }
 
+    /// <summary>
+    /// The callback invoked for the reset action.
+    /// </summary>
     [Parameter, EditorRequired]
     public EventCallback ResetCallback { get; set; }
 
+    /// <summary>
+    /// The callback invoked when the edited value changes.
+    /// </summary>
     [Parameter]
     public EventCallback Changed { get; set; }
 
+    /// <summary>
+    /// The message displayed to the user.
+    /// </summary>
     [Parameter]
     public string? Message { get; set; }
 
+    /// <summary>
+    /// The validation errors displayed by the form.
+    /// </summary>
     [Parameter]
     public IReadOnlyList<string> Errors { get; set; } = [];
 
+    /// <summary>
+    /// The exhibitions associated with this razor component.
+    /// </summary>
     [Parameter, EditorRequired]
     public IReadOnlyList<ExhibitionNameResponse> Exhibitions { get; set; } = [];
 
+    /// <summary>
+    /// The label displayed for the reset action.
+    /// </summary>
     [Parameter]
     public string ResetText { get; set; } = "Nulstil";
 
+    /// <summary>
+    /// The display name of the exhibition fixed for this editor.
+    /// </summary>
     [Parameter]
     public string? LockedExhibitionName { get; set; }
 
+    /// <summary>
+    /// The callback invoked for the save draft action.
+    /// </summary>
     [Parameter]
     public EventCallback<QuizInputModel> SaveDraftCallback { get; set; }
 
+    /// <summary>
+    /// Whether a component operation is in progress.
+    /// </summary>
     [Parameter]
     public bool IsBusy { get; set; }
 
+    /// <summary>
+    /// Whether the current user can submit.
+    /// </summary>
     [Parameter]
     public bool CanSubmit { get; set; } = true;
 
