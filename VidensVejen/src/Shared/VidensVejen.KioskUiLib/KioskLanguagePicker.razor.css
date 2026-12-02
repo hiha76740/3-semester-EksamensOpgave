@@ -1,0 +1,38 @@
+.kiosk-flag-picker {
+    position: absolute;
+    top: 0.75rem;
+    right: clamp(1rem, 13vw, 16rem);
+    z-index: 1;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.kiosk-flag-picker[role="group"] ::deep .rz-button {
+    width: 4.5rem;
+    height: 3rem;
+    min-height: 0;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 0.5rem;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+}
+
+.kiosk-flag-picker[role="group"] ::deep .rz-button.kiosk-flag-dk {
+    background-image: url('flags/dk.svg');
+}
+
+.kiosk-flag-picker[role="group"] ::deep .rz-button.kiosk-flag-gb {
+    background-image: url('flags/gb.svg');
+}
+
+.kiosk-flag-picker[role="group"] ::deep .rz-button[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px #253528;
+}
+
+@media (max-width: 760px) {
+    .kiosk-flag-picker {
+        right: 1rem;
+    }
+}

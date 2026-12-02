@@ -193,3 +193,11 @@
 .kiosk ::deep .rz-button-text {
     font-family: var(--kiosk-font-family, system-ui, sans-serif);
 }
+
+.kiosk:has(.kiosk-flag-picker) main {
+    padding-top: max(4.5rem, 40px);
+}
+
+.kiosk.kiosk-has-frame:has(.kiosk-flag-picker) main {
+    padding-top: clamp(4.5rem, 16vh, 200px);
+}

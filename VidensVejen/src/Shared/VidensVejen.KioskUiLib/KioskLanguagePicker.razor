@@ -1,14 +1,29 @@
-<RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center"
-             Gap="1rem" class="kiosk-navigation">
-    <RadzenButton Text="Dansk" Click="@(() => EnglishChanged.InvokeAsync(false))"
-                  Variant="@(English ? Variant.Outlined : Variant.Filled)" aria-pressed="@(!English ? "true" : "false")" />
-    <RadzenButton Text="English" Click="@(() => EnglishChanged.InvokeAsync(true))"
-                  Variant="@(English ? Variant.Filled : Variant.Outlined)" aria-pressed="@(English ? "true" : "false")" />
-</RadzenStack>
+@if (Flags)
+{
+    <div class="kiosk-flag-picker" role="group" aria-label="Dansk / English">
+        <RadzenButton class="kiosk-flag-dk" Click="@(() => EnglishChanged.InvokeAsync(false))"
+                      aria-label="Dansk" aria-pressed="@(!English ? "true" : "false")" />
+        <RadzenButton class="kiosk-flag-gb" Click="@(() => EnglishChanged.InvokeAsync(true))"
+                      aria-label="English" aria-pressed="@(English ? "true" : "false")" />
+    </div>
+}
+else
+{
+    <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.Center"
+                 Gap="1rem" class="kiosk-navigation">
+        <RadzenButton Text="Dansk" Click="@(() => EnglishChanged.InvokeAsync(false))"
+                      Variant="@(English ? Variant.Outlined : Variant.Filled)" aria-pressed="@(!English ? "true" : "false")" />
+        <RadzenButton Text="English" Click="@(() => EnglishChanged.InvokeAsync(true))"
+                      Variant="@(English ? Variant.Filled : Variant.Outlined)" aria-pressed="@(English ? "true" : "false")" />
+    </RadzenStack>
+}
 
 @code {
     [Parameter]
     public bool English { get; set; }
+
+    [Parameter]
+    public bool Flags { get; set; }
 
     [Parameter]
     public EventCallback<bool> EnglishChanged { get; set; }
