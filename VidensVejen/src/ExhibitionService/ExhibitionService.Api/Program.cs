@@ -40,10 +40,9 @@ else
     app.MapHealthChecks("/health");
 }
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();

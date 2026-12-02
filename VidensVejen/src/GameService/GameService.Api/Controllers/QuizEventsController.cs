@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using VidensVejen.BuildingBlocksLib.Messaging.Inbox;
 using VidensVejen.ContractsLib.Events;
 
-namespace ExhibitionService.Api.Controllers;
+namespace GameService.Api.Controllers;
 
 
 [ApiController]

@@ -43,10 +43,10 @@ else
     app.MapHealthChecks("/health");
 }
 
-app.UseHttpsRedirection();
-
+//app.UseHttpsRedirection();
+app.UseCloudEvents();
 app.UseAuthorization();
-
+app.MapSubscribeHandler();
 app.MapControllers();
 
 app.Run();
