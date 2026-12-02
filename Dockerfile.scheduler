@@ -1,0 +1,7 @@
+FROM alpine:3.22 AS tools
+
+RUN apk add --no-cache busybox-static
+
+FROM daprio/scheduler:1.18.0
+
+COPY --from=tools /bin/busybox.static /busybox

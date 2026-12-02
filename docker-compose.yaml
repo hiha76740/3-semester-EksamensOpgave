@@ -154,7 +154,7 @@ services:
       placement:
           condition: service_started
       scheduler:
-          condition: service_started
+          condition: service_healthy
       kafka-broker:
           condition: service_started
     volumes:
@@ -246,7 +246,7 @@ services:
       placement:
           condition: service_started
       scheduler:
-          condition: service_started
+          condition: service_healthy
       kafka-broker:
           condition: service_started
     volumes:
@@ -336,7 +336,7 @@ services:
       placement:
           condition: service_started
       scheduler:
-          condition: service_started
+          condition: service_healthy
       kafka-broker:
           condition: service_started
     volumes:
@@ -426,7 +426,7 @@ services:
       placement:
           condition: service_started
       scheduler:
-          condition: service_started
+          condition: service_healthy
       kafka-broker:
           condition: service_started
     volumes:
@@ -516,7 +516,7 @@ services:
       placement:
           condition: service_started
       scheduler:
-          condition: service_started
+          condition: service_healthy
       kafka-broker:
           condition: service_started
     volumes:
@@ -610,7 +610,7 @@ services:
       placement:
           condition: service_started
       scheduler:
-          condition: service_started
+          condition: service_healthy
       kafka-broker:
           condition: service_started
     volumes:
@@ -630,14 +630,30 @@ services:
         - backend-net
 
   scheduler:
-    image: daprio/scheduler:1.18.0
-    command: ["./scheduler", "--port", "50007", "--etcd-data-dir", "/data"]
+    build:
+      context: .
+      dockerfile: Dockerfile.scheduler
+    image: vidensvejen-dapr-scheduler:1.18.0
+    pull_policy: build
+    command:
+      - "./scheduler"
+      - "--port"
+      - "50007"
+      - "--etcd-data-dir"
+      - "/data"
     user: root
     volumes:
       - dapr-scheduler-data:/data
     restart: unless-stopped
     networks:
-        - backend-net
+      - backend-net
+    healthcheck:
+      test: ["CMD", "/busybox", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 5s
 
 # -------- watchtower --------    
 
