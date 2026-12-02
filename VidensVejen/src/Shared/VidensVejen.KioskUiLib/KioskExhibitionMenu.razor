@@ -10,8 +10,8 @@
 
     <RadzenStack class="exhibition-actions" Gap="1rem">
         <RadzenCard class="panel">
-            <RadzenText TextStyle="TextStyle.H1">@KioskLanguage.Text(English, Exhibition.Title, Exhibition.TitleEn)</RadzenText>
-            <RadzenText>@KioskLanguage.Text(English, "Vil du med på opdagelse?", "Ready to explore?")</RadzenText>
+            <RadzenText TextStyle="TextStyle.H1" Style="@ThemeFontStyle">@KioskLanguage.Text(English, Exhibition.Title, Exhibition.TitleEn)</RadzenText>
+            <RadzenText Style="@ThemeFontStyle">@KioskLanguage.Text(English, "Vil du med på opdagelse?", "Ready to explore?")</RadzenText>
         </RadzenCard>
 
         <nav class="grid">
@@ -32,6 +32,8 @@
 </div>
 
 @code {
+    private const string ThemeFontStyle = "font-family: var(--kiosk-font-family, system-ui, sans-serif);";
+
     [Parameter]
     public bool English { get; set; }
 
