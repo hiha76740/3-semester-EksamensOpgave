@@ -30,9 +30,13 @@
         <AuthorizeView Policy="User.Delete">
             <RadzenDataGridColumn TItem="UserResponse" Title="Slet" Sortable="false">
                 <Template Context="user">
-                    <RadzenButton Text="Slet" Icon="delete" ButtonStyle="ButtonStyle.Danger"
-                                  Variant="Variant.Outlined" Disabled="@IsDeleting"
-                                  Click="@(() => DeleteRequested.InvokeAsync(user))" />
+                    @if (Guid.TryParse(context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out var currentUserId)
+                         && user.Id != currentUserId && user.Id != BootstrapAdmin.Id)
+                    {
+                        <RadzenButton Text="Slet" Icon="delete" ButtonStyle="ButtonStyle.Danger"
+                                      Variant="Variant.Outlined" Disabled="@IsDeleting"
+                                      Click="@(() => DeleteRequested.InvokeAsync(user))" />
+                    }
                 </Template>
             </RadzenDataGridColumn>
         </AuthorizeView>

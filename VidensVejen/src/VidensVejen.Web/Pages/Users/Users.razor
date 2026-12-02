@@ -79,6 +79,12 @@
                 return;
             }
 
+            if (!Guid.TryParse(state.User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out var currentUserId)
+                || user.Id == currentUserId || user.Id == BootstrapAdmin.Id)
+            {
+                return;
+            }
+
             var account = await AuthUsers.GetByIdAsync(user.Id);
             var confirmed = await Dialog.Confirm(
                 $"Vil du slette {user.Firstname} {user.Surname} ({account.Email})?",

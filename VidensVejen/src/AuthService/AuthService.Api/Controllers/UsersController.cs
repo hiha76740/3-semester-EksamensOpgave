@@ -6,6 +6,7 @@ using AuthService.FacadeLib.Queries.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using VidensVejen.BuildingBlocksLib.Helpers;
+using VidensVejen.ContractsLib;
 using VidensVejen.ContractsLib.Requests.AuthService;
 using VidensVejen.ContractsLib.Responses.AuthService;
 using VidensVejen.SharedKernelLib.Exceptions;
@@ -45,7 +46,7 @@ public class UsersController(
     }
 
     [HttpGet("{id:guid}")]
-    [Authorize(Policy = "Users.Profile")]
+    [Authorize(Policy = "Users.AccountLookup")]
     [EndpointSummary("Get a user")]
     [EndpointDescription("Gets the details of a single instance of a user")]
     [ProducesResponseType<AuthUserResponse>(StatusCodes.Status200OK, "application/json", Description = "Returns a single user")]
@@ -61,7 +62,14 @@ public class UsersController(
             if (user == null)
                 return NotFound("No user was found with the specified id");
 
-            return Ok(user.AsAuthUserResponse());
+            var response = user.AsAuthUserResponse();
+            if (UserHelper.IsValidPermission(User, "User.Read") == false &&
+                UserHelper.IsValidPermission(User, "User.Edit") == false)
+            {
+                response = response with { Permissions = [] };
+            }
+
+            return Ok(response);
         }
         catch (Exception ex)
         {
@@ -101,6 +109,7 @@ public class UsersController(
     [EndpointSummary("Deletes a user")]
     [EndpointDescription("Deletes a single instance of a user")]
     [ProducesResponseType(StatusCodes.Status204NoContent, Description = "User was deleted successfully")]
+    [ProducesResponseType(StatusCodes.Status403Forbidden, Description = "The current user or built-in administrator cannot be deleted")]
     [ProducesResponseType(StatusCodes.Status400BadRequest, Description = "Error while trying to delete the requested user")]
     [ProducesResponseType(StatusCodes.Status404NotFound, Description = "User was not found")]
     public async Task<ActionResult> DeleteUser(
@@ -109,6 +118,12 @@ public class UsersController(
     {
         try
         {
+            var currentUserId = UserHelper.GetCurrentUserId(User);
+            if (currentUserId == null || currentUserId == id || id == BootstrapAdmin.Id)
+            {
+                return Forbid();
+            }
+
             await delete.HandleAsync(request.AsDeleteCommand(id));
 
             return NoContent();
