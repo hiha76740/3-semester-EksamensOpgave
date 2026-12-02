@@ -61,12 +61,12 @@
     {
         <KioskLanguagePicker @bind-English="english" Flags="true" />
     }
-</KioskScreen>
 
-@if (exhibition != null)
-{
-    <KioskInactivityComponent English="english" ReturnHome="ReturnHomeAfterInactivity" />
-}
+    @if (exhibition != null)
+    {
+        <KioskInactivityComponent English="english" ReturnHome="ReturnHomeAfterInactivity" />
+    }
+</KioskScreen>
 
 @code {
     private string view = "list";

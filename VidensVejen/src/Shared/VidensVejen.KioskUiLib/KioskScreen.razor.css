@@ -188,9 +188,9 @@
     min-height: 65vh;
 }
 
-.kiosk ::deep .rz-text,
-.kiosk ::deep .rz-button,
-.kiosk ::deep .rz-button-text {
+.kiosk ::deep :is(h1, h2, h3, h4, h5, h6, p, label, small, blockquote, dialog),
+.kiosk ::deep :is(button, input, select, textarea),
+.kiosk ::deep :is(.rz-text, .rz-button-text, .rz-dropdown-label, .rz-progressbar-label, .rz-alert-content) {
     font-family: var(--kiosk-font-family, system-ui, sans-serif);
 }
 
