@@ -7,6 +7,7 @@ namespace VidensVejen.Kiosk.Web.Services;
 
 internal sealed class ExhibitionService(HttpClient httpClient) : IExhibitionService
 {
+
     async Task<IReadOnlyList<ExhibitionNameResponse>> IExhibitionService.GetNamesAsync()
     {
         return await httpClient.GetFromJsonAsync<IReadOnlyList<ExhibitionNameResponse>>("/exhibitions-api/names")
