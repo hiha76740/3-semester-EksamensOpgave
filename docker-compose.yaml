@@ -620,6 +620,99 @@ services:
     labels:
       com.centurylinklabs.watchtower.enable: "true"
 
+  # -------- Email DB --------
+ 
+  mssql-EmailDb:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: Y
+      MSSQL_SA_PASSWORD: "${EmailDB_SA_PASSWORD}"
+      MSSQL_PID: Developer
+    volumes:
+      - mssql-EmailDb-data:/var/opt/mssql
+    restart: unless-stopped
+    ports:
+        - 127.0.0.1:9001:1433
+    networks:
+        - email-db-net
+        
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" -b -o /dev/null'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 5s
+ 
+ # -------- Email Service --------
+ 
+  VidensVejen-EmailService:
+    depends_on:
+      mssql-EmailDb:
+        condition: service_healthy
+    image: ghcr.io/hiha76740/vidensvejen-emailservice:latest
+      
+    restart: unless-stopped
+        
+    environment:
+        ASPNETCORE_URLS: "http://+:8080"
+        ConnectionStrings__UserDb: "${EMAIL_DB_CONNECTION_STRING:?Connection string mangler}"
+        SMTP__Host: "${SMTP_HOST}"
+        SMTP__Port: "${SMTP_PORT}"
+        SMTP__MailFromName: "${SMTP_MAILFROMNAME}"
+        SMTP__MailFromAddress: "${SMTP_MAILFROMADDRESS}"
+        
+    networks:
+        - backend-net
+        - email-db-net
+
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+      start_interval: 5s
+  
+  # -------- EmailService Dapr --------
+  
+  VidensVejen-EmailService-dapr:
+    image: daprio/daprd:1.18.0
+    command:
+      - "./daprd"
+      - "--app-id"
+      - "emailservice-api"
+      - "--app-port"
+      - "8080"
+      - "--app-protocol"
+      - "http"
+      - "--placement-host-address"
+      - "placement:50006"
+      - "--scheduler-host-address"
+      - "scheduler:50007"
+      - "--resources-path"
+      - "/components"
+    depends_on:
+      VidensVejen-EmailService:
+          condition: service_healthy
+      placement:
+          condition: service_started
+      scheduler:
+          condition: service_healthy
+      kafka-broker:
+          condition: service_started
+    volumes:
+      - "./components:/components:ro"
+    network_mode: "service:VidensVejen-EmailService"
+    restart: unless-stopped  
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+
+
 # -------- Dapr Services --------    
 
   placement:

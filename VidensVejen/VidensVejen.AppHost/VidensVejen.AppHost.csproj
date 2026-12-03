@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\src\EmailService\EmailService.Api\EmailService.Api.csproj" />
     <ProjectReference Include="..\src\Proxy\VidensVejen.Yarp\VidensVejen.Yarp.csproj" />
     <ProjectReference Include="..\src\StatisticsService\StatisticsService.Api\StatisticsService.Api.csproj" />
     <ProjectReference Include="..\src\AuthService\AuthService.Api\AuthService.Api.csproj" />

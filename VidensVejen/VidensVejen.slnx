@@ -10,6 +10,11 @@
     <Project Path="src/AuthService/AuthService.FacadeLib/AuthService.FacadeLib.csproj" />
     <Project Path="src/AuthService/AuthService.InfrastructureLib/AuthService.InfrastructureLib.csproj" />
   </Folder>
+  <Folder Name="/src/EmailService/">
+    <Project Path="src/EmailService/EmailService.Api/EmailService.Api.csproj" />
+    <Project Path="src/EmailService/EmailService.ApplicationLib/EmailService.ApplicationLib.csproj" />
+    <Project Path="src/EmailService/EmailService.InfrastructureLib/EmailService.InfrastructureLib.csproj" />
+  </Folder>
   <Folder Name="/src/ExhibitionService/">
     <Project Path="src/ExhibitionService/ExhibitionService.Api/ExhibitionService.Api.csproj" />
     <Project Path="src/ExhibitionService/ExhibitionService.ApplicationLib/ExhibitionService.ApplicationLib.csproj" />
@@ -61,6 +66,9 @@
   <Folder Name="/tests/AuthService/">
     <Project Path="tests/AuthService/AuthService.ApplicationLib.Tests/AuthService.ApplicationLib.Tests.csproj" />
     <Project Path="tests/AuthService/AuthService.DomainLib.Tests/AuthService.DomainLib.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/EmailService/">
+    <Project Path="tests/EmailService/EmailService.ApplicationLib.Tests/EmailService.ApplicationLib.Tests.csproj" />
   </Folder>
   <Folder Name="/tests/ExhibitionService/">
     <Project Path="tests/ExhibitionService/ExhibitionService.ApplicationLib.Tests/ExhibitionService.ApplicationLib.Tests.csproj" />

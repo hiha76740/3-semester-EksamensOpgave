@@ -78,6 +78,18 @@ var userService = builder.AddProject<Projects.UserService_Api>("userservice-api"
     .WithReference(userDb)
     .WaitFor(userDb);
 
+var emailDatabaseSqlServer = builder.AddSqlServer("emailSqlServer")
+    .WithContainerName("vidensvejen-email-sqlserver-dev")
+    .WithDataVolume("vidensvejen-email-data-dev")
+    .WithLifetime(ContainerLifetime.Persistent);
+
+var emailDb = emailDatabaseSqlServer.AddDatabase("EmailDb");
+
+var emailService = builder.AddProject<Projects.EmailService_Api>("emailservice-api")
+    .WithDaprSidecar()
+    .WithReference(emailDb)
+    .WaitFor(emailDb);
+
 
 var proxy = builder.AddProject<Projects.VidensVejen_Yarp>("vidensvejen-yarp")
     .WithReference(authService)
@@ -104,6 +116,9 @@ var adminFrontend = builder.AddProject<Projects.VidensVejen_Web>("Admin-Frontend
     .WithHttpsEndpoint(port: 7237)
     .WithReference(proxy)
     .WaitFor(proxy);
+
+
+
 
 
 builder.Build().Run();
