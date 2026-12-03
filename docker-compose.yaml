@@ -632,7 +632,7 @@ services:
       - mssql-EmailDb-data:/var/opt/mssql
     restart: unless-stopped
     ports:
-        - 127.0.0.1:9001:1433
+        - 127.0.0.1:9007:1433
     networks:
         - email-db-net
         
@@ -658,7 +658,7 @@ services:
         
     environment:
         ASPNETCORE_URLS: "http://+:8080"
-        ConnectionStrings__UserDb: "${EMAIL_DB_CONNECTION_STRING:?Connection string mangler}"
+        ConnectionStrings__EmailDb: "${EMAIL_DB_CONNECTION_STRING:?Connection string mangler}"
         SMTP__Host: "${SMTP_HOST}"
         SMTP__Port: "${SMTP_PORT}"
         SMTP__MailFromName: "${SMTP_MAILFROMNAME}"
@@ -791,6 +791,7 @@ volumes:
     mssql-GameDb-data:
     mssql-ImageDb-data:
     mssql-StatisticsDb-data:
+    mssql-EmailDb-data:
     VidensVejen-Images-Themes:
     dapr-scheduler-data:
     
@@ -820,6 +821,9 @@ networks:
         driver: bridge
     
     statistics-db-net:
+        driver: bridge
+    
+    email-db-net:
         driver: bridge
     
     updates-net:
