@@ -1,0 +1,12 @@
+global using System.Data;
+global using System.Text.Json;
+global using EmailService.ApplicationLib.Dtos;
+global using EmailService.ApplicationLib.Services;
+global using EmailService.ApplicationLib.Messaging.Inbox.Handlers;
+global using EmailService.ApplicationLib.Messaging.Inbox.Strategies;
+global using Microsoft.Extensions.Logging.Abstractions;
+global using Moq;
+global using VidensVejen.BuildingBlocksLib.Messaging.Inbox;
+global using VidensVejen.BuildingBlocksLib.Messaging.Outbox;
+global using VidensVejen.BuildingBlocksLib.UnitOfWork;
+global using VidensVejen.ContractsLib.Events;
