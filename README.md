@@ -80,20 +80,40 @@ Brug de enkelte API-adresser fra Aspire-dashboardet.
 
 ## Arkitektur
 
+### HTTP-kald i Docker Compose
+
 ```mermaid
 flowchart TD
-    front["Admin og kiosk (Blazor WebAssembly)"] --> nginx["Nginx"]
-    nginx --> yarp["YARP"]
-    yarp --> apis["Service-API’er"]
+    front["Admin og kiosk (Blazor WebAssembly)"] -->|HTTPS| nginx["Nginx"]
+    nginx -->|API-kald| yarp["YARP"]
+    yarp -->|Videresender HTTP-kald| apis["Service-API'er"]
     apis --> db["SQL Server (separate databaser)"]
-    apis --> dapr["Dapr pub/sub"]
-    dapr --> kafka["Kafka"]
-    dapr --> email["EmailService"]
-    email --> emailDb["EmailDb"]
-    email --> smtp["SMTP-server"]
 ```
 
-Diagrammet viser Docker Compose-opsætningen. YARP videresender API-kald til AuthService, UserService, ExhibitionService, GameService, ImageService og StatisticsService. Dapr bruger Kafka til integrationsbeskeder via pub/sub. I Compose matcher sidecarernes app-ID'er de service-ID'er, som API'erne bruger til Dapr-servicekald, fx `exhibitionservice-api` og `imageservice-api`.
+Nginx leverer frontendfilerne og videresender API-kald til YARP. YARP sender dem videre til AuthService, UserService, ExhibitionService, GameService, ImageService og StatisticsService.
+
+### Integrationshændelser via Dapr og Kafka
+
+Registreringsmailen viser, hvordan en hændelse går fra en afsenders Outbox via Kafka til en modtagers Inbox.
+
+```mermaid
+sequenceDiagram
+    participant Auth as AuthService
+    participant Pub as AuthServices Dapr-sidecar
+    participant Kafka
+    participant Sub as EmailServices Dapr-sidecar
+    participant Email as EmailService
+
+    Auth->>Pub: Publicerer user-registered fra Outbox
+    Pub->>Kafka: Skriver hændelsen til topic
+    Kafka-->>Sub: Sidecaren læser hændelsen fra topic
+    Sub->>Email: POST /events/user-registered
+    Email->>Email: Gemmer hændelsen i Inbox i EmailDb
+```
+
+Kafka er broker for Dapr pub/sub. Efter levering behandler EmailServices Inbox-worker hændelsen og sender registreringsmailen via SMTP med MailKit. I Compose matcher sidecarernes app-ID'er de service-ID'er, som API'erne bruger til direkte Dapr-servicekald, fx `exhibitionservice-api` og `imageservice-api`.
+
+### Services
 
 | Service | Ansvar |
 | --- | --- |
@@ -108,8 +128,6 @@ Diagrammet viser Docker Compose-opsætningen. YARP videresender API-kald til Aut
 Admin og kiosk er Blazor WebAssembly-apps. De deler visningskomponenter fra `VidensVejen.KioskUiLib`, så forhåndsvisningen i admin bruger samme komponenter som kiosken.
 
 AuthService og UserService bruger Outbox og Inbox til brugerhændelser. Outbox gemmer hændelsen sammen med databaseændringen, så den kan publiceres bagefter. Inbox registrerer event-ID’et, så samme hændelse kan genkendes ved genlevering. Når GameService afslutter en quizrunde, gemmer den en `GameCompletedIntegrationEvent` i sin Outbox. StatisticsService behandler hændelsen via sin Inbox. Gennemsnittet opdateres derfor asynkront. Ved sletning af en udstilling publicerer ExhibitionService `QuizDeletionIntegrationEvent` på `quiz-deletion`. GameService modtager hændelsen i sin Inbox og fjerner udstillingens quizzer.
-
-Når AuthService publicerer `user-registered`, modtager EmailService hændelsen via Dapr. Dens Inbox-worker sender registreringsmailen med MailKit. Mailafsendelsen sker asynkront efter brugeroprettelsen.
 
 ## Permissions
 
